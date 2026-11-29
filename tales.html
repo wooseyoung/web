@@ -4889,6 +4889,31 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-save[disabled]{opacity:.65;cursor:progress}
 
 .mb-acts{display:flex;gap:.6em;align-items:center}
+/* 그려서 꾸미기 */
+.mb-cover .mb-win{z-index:1}
+.mb-draw{position:absolute;inset:0;width:100%;height:100%;z-index:2;border-radius:inherit;pointer-events:none;touch-action:none}
+.mb-kicker,.mb-tline,.mb-aline{z-index:3}
+.fin.mb-drawing .mb-cover{transform:none!important;animation:none!important;transition:transform .3s}
+.fin.mb-drawing .mb-draw{pointer-events:auto;cursor:crosshair}
+.fin.mb-drawing .mb-tline,.fin.mb-drawing .mb-aline{pointer-events:none}
+.mb-row{display:flex;align-items:center;gap:.9em}
+.mb-drawbtn{display:flex;align-items:center;gap:.35em;padding:.45em .95em .45em .8em;border-radius:999px;border:.07em solid #c9a46a;background:#fbf3e1;color:#6b4122;font:700 .8em/1 var(--font);cursor:pointer;transition:background .2s}
+.mb-drawbtn svg{width:1.15em;height:1.15em;flex:none}
+.mb-drawbtn:hover{background:#f3e6c8}
+.mb-pens,.mb-dtools{display:none}
+.fin.mb-drawing .mb-pens,.fin.mb-drawing .mb-dtools{display:flex}
+.fin.mb-drawing .mb-row,.fin.mb-drawing .mb-acts{display:none}
+.mb-pens{align-items:center;gap:.42em}
+.mb-pens button{width:1.25em;height:1.25em;border-radius:50%;border:0;padding:0;background:var(--sw);cursor:pointer;box-shadow:inset 0 0 0 .08em rgba(0,0,0,.22);transition:transform .15s}
+.mb-pens button:hover{transform:scale(1.12)}
+.mb-pens button[aria-pressed="true"]{box-shadow:inset 0 0 0 .08em rgba(0,0,0,.22),0 0 0 .13em var(--paper),0 0 0 .24em #8a6a4a}
+.mb-size{width:5.6em;margin-left:.35em;accent-color:#6b4122;cursor:pointer}
+.mb-dtools{gap:.42em}
+.mb-dtools button{display:flex;align-items:center;gap:.3em;padding:.45em .85em;border-radius:999px;border:.07em solid #c9a46a;background:#fbf3e1;color:#6b4122;font:700 .78em/1 var(--font);cursor:pointer}
+.mb-dtools button:hover{background:#f3e6c8}
+.mb-dtools button[aria-pressed="true"]{background:#8a6a4a;color:#fbf3e1;border-color:#8a6a4a}
+.mb-dtools .mb-done,.mb-dtools .mb-done:hover{background:#6b4122;color:#fbf3e1;border-color:#6b4122}
+.mb-shared .mb-drawbtn{display:none}
 .mb-post{display:flex;align-items:center;gap:.45em;padding:.62em 1.35em;border-radius:999px;border:0;background:#6b4122;color:#fbf3e1;
   font:700 .95em/1 var(--font);cursor:pointer;box-shadow:0 .25em 0 #4a2c16,0 .55em 1em rgba(40,25,10,.22);transition:transform .15s,box-shadow .15s,background .25s,color .25s}
 .mb-post svg{width:1.1em;height:1.1em;flex:none}
@@ -4927,6 +4952,31 @@ const load=id=>{try{return JSON.parse(localStorage.getItem('mybook:'+id)||'{}')|
 const store=(id,d)=>{try{localStorage.setItem('mybook:'+id,JSON.stringify(d))}catch(e){}};
 const SH=()=>(window.ModuShelf&&window.ModuShelf.on)?window.ModuShelf:null;
 const SHELFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="16" width="17" height="4.2" rx="1"/><rect x="5.5" y="10.6" width="13" height="4.2" rx="1"/><rect x="4.5" y="5.2" width="12" height="4.2" rx="1"/></svg>';
+const BRUSH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/></svg>';
+const PENS=['#2b2118','#fbf6ea','#d9483b','#f2b632','#3d8b4f','#3f6fd1','#e57aa6'];
+const DRAW_MAX=60000;
+/* 그림은 표지 크기에 대한 비율(0~1000)로 저장해요: {c:색 또는 'e'(지우개), w:굵기, p:[x,y,x,y,…]} */
+function paintStrokes(x,strokes,W,H){
+  x.save();x.lineCap='round';x.lineJoin='round';
+  for(const s of strokes||[]){
+    const p=s.p||[];if(p.length<2) continue;
+    x.globalCompositeOperation=s.c==='e'?'destination-out':'source-over';
+    x.strokeStyle=x.fillStyle=s.c==='e'?'#000':s.c;x.lineWidth=Math.max(.5,s.w/1000*W);
+    const X=i=>p[i]/1000*W,Y=i=>p[i+1]/1000*H;
+    if(p.length===2){x.beginPath();x.arc(X(0),Y(0),x.lineWidth/2,0,Math.PI*2);x.fill();continue}
+    x.beginPath();x.moveTo(X(0),Y(0));
+    for(let i=2;i<p.length-2;i+=2){x.quadraticCurveTo(X(i),Y(i),(X(i)+X(i+2))/2,(Y(i)+Y(i+2))/2)}
+    x.lineTo(X(p.length-2),Y(p.length-2));x.stroke();
+  }
+  x.restore();
+}
+/* 책 더미에 올릴 때: 너무 크면 점을 솎아서 줄여요 */
+function packStrokes(strokes){
+  let st=(strokes||[]).filter(s=>s.p&&s.p.length>=2),out=JSON.stringify(st);
+  for(let k=0;k<6&&out.length>DRAW_MAX;k++){st=st.map(s=>({c:s.c,w:s.w,p:s.p.filter((v,i)=>(i>>1)%2===0||i>=s.p.length-2)}));out=JSON.stringify(st)}
+  return out.length>DRAW_MAX?'':(st.length?out:'');
+}
+function unpackStrokes(str){try{const a=JSON.parse(str||'[]');return Array.isArray(a)?a.filter(s=>s&&Array.isArray(s.p)&&(s.c==='e'||/^#[0-9a-f]{6}$/i.test(s.c))):[]}catch(e){return []}}
 function sameChoices(a,b){a=a||{};b=b||{};const ka=Object.keys(a).filter(k=>a[k]!=null),kb=Object.keys(b).filter(k=>b[k]!=null);return ka.length===kb.length&&ka.every(k=>String(a[k])===String(b[k]))}
 /* 모두의 책장에서 꺼낸 책을 그 사람이 고른 길 그대로 읽는 중인지 */
 function sharedNow(){const b=window.SHARED_BOOK;if(!b||b.story!==state.story) return null;let p;try{p=JSON.parse(b.path||'{}')}catch(e){return null}return sameChoices(p,state.choice)?b:null}
@@ -4948,7 +4998,7 @@ function decorate(sp){
   const L=sp.querySelector('.page.L'),fa=sp.querySelector('.finart'),crin=sp.querySelector('.crin');
   if(!s||!L||!fa||!crin||sp.querySelector('.mb-maker')) return;
   const shared=sharedNow();
-  const d=shared?{t:shared.title,a:shared.author,c:shared.color.toLowerCase()}:load(id),base=(s.cover||MB_COLORS[0]).toLowerCase();
+  const d=shared?{t:shared.title,a:shared.author,c:shared.color.toLowerCase(),s:unpackStrokes(shared.drawing)}:load(id),base=(s.cover||MB_COLORS[0]).toLowerCase();
   const colors=[base,...MB_COLORS.filter(c=>c!==base)].slice(0,6);
   const col=shared?d.c:(colors.includes(d.c)?d.c:base);
   const canPost=!!SH()&&!shared;
@@ -4961,9 +5011,12 @@ function decorate(sp){
         <div class="mb-win"><div class="mb-art" aria-hidden="true"></div></div>
         <div class="mb-tline"><input class="mb-title" type="text" maxlength="16" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="제목을 지어 주세요" aria-label="책 제목" value="${esc(d.t||'')}"></div>
         <div class="mb-aline"><span>지은이</span><input class="mb-author" type="text" maxlength="10" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="이름" aria-label="지은이 이름" value="${esc(d.a||'')}"></div>
+        <canvas class="mb-draw" aria-hidden="true"></canvas>
       </div>
       <div class="mb-tools">
-        <div class="mb-colors" role="radiogroup" aria-label="표지 색">${colors.map((c,k)=>`<button type="button" role="radio" aria-checked="${c===col}" aria-label="표지 색 ${k+1}" style="--sw:${c}" data-c="${c}"></button>`).join('')}</div>
+        <div class="mb-row"><div class="mb-colors" role="radiogroup" aria-label="표지 색">${colors.map((c,k)=>`<button type="button" role="radio" aria-checked="${c===col}" aria-label="표지 색 ${k+1}" style="--sw:${c}" data-c="${c}"></button>`).join('')}</div><button class="mb-drawbtn" type="button">${BRUSH}<span>그려서 꾸미기</span></button></div>
+        <div class="mb-pens" role="group" aria-label="펜 색">${PENS.map((c,k)=>`<button type="button" aria-pressed="false" aria-label="펜 색 ${k+1}" style="--sw:${c}" data-pen="${c}"></button>`).join('')}<input class="mb-size" type="range" min="2" max="20" value="6" aria-label="펜 굵기"></div>
+        <div class="mb-dtools"><button type="button" class="mb-eraser" aria-pressed="false">지우개</button><button type="button" class="mb-undo">되돌리기</button><button type="button" class="mb-clear">처음부터</button><button type="button" class="mb-done">다 그렸어요</button></div>
         <div class="mb-acts${canPost?' two':''}">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책 더미에 올리기</span></button>`:''}<button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
       </div>
     </div>`);
@@ -4978,10 +5031,12 @@ function decorate(sp){
     const by=crin.querySelector('.mb-byline'); if(by) by.textContent=a?`지은이 ${a}`:'';
     fitTitle(tIn);
   };
-  const save=shared?()=>{}:()=>store(id,{t:tIn.value.trim(),a:aIn.value.trim(),c:cover.style.getPropertyValue('--c').trim()});
+  const D={strokes:Array.isArray(d.s)?d.s:[],pen:null,size:6,erase:false,cleared:null};
+  sp._mbDraw=D;
+  const save=shared?()=>{}:()=>store(id,{t:tIn.value.trim(),a:aIn.value.trim(),c:cover.style.getPropertyValue('--c').trim(),s:D.strokes});
   if(shared){sp.classList.add('mb-shared');tIn.readOnly=aIn.readOnly=true}
   const postBtn=maker.querySelector('.mb-post');
-  const sig=()=>[tIn.value.trim(),aIn.value.trim(),cover.style.getPropertyValue('--c').trim()].join('|');
+  const sig=()=>[tIn.value.trim(),aIn.value.trim(),cover.style.getPropertyValue('--c').trim(),D.strokes.length,D.strokes.reduce((n,s)=>n+s.p.length,0)].join('|');
   const postState=()=>{if(!postBtn||!sp._mbPosted) return;const ch=sig()!==sp._mbPosted;postBtn.disabled=!ch;postBtn.classList.toggle('done',!ch);postBtn.querySelector('span').textContent=ch?'책 더미에 올리기':'책 더미에 올렸어요'};
   sync();
   // 책 넘김·드래그·방향키가 글쓰기를 방해하지 않게
@@ -4997,6 +5052,40 @@ function decorate(sp){
     maker.querySelectorAll('.mb-colors button').forEach(o=>o.setAttribute('aria-checked',String(o===b)));save();postState();
   }));
   maker.querySelector('.mb-save').addEventListener('click',e=>saveBook(sp,e.currentTarget));
+
+  /* ---------- 그려서 꾸미기 ---------- */
+  const cv=cover.querySelector('.mb-draw'),cx=cv.getContext('2d');
+  const redraw=()=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);paintStrokes(cx,D.strokes,cv.width,cv.height)};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h) return;const r=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}redraw()};
+  try{new ResizeObserver(fit).observe(cv)}catch(e){setTimeout(fit,300)}
+  const pens=[...maker.querySelectorAll('.mb-pens button')],eraser=maker.querySelector('.mb-eraser'),size=maker.querySelector('.mb-size');
+  const pickPen=c=>{D.pen=c;D.erase=false;eraser.setAttribute('aria-pressed','false');pens.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pen===c)))};
+  pickPen(inkFor(col)==='#fbf3e1'?'#fbf6ea':'#2b2118');
+  pens.forEach(b=>b.addEventListener('click',()=>pickPen(b.dataset.pen)));
+  size.addEventListener('input',()=>{D.size=+size.value});
+  eraser.addEventListener('click',()=>{D.erase=!D.erase;eraser.setAttribute('aria-pressed',String(D.erase));pens.forEach(b=>b.setAttribute('aria-pressed',String(!D.erase&&b.dataset.pen===D.pen)))});
+  const changed=()=>{save();postState()};
+  maker.querySelector('.mb-undo').addEventListener('click',()=>{if(D.cleared&&!D.strokes.length){D.strokes=D.cleared;D.cleared=null}else D.strokes.pop();redraw();changed()});
+  maker.querySelector('.mb-clear').addEventListener('click',()=>{if(!D.strokes.length) return;D.cleared=D.strokes;D.strokes=[];redraw();changed()});
+  const setDrawing=on=>{sp.classList.toggle('mb-drawing',on);if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setTimeout(fit,320)}};
+  maker.querySelector('.mb-drawbtn').addEventListener('click',()=>setDrawing(true));
+  maker.querySelector('.mb-done').addEventListener('click',()=>setDrawing(false));
+  let cur=null,rect=null,last=null;
+  const ptOf=ev=>[Math.max(-50,Math.min(1050,Math.round((ev.clientX-rect.left)/rect.width*1000))),Math.max(-50,Math.min(1050,Math.round((ev.clientY-rect.top)/rect.height*1000)))];
+  const seg=(a,b)=>{cx.save();cx.lineCap='round';cx.lineJoin='round';cx.globalCompositeOperation=cur.c==='e'?'destination-out':'source-over';cx.strokeStyle=cur.c==='e'?'#000':cur.c;cx.lineWidth=Math.max(.5,cur.w/1000*cv.width);cx.beginPath();cx.moveTo(a[0]/1000*cv.width,a[1]/1000*cv.height);cx.lineTo(b[0]/1000*cv.width,b[1]/1000*cv.height);cx.stroke();cx.restore()};
+  cv.addEventListener('pointerdown',e=>{
+    if(!sp.classList.contains('mb-drawing')||e.button>0) return;
+    e.preventDefault();e.stopPropagation();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    rect=cv.getBoundingClientRect();D.cleared=null;
+    const p=ptOf(e);cur={c:D.erase?'e':D.pen,w:Math.round(D.size*(D.erase?6:3)),p:[p[0],p[1]]};last=p;D.strokes.push(cur);seg(p,p);
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!cur) return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of (evs.length?evs:[e])){const p=ptOf(ev);if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<3) continue;seg(last,p);cur.p.push(p[0],p[1]);last=p}
+  });
+  const end=()=>{if(!cur) return;cur=null;redraw();changed()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('lostpointercapture',end);
 }
 
 function openMaker(sp){
@@ -5151,6 +5240,7 @@ async function drawBook(sp,o){
     archPath(x,WL,WT,WW,WH,u*7.2,u*5.4,u*.5);x.strokeStyle='rgba(0,0,0,.12)';x.lineWidth=u*.28;x.save();x.clip();x.stroke();x.restore();
     archPath(x,WL-u*.11,WT-u*.11,WW+u*.22,WH+u*.22,u*7.31,u*5.51,u*.6);x.globalAlpha=.55;x.strokeStyle=cInk;x.lineWidth=u*.22;x.stroke();x.globalAlpha=1;
     let fs=u*1.5;x.font=`700 ${fs}px ${FONT}`;while(fs>u*.9&&x.measureText(o.title).width>cw-u*2){fs-=u*.04;x.font=`700 ${fs}px ${FONT}`}
+    if(o.strokes&&o.strokes.length){const oc=document.createElement('canvas');oc.width=Math.round(cw);oc.height=Math.round(ch);paintStrokes(oc.getContext('2d'),o.strokes,oc.width,oc.height);x.save();rr(x,0,0,cw,ch,u*.5);x.clip();x.drawImage(oc,0,0,cw,ch);x.restore()}
     x.fillStyle=cInk;x.fillText(o.title,cw/2,u*17.25+fs*.36);
     x.globalAlpha=.5;x.fillRect(cw/2-u*1.2,u*18.75,u*2.4,u*.06);x.globalAlpha=1;
     if(o.author){x.font=`400 ${u*.66}px ${FONT}`;const lab='지은이  ',lw=x.measureText(lab).width;x.font=`700 ${u*.86}px ${FONT}`;const aw=x.measureText(o.author).width,sx=cw/2-(lw+aw)/2;
@@ -5205,7 +5295,8 @@ async function saveBook(sp,btn){
       author:sp.querySelector('.mb-author').value.trim(),
       col:cover.style.getPropertyValue('--c').trim()||s.cover||MB_COLORS[0],
       sub:((sp.querySelector('.credits .crsub')||{}).textContent||'').trim(),
-      story:[...sp.querySelectorAll('.credits .crp')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(Boolean)
+      story:[...sp.querySelectorAll('.credits .crp')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(Boolean),
+      strokes:(sp._mbDraw&&sp._mbDraw.strokes)||[]
     };
     try{await Promise.all([document.fonts.load(`700 40px ${FONT}`,'가나다'),document.fonts.load(`400 40px ${FONT}`,'가나다')])}catch(e){}
     const cv=await drawBook(sp,o);
@@ -5233,7 +5324,8 @@ async function postBook(sp,btn,sig){
   const lab=btn.querySelector('span');
   btn.disabled=true;btn.classList.add('busy');lab.textContent='올리는 중…';
   try{
-    await shelf.add({title,author,color,story:state.story,path});
+    const drawing=packStrokes(sp._mbDraw&&sp._mbDraw.strokes);
+    await shelf.add({title,author,color,story:state.story,path,drawing});
     sp._mbPosted=sig();btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책 더미에 올렸어요';
     cover.classList.remove('mb-pop');void cover.offsetWidth;cover.classList.add('mb-pop');
     say('책 더미에 올렸어요! 메인의 ‘책 더미’에서 다른 사람들도 볼 수 있어요');
