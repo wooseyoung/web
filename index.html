@@ -106,6 +106,11 @@ svg{display:block}
 .slot:hover .ground{opacity:.45;transform:scaleX(.8)}
 .tip{position:absolute;left:50%;bottom:calc(100% + var(--u) * 36px);transform:translate(-50%,6px) translateZ(40px);background:#14162d;color:#e9eaff;font-size:10px;padding:6px 9px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
 .slot:hover .tip,.slot:focus-visible .tip{opacity:1;transform:translate(-50%,0) translateZ(40px)}
+.bookend{flex:none;align-self:flex-end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;width:34px;height:calc(var(--u) * 230px);margin:0 calc(var(--u) * 14px);padding-bottom:4px;border-left:1px solid rgba(21,24,58,.16);border-right:1px solid rgba(21,24,58,.16)}
+.bookend span{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#7c80a8;white-space:nowrap}
+.bookend b{writing-mode:vertical-rl;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.12em;white-space:nowrap}
+.slot.shared .sp-no svg{width:calc(var(--u) * 12px);height:calc(var(--u) * 12px)}
+.slot.shared .tip{background:#2a1f14;color:#fbf3e1}
 .shelf-progress{position:absolute;left:50%;bottom:clamp(20px,5vh,52px);width:min(220px,40vw);height:2px;background:rgba(21,24,58,.12);transform:translateX(-50%);border-radius:2px;overflow:hidden}
 .shelf-progress i{position:absolute;top:0;bottom:0;left:0;width:30%;background:var(--ink);border-radius:2px}
 
@@ -297,6 +302,7 @@ svg{display:block}
 <div class="paper" id="paper"></div>
 <div class="story" id="story" hidden><iframe id="storyFrame" title="동화책" src="about:blank"></iframe></div>
 
+<script src="shelf.js"></script>
 <script>
 (()=>{
 /* =========================================================
@@ -304,11 +310,11 @@ svg{display:block}
    ========================================================= */
 const CONFIG={
   /* 책을 펼치면 이동할 주소. */
-  storyUrl:id=>`tales.html?story=${id}`,
+  storyUrl:b=>b.shared?`tales.html?story=${b.story}&book=${encodeURIComponent(b.docId)}`:`tales.html?story=${b.id}`,
   /* 지금 읽을 수 있게 만들어 둔 동화. 새 동화를 만들면 여기에 id 를 더하면 돼요. */
   ready:['hansel','jack','pigs'],
 };
-const canRead=b=>b.real&&CONFIG.ready.includes(b.id);
+const canRead=b=>!!b.shared||(b.real&&CONFIG.ready.includes(b.id));
 
 /* 실제로 읽을 수 있는 동화 3편 (id 는 tales.html 의 STORIES 이름과 같아야 해요)
    desc = 숫자를 눌렀을 때, 책장에서 책을 꺼냈을 때 카드에 나오는 짧은 소개 */
@@ -372,6 +378,8 @@ const TALE_PAL={
    책 만들기
    ========================================================= */
 const $=q=>document.querySelector(q);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eul=w=>{const c=String(w).trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'을':'를'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -453,16 +461,19 @@ intro.querySelector('.intro-foot').addEventListener('click',e=>{const b=e.target
    디자인 1 : 책장
    ========================================================= */
 const scroller=$('#shelfScroll'), row=$('#shelfRow'), bar=$('#shelfBar');
-row.innerHTML=BOOKS.map(b=>{
+const PEN_S='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5l3.4-.8 8.5-8.5a1.7 1.7 0 0 0-2.4-2.4L4.5 13.3z"/></svg>';
+function spineHTML(b){
   const fs=clamp((b.h-80)/titleLen(b.title),10,15).toFixed(1);
-  return `<div class="slot" role="button" tabindex="0" data-i="${b.i}" aria-label="${b.title}${canRead(b)?'':' (준비 중)'}" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
-    <span class="tip mono">No. ${b.no} · ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}</span>
+  const tip=b.shared?`${esc(b.author||'누군가')}의 책 · 펼쳐 볼 수 있어요`:`No. ${b.no} · ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`;
+  return `<div class="slot${b.shared?' shared':''}" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${b.shared?' (모두의 책장, 지은이 '+esc(b.author||'누군가')+')':canRead(b)?'':' (준비 중)'}" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
+    <span class="tip mono">${tip}</span>
     <div class="bk" style="--bg:${b.sh.bg};--fg:${b.sh.fg}">
-      <div class="f spine"><span class="sp-no mono">${b.no}</span><span class="sp-title">${b.title}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
+      <div class="f spine"><span class="sp-no mono">${b.shared?PEN_S:b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
       <div class="f side"></div><div class="f lside"></div>
     </div><span class="ground"></span></div>`;
-}).join('');
-const slots=[...row.children];
+}
+row.innerHTML=BOOKS.map(spineHTML).join('');
+const slotOf=i=>row.querySelector(`.slot[data-i="${i}"]`);
 
 function updateShelf(){
   const sl=scroller.scrollLeft, left=scroller.getBoundingClientRect().left;
@@ -480,7 +491,7 @@ let shelfAnim=0;
 const stopShelfAnim=()=>{cancelAnimationFrame(shelfAnim);shelfAnim=0};
 function scrollShelfTo(i,dur){
   stopShelfAnim();
-  const s=slots[i], from=scroller.scrollLeft;
+  const s=slotOf(i), from=scroller.scrollLeft;
   const to=clamp(s.offsetLeft+s.offsetWidth/2-scroller.clientWidth/2,0,scroller.scrollWidth-scroller.clientWidth);
   if(reduced||dur<=0){scroller.scrollLeft=to;return}
   const t0=performance.now(), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -511,12 +522,12 @@ function buildStack(){
   const sw=Math.min(.92,innerWidth*.8/560), stk=Math.max(.72,sw), D=Math.round(300*sw);
   world.innerHTML=BOOKS.map(b=>{
     const W=Math.round(b.W*sw), T=Math.round(b.T*stk), fs=clamp(T*.34,11,19).toFixed(1);
-    return `<div class="sbook" role="button" tabindex="0" data-i="${b.i}" aria-label="${b.title}${canRead(b)?'':' (준비 중)'}">
+    return `<div class="sbook" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${canRead(b)?'':' (준비 중)'}">
       <div class="sbox" style="--bg:${b.st.bg};--fg:${b.st.fg};--art:${b.st.art};--W:${W}px;--T:${T}px;--D:${D}px">
         <div class="sf top art${b.art}"><span class="s-art">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</span></div>
         <div class="sf bottom"></div><div class="sf right"></div><div class="sf left"></div>
-        <div class="sf front"><span class="s-origin mono">${b.real?b.origin:'No. '+b.no}</span><span class="s-title" style="font-size:${fs}px">${b.title}</span><span class="s-logo">${GLYPHS[b.glyph]}</span></div>
-        <span class="s-label mono">No. ${b.no} — ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}</span>
+        <div class="sf front"><span class="s-origin mono">${b.shared?esc(b.author||'모두의 책장'):b.real?b.origin:'No. '+b.no}</span><span class="s-title" style="font-size:${fs}px">${esc(b.title)}</span><span class="s-logo">${GLYPHS[b.glyph]}</span></div>
+        <span class="s-label mono">${b.shared?'모두의 책장 — '+esc(b.author||'누군가')+'의 책':`No. ${b.no} — ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`}</span>
       </div></div>`;
   }).join('');
   const gap=Math.round(44*Math.max(.7,sw)); let y=0;
@@ -585,11 +596,13 @@ function fill(b,mode){
   rvBook.style.setProperty('--bg',c.bg); rvBook.style.setProperty('--fg',c.fg);
   rvSpine.className='rv-spine '+(mode==='stack'?'stack':'shelf');
   rvSpine.innerHTML=mode!=='stack'
-    ?`<span class="sp-no mono">${b.no}</span><span class="sp-title">${b.title}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`
-    :`<span class="sp-origin mono">${b.real?b.origin:'No. '+b.no}</span><span class="sp-title">${b.title}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
-  $('#rvFront').innerHTML=`<p class="cv-no mono">No. ${b.no}</p><h3 class="cv-title">${b.title}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
-  $('#rvPage').innerHTML=`<p class="pg-no mono">No. ${b.no}</p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${b.title}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
-  $('#rvMeta').textContent=mode==='intro'?`${S.num}번 책 · ${b.origin}`:`NO. ${b.no} · ${b.real?b.origin:'준비 중'}`;
+    ?`<span class="sp-no mono">${b.shared?PEN_S:b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`
+    :`<span class="sp-origin mono">${b.shared?esc(b.author||'모두의 책장'):b.real?b.origin:'No. '+b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
+  $('#rvFront').innerHTML=b.shared
+    ?`<p class="cv-no mono">모두의 책장</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
+    :`<p class="cv-no mono">No. ${b.no}</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
+  $('#rvPage').innerHTML=`<p class="pg-no mono">${b.shared?'모두의 책장':'No. '+b.no}</p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
+  $('#rvMeta').textContent=b.shared?`모두의 책장 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`NO. ${b.no} · ${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
   rvRead.disabled=!canRead(b);
@@ -598,7 +611,7 @@ function fill(b,mode){
 }
 
 /* 책이 어디에서 나왔는지 : 숫자 / 책장의 책등 / 더미의 책등 */
-const sourceOf=(b,mode)=>mode==='shelf'?slots[b.i]:mode==='stack'?st.items[b.i].el:intro.querySelector('.num.chosen');
+const sourceOf=(b,mode)=>mode==='shelf'?slotOf(b.i):mode==='stack'?st.items[b.i].el:intro.querySelector('.num.chosen');
 const faceOf=(src,mode)=>src.querySelector(mode==='shelf'?'.spine':mode==='stack'?'.sf.front':'.digit');
 function openBook(b,mode){
   if(S.open||S.busy) return;
@@ -663,7 +676,7 @@ function readBook(){
     const k=Math.max(vw/(C*.62),vh/(H*.7));
     rvBook.animate([{transform:centre},{transform:tf(vw/2-k*C/2,vh/2-H/2,0,k,0,0,0)}],{duration:reduced?1:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
     $('#paper').classList.add('on');
-    setTimeout(()=>{ openStory(CONFIG.storyUrl(b.id)) },reduced?50:820);
+    setTimeout(()=>{ openStory(CONFIG.storyUrl(b)) },reduced?50:820);
   };
 }
 /* =========================================================
@@ -745,7 +758,41 @@ addEventListener('resize',()=>{
   },150);
 });
 
-sizeShelf(); buildStack(); updateShelf(); show('intro');
+/* =========================================================
+   모두의 책장 — 방문자가 꽂은 책을 책장 맨 앞에 꽂아요 (shelf.js)
+   ========================================================= */
+const SHARED_IDS=new Set(); let sharedAt=0, sharedBusy=false;
+const inkOf=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,bl=n&255;return (0.299*r+0.587*g+0.114*bl)/255>.62?'#2a1f14':'#fbf6ea'};
+const hashOf=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function sharedBook(d){
+  const r=seeded(hashOf(d.id)), ink=inkOf(d.color), base=REAL[d.story], t=new Date(d.created);
+  const when=isNaN(t)?'':` ${t.getMonth()+1}월 ${t.getDate()}일에 꽂힌 책이에요.`;
+  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',origin:base.title,icon:base.icon,
+    desc:`‘${base.title}’${eul(base.title)} 다시 만든 이야기예요. 이 사람이 고른 길을 따라 펼쳐 보세요.${when}`,
+    i:BOOKS.length,no:'★',sh:{bg:d.color,fg:ink},st:{bg:d.color,fg:ink,art:ink},
+    w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length),
+    W:Math.round(420+r()*140),T:Math.round(44+r()*22),ox:Math.round((r()-.5)*40),ry:+((r()-.5)*5).toFixed(2),art:Math.floor(r()*3)};
+}
+async function loadShared(force){
+  if(!window.ModuShelf||!ModuShelf.on||sharedBusy||(!force&&Date.now()-sharedAt<15000)) return;
+  sharedBusy=true;
+  try{
+    const list=await ModuShelf.list(60); sharedAt=Date.now();
+    const fresh=list.filter(d=>!SHARED_IDS.has(d.id)).reverse();   // 오래된 것부터 앞에 끼워서, 가장 최근 책이 맨 앞에 와요
+    if(!fresh.length) return;
+    const wasOpen=!!S.open;
+    for(const d of fresh){ SHARED_IDS.add(d.id); const b=sharedBook(d); BOOKS.push(b); row.insertAdjacentHTML('afterbegin',spineHTML(b)) }
+    if(!row.querySelector('.bookend')){ const first=row.querySelector('.slot:not(.shared)'); if(first) first.insertAdjacentHTML('beforebegin','<div class="bookend" aria-hidden="true"><b>모두의 책장</b><span>MADE BY VISITORS</span></div>') }
+    const n=SHARED_IDS.size, hint=$('#shelf .hint'); if(hint) hint.textContent=`방문자들이 만든 책 ${n}권이 맨 앞에 꽂혀 있어요. 눌러서 꺼내 보세요.`;
+    if(!wasOpen&&S.scene!=='stack') buildStack();
+    updateShelf();
+  }catch(e){ console.warn('모두의 책장',e) }
+  finally{ sharedBusy=false }
+}
+const goPrev=go;
+go=function(name){ if(name==='stack'&&st.items.length!==BOOKS.length&&!S.open) buildStack(); goPrev(name); if(name==='shelf') loadShared() };
+
+sizeShelf(); buildStack(); updateShelf(); show('intro'); loadShared(true);
 st.S=st.target=0;
 })();
 </script>
