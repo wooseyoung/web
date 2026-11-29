@@ -4926,7 +4926,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const load=id=>{try{return JSON.parse(localStorage.getItem('mybook:'+id)||'{}')||{}}catch(e){return {}}};
 const store=(id,d)=>{try{localStorage.setItem('mybook:'+id,JSON.stringify(d))}catch(e){}};
 const SH=()=>(window.ModuShelf&&window.ModuShelf.on)?window.ModuShelf:null;
-const SHELFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V6.5h3.2V20M10.4 20V4h3.2v16"/><path d="m15.2 7.2 3-.8 3.3 12.6-3 .8z"/></svg>';
+const SHELFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="16" width="17" height="4.2" rx="1"/><rect x="5.5" y="10.6" width="13" height="4.2" rx="1"/><rect x="4.5" y="5.2" width="12" height="4.2" rx="1"/></svg>';
 function sameChoices(a,b){a=a||{};b=b||{};const ka=Object.keys(a).filter(k=>a[k]!=null),kb=Object.keys(b).filter(k=>b[k]!=null);return ka.length===kb.length&&ka.every(k=>String(a[k])===String(b[k]))}
 /* 모두의 책장에서 꺼낸 책을 그 사람이 고른 길 그대로 읽는 중인지 */
 function sharedNow(){const b=window.SHARED_BOOK;if(!b||b.story!==state.story) return null;let p;try{p=JSON.parse(b.path||'{}')}catch(e){return null}return sameChoices(p,state.choice)?b:null}
@@ -4964,7 +4964,7 @@ function decorate(sp){
       </div>
       <div class="mb-tools">
         <div class="mb-colors" role="radiogroup" aria-label="표지 색">${colors.map((c,k)=>`<button type="button" role="radio" aria-checked="${c===col}" aria-label="표지 색 ${k+1}" style="--sw:${c}" data-c="${c}"></button>`).join('')}</div>
-        <div class="mb-acts${canPost?' two':''}">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책장에 꽂기</span></button>`:''}<button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
+        <div class="mb-acts${canPost?' two':''}">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책 더미에 올리기</span></button>`:''}<button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
       </div>
     </div>`);
   const btns=crin.querySelector('.crbtns');
@@ -4982,7 +4982,7 @@ function decorate(sp){
   if(shared){sp.classList.add('mb-shared');tIn.readOnly=aIn.readOnly=true}
   const postBtn=maker.querySelector('.mb-post');
   const sig=()=>[tIn.value.trim(),aIn.value.trim(),cover.style.getPropertyValue('--c').trim()].join('|');
-  const postState=()=>{if(!postBtn||!sp._mbPosted) return;const ch=sig()!==sp._mbPosted;postBtn.disabled=!ch;postBtn.classList.toggle('done',!ch);postBtn.querySelector('span').textContent=ch?'책장에 꽂기':'책장에 꽂았어요'};
+  const postState=()=>{if(!postBtn||!sp._mbPosted) return;const ch=sig()!==sp._mbPosted;postBtn.disabled=!ch;postBtn.classList.toggle('done',!ch);postBtn.querySelector('span').textContent=ch?'책 더미에 올리기':'책 더미에 올렸어요'};
   sync();
   // 책 넘김·드래그·방향키가 글쓰기를 방해하지 않게
   ['pointerdown','touchstart','mousedown'].forEach(ev=>maker.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
@@ -5221,25 +5221,25 @@ async function saveBook(sp,btn){
   }
   btn.disabled=false;
 }
-/* ---------- 모두의 책장에 꽂기 ---------- */
+/* ---------- 책 더미에 올리기 (모두가 만든 책) ---------- */
 async function postBook(sp,btn,sig){
   const shelf=SH(); if(!shelf||btn.disabled) return;
   const tIn=sp.querySelector('.mb-title'),aIn=sp.querySelector('.mb-author'),cover=sp.querySelector('.mb-cover');
   const title=tIn.value.trim(),author=aIn.value.trim();
-  if(!title){say('책장에 꽂으려면 제목을 먼저 지어 주세요');tIn.classList.remove('mb-shake');void tIn.offsetWidth;tIn.classList.add('mb-shake');tIn.focus();return}
-  if(!shelf.clean(title)||!shelf.clean(author)){say('제목이나 이름에 책장에 올릴 수 없는 말이 있어요');return}
+  if(!title){say('책 더미에 올리려면 제목을 먼저 지어 주세요');tIn.classList.remove('mb-shake');void tIn.offsetWidth;tIn.classList.add('mb-shake');tIn.focus();return}
+  if(!shelf.clean(title)||!shelf.clean(author)){say('제목이나 이름에 올릴 수 없는 말이 있어요');return}
   let color=(cover.style.getPropertyValue('--c').trim()||'').toLowerCase(); if(!/^#[0-9a-f]{6}$/.test(color)) color=MB_COLORS[0];
   let path=JSON.stringify(state.choice||{}); if(path.length>3000) path='{}';
   const lab=btn.querySelector('span');
-  btn.disabled=true;btn.classList.add('busy');lab.textContent='꽂는 중…';
+  btn.disabled=true;btn.classList.add('busy');lab.textContent='올리는 중…';
   try{
     await shelf.add({title,author,color,story:state.story,path});
-    sp._mbPosted=sig();btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책장에 꽂았어요';
+    sp._mbPosted=sig();btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책 더미에 올렸어요';
     cover.classList.remove('mb-pop');void cover.offsetWidth;cover.classList.add('mb-pop');
-    say('모두의 책장에 꽂았어요! 메인의 책장 맨 앞에서 볼 수 있어요');
+    say('책 더미에 올렸어요! 메인의 ‘책 더미’에서 다른 사람들도 볼 수 있어요');
   }catch(e){
-    console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책장에 꽂기';
-    say('책장에 꽂지 못했어요. 잠시 뒤 다시 눌러 주세요');
+    console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책 더미에 올리기';
+    say('책 더미에 올리지 못했어요. 잠시 뒤 다시 눌러 주세요');
   }
 }
 /* 남의 책을 읽는 동안 위에 '누구의 책'인지 보여 줘요 */
@@ -5247,7 +5247,7 @@ function ribbon(){
   let r=document.getElementById('mbRibbon');const b=sharedNow();
   if(!b){if(r) r.hidden=true;return}
   if(!r){r=document.createElement('div');r.id='mbRibbon';r.className='mb-ribbon';r.setAttribute('role','status');document.body.appendChild(r)}
-  r.innerHTML=`<span>《${esc(b.title)}》</span><i>${b.author?'지은이 '+esc(b.author):'모두의 책장'}</i>`;r.hidden=false;
+  r.innerHTML=`<span>《${esc(b.title)}》</span><i>${b.author?'지은이 '+esc(b.author):'모두가 만든 책'}</i>`;r.hidden=false;
 }
 if(typeof pageShown==='function'){
   const mbPrevShown=pageShown;

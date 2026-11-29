@@ -145,6 +145,8 @@ svg{display:block}
 .stack::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 15%,rgba(255,255,255,0) 76%,rgba(255,255,255,.97) 100%)}
 .stack-foot{position:absolute;z-index:2;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#5d6187;padding:0 20px;pointer-events:none}
 .stack-foot small{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;opacity:.5}
+.stack-empty{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:14.5px;line-height:1.8;color:#5d6187;word-break:keep-all;width:min(420px,86vw)}
+.stack-empty b{display:block;margin-bottom:8px;font-size:clamp(20px,2.4vw,26px);color:var(--ink)}
 .ruler{position:absolute;z-index:2;left:clamp(14px,2.4vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
 .ruler button{display:block;width:26px;height:6px;position:relative}
 .ruler button::before{content:"";position:absolute;left:0;top:50%;width:10px;height:1px;background:rgba(21,24,58,.22);transition:width .3s,background .3s}
@@ -256,7 +258,7 @@ svg{display:block}
     <button type="button" class="num" data-n="2" style="--k:1" aria-label="2번"><span class="digit">2</span><span class="cap mono">둘</span></button>
     <button type="button" class="num" data-n="3" style="--k:2" aria-label="3번"><span class="digit">3</span><span class="cap mono">셋</span></button>
   </div>
-  <p class="intro-foot">읽고 싶은 책이 따로 있다면 <button type="button" data-go="shelf">책장</button> · <button type="button" data-go="stack">책 더미</button> 에서 직접 골라 보세요</p>
+  <p class="intro-foot">읽고 싶은 책은 <button type="button" data-go="shelf">책장</button>에서 직접 고르고, 다른 사람들이 만든 동화는 <button type="button" data-go="stack">책 더미</button>에서 꺼내 보세요</p>
 </section>
 
 <!-- 디자인 1 : 책장 -->
@@ -273,7 +275,8 @@ svg{display:block}
 <section class="view stack" id="stack" aria-label="이야기 더미">
   <div class="stack-cam"><div class="stack-world" id="stackWorld"></div></div>
   <nav class="ruler" id="ruler" aria-label="책 위치"></nav>
-  <div class="stack-foot"><p class="hint">읽고 싶은 책을 눌러서 꺼내 보세요.</p><small>SCROLL ↕</small></div>
+  <p class="stack-empty" id="stackEmpty" hidden><b>아직 쌓인 책이 없어요</b>동화를 끝까지 읽고 마지막 장에서 '내 동화책'을 만들어<br>책 더미에 올려 보세요. 첫 번째 책이 될 거예요.</p>
+  <div class="stack-foot"><p class="hint"></p><small>SCROLL ↕</small></div>
 </section>
 
 <!-- 꺼낸 책 + 카드 -->
@@ -444,7 +447,7 @@ function show(name){
   S.scene=name; document.body.dataset.scene=name;
   for(const k in views) views[k].classList.toggle('on',k===name);
   document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.scene===name));
-  $('#brandSub').textContent={intro:'PICK A NUMBER',shelf:'동화 책장',stack:'이야기 더미'}[name];
+  $('#brandSub').textContent={intro:'PICK A NUMBER',shelf:'동화 책장',stack:'모두가 만든 책'}[name];
 }
 function go(name){
   if(S.busy||(name===S.scene&&!S.open)) return;
@@ -465,7 +468,7 @@ const PEN_S='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-w
 function spineHTML(b){
   const fs=clamp((b.h-80)/titleLen(b.title),10,15).toFixed(1);
   const tip=b.shared?`${esc(b.author||'누군가')}의 책 · 펼쳐 볼 수 있어요`:`No. ${b.no} · ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`;
-  return `<div class="slot${b.shared?' shared':''}" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${b.shared?' (모두의 책장, 지은이 '+esc(b.author||'누군가')+')':canRead(b)?'':' (준비 중)'}" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
+  return `<div class="slot${b.shared?' shared':''}" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${b.shared?' (모두가 만든 책, 지은이 '+esc(b.author||'누군가')+')':canRead(b)?'':' (준비 중)'}" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
     <span class="tip mono">${tip}</span>
     <div class="bk" style="--bg:${b.sh.bg};--fg:${b.sh.fg}">
       <div class="f spine"><span class="sp-no mono">${b.shared?PEN_S:b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
@@ -518,24 +521,31 @@ row.addEventListener('focusin',e=>{const s=e.target.closest('.slot'); if(s&&!S.o
    ========================================================= */
 const world=$('#stackWorld'), stackView=$('#stack'), ruler=$('#ruler');
 const st={S:0,target:0,vel:0,min:0,max:0,items:[],raf:0,active:-1};
+/* 책 더미에는 방문자들이 '내 동화책'으로 올린 책만, 가장 최근 책이 맨 위에 쌓여요 */
+const stackList=()=>BOOKS.filter(b=>b.shared).sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
 function buildStack(){
   const sw=Math.min(.92,innerWidth*.8/560), stk=Math.max(.72,sw), D=Math.round(300*sw);
-  world.innerHTML=BOOKS.map(b=>{
+  const LIST=stackList();
+  world.innerHTML=LIST.map(b=>{
     const W=Math.round(b.W*sw), T=Math.round(b.T*stk), fs=clamp(T*.34,11,19).toFixed(1);
     return `<div class="sbook" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${canRead(b)?'':' (준비 중)'}">
       <div class="sbox" style="--bg:${b.st.bg};--fg:${b.st.fg};--art:${b.st.art};--W:${W}px;--T:${T}px;--D:${D}px">
         <div class="sf top art${b.art}"><span class="s-art">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</span></div>
         <div class="sf bottom"></div><div class="sf right"></div><div class="sf left"></div>
-        <div class="sf front"><span class="s-origin mono">${b.shared?esc(b.author||'모두의 책장'):b.real?b.origin:'No. '+b.no}</span><span class="s-title" style="font-size:${fs}px">${esc(b.title)}</span><span class="s-logo">${GLYPHS[b.glyph]}</span></div>
-        <span class="s-label mono">${b.shared?'모두의 책장 — '+esc(b.author||'누군가')+'의 책':`No. ${b.no} — ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`}</span>
+        <div class="sf front"><span class="s-origin mono">${b.shared?esc(b.author||'모두가 만든 책'):b.real?b.origin:'No. '+b.no}</span><span class="s-title" style="font-size:${fs}px">${esc(b.title)}</span><span class="s-logo">${GLYPHS[b.glyph]}</span></div>
+        <span class="s-label mono">${b.shared?'지은이 '+esc(b.author||'누군가'):`No. ${b.no} — ${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`}</span>
       </div></div>`;
   }).join('');
   const gap=Math.round(44*Math.max(.7,sw)); let y=0;
-  st.items=[...world.children].map((el,k)=>{const b=BOOKS[k];const T=Math.round(b.T*stk);const it={el,b,T,fs:clamp(T*.34,11,19),y:y+T/2,ox:b.ox*sw};y+=T+gap;return it});
+  st.items=[...world.children].map((el,k)=>{const b=LIST[k];const T=Math.round(b.T*stk);const it={el,b,T,fs:clamp(T*.34,11,19),y:y+T/2,ox:b.ox*sw};y+=T+gap;return it});
   const half=(y-gap)/2; st.items.forEach(it=>it.y-=half);
-  st.min=st.items[0].y; st.max=st.items[st.items.length-1].y;
+  st.byI=new Map(st.items.map(it=>[it.b.i,it]));
+  st.min=st.items.length?st.items[0].y:0; st.max=st.items.length?st.items[st.items.length-1].y:0;
+  const empty=$('#stackEmpty'); if(empty) empty.hidden=st.items.length>0;
+  const sm=$('#stack .stack-foot small'); if(sm) sm.hidden=!st.items.length;
+  const sh=$('#stack .stack-foot .hint'); if(sh) sh.textContent=st.items.length?`방문자들이 만든 책 ${st.items.length}권이 쌓여 있어요. 눌러서 꺼내 보세요.`:'';
   st.target=clamp(st.target,st.min,st.max); st.S=clamp(st.S,st.min-400,st.max);
-  ruler.innerHTML=BOOKS.map(b=>`<button type="button" data-i="${b.i}" aria-label="${b.no}번째 책으로"></button>`).join('');
+  ruler.innerHTML=LIST.map((b,k)=>`<button type="button" data-i="${b.i}" aria-label="${k+1}번째 책으로"></button>`).join('');
   st.active=-1;
 }
 function stackTick(){
@@ -567,8 +577,8 @@ world.addEventListener('keydown',e=>{
   const el=e.target.closest('.sbook'); if(!el) return;
   if(e.key==='Enter'||e.key===' '){e.preventDefault(); openBook(BOOKS[+el.dataset.i],'stack')}
 });
-world.addEventListener('focusin',e=>{const el=e.target.closest('.sbook'); if(el&&!S.open) st.target=st.items[+el.dataset.i].y});
-ruler.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) st.target=st.items[+b.dataset.i].y});
+world.addEventListener('focusin',e=>{const el=e.target.closest('.sbook'); if(el&&!S.open&&st.byI.get(+el.dataset.i)) st.target=st.byI.get(+el.dataset.i).y});
+ruler.addEventListener('click',e=>{const b=e.target.closest('button'); if(b&&st.byI.get(+b.dataset.i)) st.target=st.byI.get(+b.dataset.i).y});
 
 /* =========================================================
    책 꺼내기 → 표지 + 카드 → 펼치기
@@ -597,12 +607,12 @@ function fill(b,mode){
   rvSpine.className='rv-spine '+(mode==='stack'?'stack':'shelf');
   rvSpine.innerHTML=mode!=='stack'
     ?`<span class="sp-no mono">${b.shared?PEN_S:b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`
-    :`<span class="sp-origin mono">${b.shared?esc(b.author||'모두의 책장'):b.real?b.origin:'No. '+b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
+    :`<span class="sp-origin mono">${b.shared?esc(b.author||'모두가 만든 책'):b.real?b.origin:'No. '+b.no}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
   $('#rvFront').innerHTML=b.shared
-    ?`<p class="cv-no mono">모두의 책장</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
+    ?`<p class="cv-no mono">모두가 만든 책</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
     :`<p class="cv-no mono">No. ${b.no}</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
-  $('#rvPage').innerHTML=`<p class="pg-no mono">${b.shared?'모두의 책장':'No. '+b.no}</p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
-  $('#rvMeta').textContent=b.shared?`모두의 책장 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`NO. ${b.no} · ${b.real?b.origin:'준비 중'}`;
+  $('#rvPage').innerHTML=`<p class="pg-no mono">${b.shared?'모두가 만든 책':'No. '+b.no}</p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
+  $('#rvMeta').textContent=b.shared?`모두가 만든 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`NO. ${b.no} · ${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
   rvRead.disabled=!canRead(b);
@@ -611,7 +621,7 @@ function fill(b,mode){
 }
 
 /* 책이 어디에서 나왔는지 : 숫자 / 책장의 책등 / 더미의 책등 */
-const sourceOf=(b,mode)=>mode==='shelf'?slotOf(b.i):mode==='stack'?st.items[b.i].el:intro.querySelector('.num.chosen');
+const sourceOf=(b,mode)=>mode==='shelf'?slotOf(b.i):mode==='stack'?st.byI.get(b.i).el:intro.querySelector('.num.chosen');
 const faceOf=(src,mode)=>src.querySelector(mode==='shelf'?'.spine':mode==='stack'?'.sf.front':'.digit');
 function openBook(b,mode){
   if(S.open||S.busy) return;
@@ -623,7 +633,7 @@ function openBook(b,mode){
   const s=mode==='stack'?r.width/g.H:mode==='intro'?r.height*.8/g.H:r.height/g.H;
   const T=mode==='intro'?40:clamp((mode==='shelf'?r.width:r.height)/s,22,90);
   const fsBase=mode==='shelf'?parseFloat(src.style.getPropertyValue('--fs'))*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')||1)
-    :mode==='stack'?st.items[b.i].fs:16*s;
+    :mode==='stack'?st.byI.get(b.i).fs:16*s;
   rvBook.style.setProperty('--H',g.H); rvBook.style.setProperty('--C',g.C); rvBook.style.setProperty('--t',T.toFixed(1));
   rvBook.style.setProperty('--k',(1/s).toFixed(3)); rvBook.style.setProperty('--sfs',(fsBase/s).toFixed(1));
   rvBook.style.transformOrigin=`0px ${g.H/2}px ${-T/2}px`;
@@ -759,7 +769,7 @@ addEventListener('resize',()=>{
 });
 
 /* =========================================================
-   모두의 책장 — 방문자가 꽂은 책을 책장 맨 앞에 꽂아요 (shelf.js)
+   모두가 만든 책 — 방문자가 올린 책을 책 더미에 쌓아요 (shelf.js)
    ========================================================= */
 const SHARED_IDS=new Set(); let sharedAt=0, sharedBusy=false;
 const inkOf=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,bl=n&255;return (0.299*r+0.587*g+0.114*bl)/255>.62?'#2a1f14':'#fbf6ea'};
@@ -767,7 +777,7 @@ const hashOf=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.im
 function sharedBook(d){
   const r=seeded(hashOf(d.id)), ink=inkOf(d.color), base=REAL[d.story], t=new Date(d.created);
   const when=isNaN(t)?'':` ${t.getMonth()+1}월 ${t.getDate()}일에 꽂힌 책이에요.`;
-  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',origin:base.title,icon:base.icon,
+  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,
     desc:`‘${base.title}’${eul(base.title)} 다시 만든 이야기예요. 이 사람이 고른 길을 따라 펼쳐 보세요.${when}`,
     i:BOOKS.length,no:'★',sh:{bg:d.color,fg:ink},st:{bg:d.color,fg:ink,art:ink},
     w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length),
@@ -780,17 +790,13 @@ async function loadShared(force){
     const list=await ModuShelf.list(60); sharedAt=Date.now();
     const fresh=list.filter(d=>!SHARED_IDS.has(d.id)).reverse();   // 오래된 것부터 앞에 끼워서, 가장 최근 책이 맨 앞에 와요
     if(!fresh.length) return;
-    const wasOpen=!!S.open;
-    for(const d of fresh){ SHARED_IDS.add(d.id); const b=sharedBook(d); BOOKS.push(b); row.insertAdjacentHTML('afterbegin',spineHTML(b)) }
-    if(!row.querySelector('.bookend')){ const first=row.querySelector('.slot:not(.shared)'); if(first) first.insertAdjacentHTML('beforebegin','<div class="bookend" aria-hidden="true"><b>모두의 책장</b><span>MADE BY VISITORS</span></div>') }
-    const n=SHARED_IDS.size, hint=$('#shelf .hint'); if(hint) hint.textContent=`방문자들이 만든 책 ${n}권이 맨 앞에 꽂혀 있어요. 눌러서 꺼내 보세요.`;
-    if(!wasOpen&&S.scene!=='stack') buildStack();
-    updateShelf();
-  }catch(e){ console.warn('모두의 책장',e) }
+    for(const d of fresh){ SHARED_IDS.add(d.id); BOOKS.push(sharedBook(d)) }
+    if(!S.open){ buildStack(); st.S=st.target=st.min }
+  }catch(e){ console.warn('모두가 만든 책',e) }
   finally{ sharedBusy=false }
 }
 const goPrev=go;
-go=function(name){ if(name==='stack'&&st.items.length!==BOOKS.length&&!S.open) buildStack(); goPrev(name); if(name==='shelf') loadShared() };
+go=function(name){ goPrev(name); if(name==='stack') loadShared() };
 
 sizeShelf(); buildStack(); updateShelf(); show('intro'); loadShared(true);
 st.S=st.target=0;
