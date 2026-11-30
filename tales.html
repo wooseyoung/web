@@ -848,7 +848,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .br14{position:absolute;border:0;padding:0;background:none;cursor:pointer;z-index:1}
 .br14 img{display:block;width:100%;pointer-events:none}
 .boat14,.br14{transition:filter .5s,opacity .5s}
-.boat14:hover,.br14:hover{filter:drop-shadow(0 0 .6cqw rgba(255,235,170,.9))}
+.boat14:hover{filter:drop-shadow(0 0 .6cqw rgba(255,235,170,.9))}
+/* 무너진 돌다리는 그림 속 소품: 누를 수 없어요 */
+.br14{pointer-events:none!important;cursor:default!important;filter:none!important}
 .ill[data-pick="bridge"] .boat14,.ill[data-pick="boat"] .br14{filter:brightness(.72) saturate(.6)}
 .ill[data-pick="boat"] .boat14,.ill[data-pick="bridge"] .br14{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.95))}
 .br14.shake{animation:shake14 .5s ease-in-out}
@@ -2173,8 +2175,8 @@ function pageHansel(i){
             [[27,64,0],[13,58,-1.4],[45,50,-2.6],[72,62,-.8],[88,57,-3.1]].map(([x,y,d])=>`<img class="ripamb" src="${IMG.rip2}" alt="" style="left:${x}%;top:${y}%;--dl:${d}s;width:5%">`).join('')+
             [[8,28],[30,22],[52,30],[92,40],[76,20]].map(([x,y],k)=>`<span class="ff10" style="left:${x}%;top:${y}%;--t:${7+k}s;--dl:${-k*1.4}s;--a:${(k%2?1:-1)*3}em;--b:${-2+k%3}em;--c2:${(k%2?-1:1)*2}em;--d2:${1-k%2}em"><img src="${IMG[k%2?'sun2':'sun1']}" alt=""></span>`).join('')+
             `<button class="boat14 top" data-drag="boat" aria-label="낡은 나룻배 (물가로 밀기)" style="left:2.6%;top:15%;width:19.5%"><span class="bshadow"></span><span class="bwrap"><img class="be" src="${IMG.bt7_e}" alt="" draggable="false">${['h','p','g'].map(k=>`<img class="ly ${k}" src="${IMG['bt7_'+k]}" alt="" draggable="false">`).join('')}<img class="ly rail on" src="${IMG.bt7_r}" alt="" draggable="false"></span><span class="bwater"></span><span class="bripple"></span><span class="bripple r2"></span></button>`+
-            `<button class="br14 l" data-choose="cross:bridge" aria-label="무너진 돌다리 건너기" style="left:62%;top:32.5%;width:16.5%"><img src="${IMG.brL14}" alt="" draggable="false"></button>`+
-            `<button class="br14 r" data-choose="cross:bridge" aria-label="무너진 돌다리 건너기" style="left:84%;top:31.5%;width:16.2%"><img src="${IMG.brR14}" alt="" draggable="false"></button>`+
+            `<span class="br14 l" aria-hidden="true" style="left:62%;top:32.5%;width:16.5%"><img src="${IMG.brL14}" alt="" draggable="false"></span>`+
+            `<span class="br14 r" aria-hidden="true" style="left:84%;top:31.5%;width:16.2%"><img src="${IMG.brR14}" alt="" draggable="false"></span>`+
             `<button class="k14 h" data-drag="kid" aria-label="헨젤 (배로 옮기기)" style="left:30.6%;top:46.34%;width:16.35%">${sprHold('hboard',3,'kspr','')}</button>`+`<button class="k14 p" data-drag="kid" aria-label="아이 (배로 옮기기)" style="left:45.06%;top:46.74%;width:7.8%">${sprHold('kboard',3,'kspr','')}</button>`+`<button class="k14 g" data-drag="kid" aria-label="그레텔 (배로 옮기기)" style="left:53.65%;top:51.01%;width:11.31%">${sprHold('gboard',3,'kspr','')}</button>`+
             `` },
           ...(C.cross==='boat'?[{ kind:'scene', img:'bg16', ar:2, dark:true, need:'row', tx:[3,3,44], sound:'river',
@@ -5425,9 +5427,9 @@ if(typeof closeBook==='function'){
    페이지마다: 해야 할 일이 있는 장에는 '건너뛰기',
    둘 중(셋 중) 하나를 고르는 장에는 '랜덤으로 고르기'
    ========================================================= */
-const MB_OPTS={path:['candy','home'],act:['bread','side'],clue:['bell','map'],cross:['boat','bridge'],loot:['harp','hen'],cwPath:['cloud','castle'],jrPath:['greenhouse','treasure'],
+const MB_OPTS={path:['candy','home'],act:['bread','side'],clue:['bell','map'],loot:['harp','hen'],cwPath:['cloud','castle'],jrPath:['greenhouse','treasure'],
   pgHide:['back','inside'],pgStop:['cap','pot'],pgEnd:['lock','soup']};
-const MB_ONE={win:'open',pgWord:'text'};   // 나머지 하나뿐인 일은 'yes'
+const MB_ONE={win:'open',pgWord:'text',cross:'boat'};   // 나머지 하나뿐인 일은 'yes'
 const MB_DIRECT={clue:1};   // 끌거나 여러 번 눌러야 고르는 장: 고른 장면으로 바로 바꿔요
 const DICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/></svg>';
 const SKIPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg>';
