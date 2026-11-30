@@ -51,7 +51,7 @@ svg{display:block}
 
 /* ---------- 1 · 2 · 3 ---------- */
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,56px);padding:80px 16px 56px;background:var(--paper)}
-.intro-copy{text-align:center;position:relative}
+.intro-copy{text-align:center;position:relative;top:calc(-1 * clamp(12px,3.5vh,36px))}   /* 제목·설명만 살짝 위로 */
 .kicker{font-size:11px;color:#7c80a8;letter-spacing:.26em}
 .intro h1{margin-top:0;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em;transition:opacity .4s}
 .intro .sub{margin-top:10px;font-size:clamp(14px,1.4vw,16px);color:#5d6187;transition:opacity .4s}
