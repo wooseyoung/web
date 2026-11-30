@@ -419,7 +419,7 @@ function choose(n){
   if(S.scene!=='intro'||S.open||S.busy||intro.classList.contains('picking')) return;
   S.num=n; S.picked=S.map[n];
   intro.querySelectorAll('.num').forEach(b=>b.classList.toggle('chosen',+b.dataset.n===n));
-  { const bk=BOOKS.find(b=>b.id===S.picked); $('#pickMsg').textContent=bk?`${bk.title} 꺼내는 중…`:'' }
+  $('#pickMsg').textContent=`${['첫','두','세'][n-1]||n} 번째 책 꺼내는 중…`;
   intro.classList.add('picking');
   setTimeout(()=>openBook(BOOKS.find(b=>b.id===S.picked),'intro'),reduced?100:750);
 }
