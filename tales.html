@@ -788,7 +788,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stump12{position:absolute;left:40.3%;top:65.95%;width:24.24%;pointer-events:none}
 .clue{position:absolute;border:0;padding:0;background:none;cursor:pointer;z-index:2;transition:filter .4s,opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1)}
 .clue img{display:block;width:100%;height:100%}
-.clue.map{left:42%;top:67%;width:9.58%;height:5.9%;transform-origin:50% 100%;--p:0;touch-action:none;cursor:grab;
+.clue.map{left:42.2%;top:68%;width:8.6%;height:5.3%;transform-origin:50% 100%;--p:0;touch-action:none;cursor:grab;
   transform:translateY(calc(-35% * var(--p))) scale(calc(1 + .5 * var(--p)),calc(1 + 1.2 * var(--p)))}
 .clue.map{position:absolute}.clue.map img.fold{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--p) * 2.2)}
 .clue.map img.op{opacity:clamp(0,calc(var(--p) * 2 - .2),1);clip-path:inset(0 calc((1 - var(--p)) * 62%) 0 0);transform:translateX(calc((1 - var(--p)) * 31%));filter:drop-shadow(calc((1 - var(--p)) * .3cqw) .15cqw .1cqw rgba(60,40,20,.35))}
@@ -796,7 +796,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .clue.bell{cursor:grab;touch-action:none;rotate:-78deg;translate:1.2cqw 1.2cqh;transition:rotate .35s cubic-bezier(.3,1.4,.5,1),translate .35s ease}
 .clue.bell.lift,.ill[data-pick="bell"] .clue.bell{rotate:0deg;translate:0 0}.clue.bell img{transform-origin:50% 12%}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.clue.bell{left:52.6%;top:57.6%;width:3.2%;height:11.6%;transform-origin:50% 100%}
+.clue.bell{left:51.2%;top:60.3%;width:3.2%;height:11.6%;transform-origin:50% 100%}
+/* 종은 지도와 겹치지 않게 오른쪽으로 눕혀 둬요 */
+.clue.bell:not(.lift){rotate:74deg;translate:0 0}
+.ill[data-pick="bell"] .clue.bell{rotate:0deg}
 .clue:hover{filter:drop-shadow(0 0 .6cqw rgba(255,235,170,.95))}
 .ill[data-pick] .clue{opacity:.55;filter:saturate(.6) brightness(.85)}
 .ill[data-pick="map"] .clue.map,.ill[data-pick="bell"] .clue.bell{opacity:1;filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.95))}
@@ -804,7 +807,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ill[data-pick] .clue{opacity:.8}
 .ill[data-pick="bell"] .clue.bell img{transform-origin:50% 12%;animation:ring 1.6s ease-out}
 @keyframes ring{0%{transform:rotate(0)}10%{transform:rotate(16deg)}25%{transform:rotate(-13deg)}40%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}72%{transform:rotate(3deg)}100%{transform:rotate(0)}}
-.chimewave{position:absolute;left:54.2%;top:62.2%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;border:.15cqw solid rgba(255,240,190,.9);opacity:0;pointer-events:none}
+.chimewave{position:absolute;left:53.8%;top:63%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;border:.15cqw solid rgba(255,240,190,.9);opacity:0;pointer-events:none}
 .ill[data-pick="bell"] .chimewave{animation:chime 1.6s ease-out .1s 2}
 .ill[data-pick="bell"] .chimewave.w2{animation-delay:.6s}
 @keyframes chime{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
