@@ -101,7 +101,7 @@ svg{display:block}
 .slot.gone .bk{visibility:hidden}
 .f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .spine{inset:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u) * 12px) 2px;border-radius:2px 2px 1px 1px;overflow:hidden;transition:box-shadow .4s}
-.spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.1) 14%,rgba(255,255,255,0) 40%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.22));pointer-events:none}
+.spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.04) 14%,rgba(255,255,255,0) 40%,rgba(0,0,0,.03) 70%,rgba(0,0,0,.13));pointer-events:none}
 .side{top:0;left:100%;width:calc(var(--d) * var(--u) * 1px);height:100%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.1)),var(--bg)}
 .lside{top:0;right:100%;width:calc(var(--d) * var(--u) * 1px);height:100%;transform-origin:right center;transform:rotateY(-90deg);background:linear-gradient(270deg,rgba(0,0,0,.34),rgba(0,0,0,.14)),var(--bg)}
 .sp-no{position:relative;font-size:calc(var(--u) * 9px);opacity:.7}
@@ -206,6 +206,9 @@ svg{display:block}
 @media (prefers-reduced-motion:reduce){
   .digit{animation:none!important}
 }
+/* 책장이 반짝거리지 않게: 책 옆면(입체로 겹쳐 그려져 깜빡이던 면)은 그리지 않고, 안 보이는 화면의 숫자 움직임은 멈춰요 */
+.shelf .side,.shelf .lside{display:none}
+.view:not(.on) .digit{animation-play-state:paused}
 /* ---------- 밝은·어두운 화면 단추 ---------- */
 .theme-btn{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(21,24,58,.12);color:var(--ink);transition:background .25s,color .25s,border-color .25s}
 .theme-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
