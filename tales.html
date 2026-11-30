@@ -1845,7 +1845,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 
 <div class="reader" id="reader" hidden>
-  <button class="close" data-act="close" aria-label="책장으로 돌아가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="close" data-act="close" aria-label="메인으로 돌아가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="stage"><div class="travel" id="travel"><div class="book" id="book"></div></div></div>
   <div class="dots" id="dots" aria-hidden="true"></div>
 </div>
@@ -2296,11 +2296,11 @@ function pageJack(){
         `<button class="k12jack" data-p="3" data-act="k12chop" aria-label="도끼질 하기"><img class="a0" src="${IMG.ax0}" alt="" draggable="false"><img class="a1" src="${IMG.ax1}" alt="" draggable="false"><img class="a2" src="${IMG.ax2}" alt="" draggable="false"><img class="a3" src="${IMG.ax3}" alt="" draggable="false"></button>`+
         (d?'':`<div class="k12seq">${dirs.map((x,i)=>`<button class="k12cap${i?'':' on'}" data-act="k12key" data-i="${i}" data-d="${x}" aria-label="${nm[x]} 방향키"><svg viewBox="0 0 24 24" style="rotate:${rot[x]}deg"><path d="M12 3L20 13H15V21H9V13H4Z" fill="currentColor"/></svg></button>`).join('')}</div>`)+`</div>` } },
     ...(C.loot==='harp'?[{ kind:'scene', img:'k13bg', ar:2, tx:[53,4,38],
-      text:'집으로 돌아온 잭이 황금 하프의 줄을 튕기자 아름다운 노래가 흘러나왔어요. 엄마와 할아버지, 동생은 귀를 기울였고, 잭의 가족은 다시는 외롭지도 배고프지도 않게 행복하게 살았답니다.',
+      text:'집으로 돌아온 잭이 황금 하프의 줄을 튕기자 아름다운 노래가 흘러나왔어요. 엄마와 할아버지, 동생은 귀를 기울였고, 잭의 가족은 다시는 외롭지도 배고프지도 않게 행복하게 살았어요.',
       fx:()=>nj('mother_happy','k13fam k13mom')+nj('grandfather_stand','k13fam k13old')+nj('girl_receive','k13fam k13girl')+nj('jack_harp_harp_stand','k13fam k13jack')+
         `<button class="k13harp" data-act="k13harp" aria-label="하프 줄 튕기기">${[0,1,2,3,4,5].map(i=>`<span data-i="${i}"></span>`).join('')}</button>` }]:[
     { kind:'scene', img:'k13bg', ar:2, tx:[53,4,38],
-      text:'잭과 엄마는 꼭 끌어안았어요. 암탉은 날마다 황금알을 낳아 주었고, 잭과 엄마는 다시는 배고프지 않게 행복하게 살았답니다.',
+      text:'잭과 엄마는 꼭 끌어안았어요. 암탉은 날마다 황금알을 낳아 주었고, 잭과 엄마는 다시는 배고프지 않게 행복하게 살았어요.',
       fx:()=>`<img class="k13hug" src="${IMG.k13hug}" alt="잭과 엄마" draggable="false">`+
         `<img class="k13hen" src="${IMG.hen12}" alt="" draggable="false">`+
         `<button class="k13egg" data-act="k13egg" aria-label="황금알 바구니"><img src="${IMG.eggbk}" alt="" draggable="false"></button>` }]),
@@ -2381,7 +2381,7 @@ function render(i){
     sp.classList.add('fin');
     const strip=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent.trim() };
     const story=pages.slice(0,i).filter(q=>q.kind==='scene').map(q=>strip(val(q.text))).filter(Boolean);
-    sp.innerHTML=`<div class="page L"><div class="finart"><span class="finpic" style="background-image:url(${IMG[state.story==='jack'?'k13bg':'bg1']})"></span></div><p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">책장으로</button><span aria-hidden="true">·</span><button data-act="closebook">책 덮기</button></p></div>
+    sp.innerHTML=`<div class="page L"><div class="finart"><span class="finpic" style="background-image:url(${IMG[state.story==='jack'?'k13bg':'bg1']})"></span></div><p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">메인으로</button></p></div>
       <div class="page R"><div class="credits" tabindex="0" aria-label="지금까지의 이야기"><div class="crin">
         <p class="crt">${s.title}</p><p class="crsub">내가 고른 이야기</p>
         ${story.map(t=>`<p class="crp">${t}</p>`).join('')}
@@ -2396,7 +2396,7 @@ function render(i){
       :`<div class="endart home"><span class="sun"></span>${duo()}</div>`;
     sp.innerHTML=`<div class="page L">${art}</div>
       <div class="page R"><div class="endtext"><h3>${p.h}</h3><p>${p.text}</p>
-      <div class="btns"><button class="btn main" data-act="restart">처음부터 다시 읽기</button><button class="btn" data-act="close">책장으로 돌아가기</button></div></div></div>`;
+      <div class="btns"><button class="btn main" data-act="restart">처음부터 다시 읽기</button><button class="btn" data-act="close">메인으로</button></div></div></div>`;
   }
   return sp;
 }
@@ -3282,7 +3282,7 @@ function ghPages(){return [
  {kind:'scene',img:'ghRoom',ar:2,visualPage:102,jrScene:'gift',need:'ghGift',tx:[4,4,39],
   text:()=>state.choice.ghHarvest?ghStateText('“온실을 살려 줘서 고맙구나.” 거인은 잭에게 마법 콩 세 알을 건넸어요. “이 콩을 땅에 심고 정성껏 돌보렴. 네가 나눈 친절처럼 풍성하게 자랄 거야.”','ghGift','잭은 콩이 든 주머니를 꼭 쥐고, 거인과 다음 만남을 약속했어요.'):'잭은 잘 익은 콩깍지를 하나씩 따서 바구니에 담았어요. 온실에는 다시 생기가 가득했어요. “이제 다른 화분에도 물을 나눠 줄 수 있겠네요!”',fx:()=>ghGiftScene()},
  {kind:'scene',img:'k2bg',ar:2,visualPage:103,jrScene:'share',need:'ghShare',tx:[5,4,42],
-  text:()=>ghStateText('거인과 인사를 나눈 잭은 콩나무를 타고 집으로 돌아왔어요. 선물 받은 콩을 엄마와 심자, 날마다 먹을 콩이 넉넉히 열렸어요. 잭은 이웃에게도 수확을 나누었답니다.','ghShare','서로를 돕는 마음이 마을을 풍요롭게 했고, 잭에게는 구름 위의 새 친구도 생겼어요.'),fx:()=>ghShareScene()},
+  text:()=>ghStateText('거인과 인사를 나눈 잭은 콩나무를 타고 집으로 돌아왔어요. 선물 받은 콩을 엄마와 심자, 날마다 먹을 콩이 넉넉히 열렸어요. 잭은 이웃에게도 수확을 나누었어요.','ghShare','서로를 돕는 마음이 마을을 풍요롭게 했고, 잭에게는 구름 위의 새 친구도 생겼어요.'),fx:()=>ghShareScene()},
  {kind:'fin',visualPage:104,jrScene:'greenhouse-end'}
 ]}
 
@@ -3731,10 +3731,10 @@ function cwPlantFx(){const done=!!state.choice.cwPlant;return `<div class="cw-la
  (done?cwRainHTML():'')+
  cwHint(done?'구름꽃이 비를 불러와 밭을 촉촉하게 적셨어요.':'밭 위의 씨앗을 눌러 심어 주세요.')+'</div>';}
 function cwPages(){return [
- {kind:'scene',img:'cwBg',ar:2,visualPage:201,cwScene:'bridge',need:'cwBridge',tx:[4,4,40],text:()=> '성 옆에서 작은 울음소리가 들렸어요. 구름새 앞의 길이 군데군데 끊겨 있었지요. “둥지로 돌아갈 수가 없어.” 잭은 흩어진 구름을 모아 길을 이어 주기로 했어요.'+(state.choice.cwBridge?' <span class="res">“고마워! 저 너머에 바람에 갇힌 씨앗들도 있어.”</span>':''),fx:cwBridgeFx},
+ {kind:'scene',img:'cwBg',ar:2,visualPage:201,cwScene:'bridge',need:'cwBridge',tx:[4,4,40],text:()=> '성 옆에서 작은 울음소리가 들렸어요. 구름새 앞의 길이 군데군데 끊겨 있었어요. “둥지로 돌아갈 수가 없어.” 잭은 흩어진 구름을 모아 길을 이어 주기로 했어요.'+(state.choice.cwBridge?' <span class="res">“고마워! 저 너머에 바람에 갇힌 씨앗들도 있어.”</span>':''),fx:cwBridgeFx},
  {kind:'scene',img:'cwBg',ar:2,visualPage:202,cwScene:'seeds',need:'cwSeeds',tx:[4,4,40],text:()=> '구름길을 건넌 잭은 빙글빙글 도는 씨앗들을 발견했어요. 구름새가 말했어요. “내가 둥지로 가져가던 구름꽃 씨앗이야. 바람 때문에 빠져나오지 못하고 있어.” 잭은 씨앗을 하나씩 꺼냈어요.'+(state.choice.cwSeeds?' <span class="res">구름새는 고마움의 표시로 씨앗 세 알을 잭에게 선물했어요.</span>':''),fx:cwSeedFx},
  {kind:'scene',ar:2,visualPage:203,cwScene:'flight',need:'cwRide',tx:[4,4,40],text:()=> '“이제 내가 도와줄게. 등에 올라타!” 잭은 구름새의 등에 조심스럽게 앉았어요. 구름새가 날개를 펴자, 구름 위 성과 콩나무가 천천히 멀어졌어요.'+(state.choice.cwRide?' <span class="res">지붕들 사이로 익숙한 잭의 집이 보였어요.</span>':''),fx:cwRideFx},
- {kind:'scene',img:'k2bgc',ar:2,visualPage:204,cwScene:'garden',need:'cwPlant',tx:[4,4,40],text:()=> '집에 돌아온 잭은 엄마와 함께 구름꽃 씨앗을 심었어요. 싹이 자라자 그 위로 작은 비구름이 모여들었지요. 구름꽃은 비가 부족한 날마다 밭을 촉촉하게 적셔 주었어요.'+(state.choice.cwPlant?' <span class="res">잭과 마을 사람들은 풍성한 수확을 나누었고, 구름새는 종종 새 소식을 전하러 찾아왔답니다.</span>':''),fx:cwPlantFx},
+ {kind:'scene',img:'k2bgc',ar:2,visualPage:204,cwScene:'garden',need:'cwPlant',tx:[4,4,40],text:()=> '집에 돌아온 잭은 엄마와 함께 구름꽃 씨앗을 심었어요. 싹이 자라자 그 위로 작은 비구름이 모여들었어요. 구름꽃은 비가 부족한 날마다 밭을 촉촉하게 적셔 주었어요.'+(state.choice.cwPlant?' <span class="res">잭과 마을 사람들은 풍성한 수확을 나누었고, 구름새는 종종 새 소식을 전하러 찾아왔어요.</span>':''),fx:cwPlantFx},
  {kind:'fin',visualPage:205,cwScene:'end'}];}
 const cwPreviousPages=pageJack;
 pageJack=function(){const old=cwPreviousPages();const castle={...old[5],need:'cwPath',cwScene:'fork',text:()=> '콩나무 꼭대기에 오른 잭 앞에 커다란 성이 나타났어요. 성문에서는 고소한 냄새가, 옆 구름길에서는 새의 울음소리가 들려왔어요. 잭은 어디로 가 볼까요?'+(state.choice.cwPath==='cloud'?' <span class="res">잭은 울음소리가 들리는 구름길로 향했어요.</span>':state.choice.cwPath?' <span class="res">잭은 성문을 두드렸어요.</span>':''),fx:()=>{
@@ -3787,6 +3787,8 @@ document.addEventListener('pointercancel',()=>{if(cwDrag){cwDrag.a.style.transfo
 .cw-bridge.arrived .cw-walk{opacity:0}
 .cw-bridge.arrived .cw-jack2{opacity:1}
 .cw-bridge.complete.arrived .cw-jack:not(.cw-jack2){opacity:0}
+/* 구름길을 다 이으면 잭이 구름에 가려지지 않게 구름 앞에 서요 */
+.cw-bridge .cw-jack,.cw-bridge .cw-walk{z-index:6;pointer-events:none}
 .cw-bridge .cw-walk img{position:absolute;left:0;bottom:0;height:100%;width:auto}
 .cw-slot{border:.3cqh dashed #b08a4a!important;background:rgba(255,252,240,.6)!important}
 .cw-slot img{opacity:.35!important}
@@ -3871,16 +3873,16 @@ function pgAfter(){const v=state.choice.pgEnd,done=!!v;return `<div class="pg-sc
 function pgEnding(){const soup=state.choice.pgEnd==='soup';return `<div class="pg-scene pg-ending${soup?' with-wolf':''}">${pgHome(2,'left:52%;bottom:15%;width:39%')}${soup?pgRestWolf('left:22%;bottom:9%;height:31%','pg-friend-wolf')+pgSoupTable('left:40%;bottom:0%;width:20%'):''}${[0,1,2].map(i=>`<button class="pg-end-pig" data-act="pg-cheer" style="left:${soup?63+i*10.5:14+i*14}%;bottom:8%;width:${soup?11:12}%" aria-label="${PG_NAMES[i]}와 이야기하기">${pgNeutral(i,'position:relative;width:100%')}</button>`).join('')}</div>`;}
 function pagePigs(){const C=state.choice,inside=C.pgHide==='inside';return [
  {kind:'scene',img:'pgDeparture',ar:2,tx:[49,3,43],text:'엄마의 농가 마당에 아기돼지 삼형제가 모였어요. 오늘은 각자의 집을 지으러 떠나는 날이에요. “무슨 일이 생기면 서로 도와주자!” 삼형제는 열린 대문을 지나 들판과 숲가, 과수원으로 향했어요.',fx:pgOpening},
- {kind:'scene',img:'pgMeadow',ar:2,need:'pgBuild',tx:[5,3,38],text:()=>'첫째는 들판에 짚벽을 세웠어요. 지붕에는 아직 나무 골조가 드러난 곳이 두 군데 남아 있었지요. “이것만 덮으면 쉴 수 있겠다!” 첫째 옆에는 마지막 짚단 두 개가 놓여 있었어요.'+(C.pgBuild?' <span class="res">짚단을 모두 얹자 포근한 지붕이 완성됐어요. 첫째는 뿌듯한 마음으로 집 안에 들어갔어요.</span>':''),fx:pgBuild},
- {kind:'scene',img:'pgMeadow',ar:2,need:'pgEscapeStraw',tx:[5,3,39],text:()=>'첫째가 잠깐 쉬려던 참에, 풀숲에서 늑대가 나타났어요. “문을 열어라!” 첫째는 놀라 문을 꼭 닫았지요. 늑대는 얇은 짚벽을 보고 숨을 크게 들이마셨어요.'+(C.pgEscapeStraw?' <span class="res">후우—! 짚집이 무너졌어요. 첫째는 엄마 집을 떠날 때 했던 약속을 떠올리며 숲가의 둘째에게 달려갔어요.</span>':''),fx:()=>pgEscape(0)},
+ {kind:'scene',img:'pgMeadow',ar:2,need:'pgBuild',tx:[5,3,38],text:()=>'첫째는 들판에 짚벽을 세웠어요. 지붕에는 아직 나무 골조가 드러난 곳이 두 군데 남아 있었어요. “이것만 덮으면 쉴 수 있겠다!” 첫째 옆에는 마지막 짚단 두 개가 놓여 있었어요.'+(C.pgBuild?' <span class="res">짚단을 모두 얹자 포근한 지붕이 완성됐어요. 첫째는 뿌듯한 마음으로 집 안에 들어갔어요.</span>':''),fx:pgBuild},
+ {kind:'scene',img:'pgMeadow',ar:2,need:'pgEscapeStraw',tx:[5,3,39],text:()=>'첫째가 잠깐 쉬려던 참에, 풀숲에서 늑대가 나타났어요. “문을 열어라!” 첫째는 놀라 문을 꼭 닫았어요. 늑대는 얇은 짚벽을 보고 숨을 크게 들이마셨어요.'+(C.pgEscapeStraw?' <span class="res">후우—! 짚집이 무너졌어요. 첫째는 엄마 집을 떠날 때 했던 약속을 떠올리며 숲가의 둘째에게 달려갔어요.</span>':''),fx:()=>pgEscape(0)},
  {kind:'scene',img:'pgWoodGrove',ar:2,need:'pgHide',tx:[5,3,39],text:()=>'숲가의 둘째는 나무집을 막 완성한 참이었어요. 그때 첫째가 헐레벌떡 달려왔어요. “늑대가 쫓아와!” 문 뒤에는 숨을 곳이 있었고, 집 옆 샛길은 셋째의 과수원으로 이어져 있었어요.'+(C.pgHide==='inside'?' <span class="res">둘째가 문을 열었어요. “형, 안으로 들어와! 함께 버텨 보자.” 두 형제는 문을 붙잡았어요.</span>':C.pgHide==='back'?' <span class="res">둘째는 샛길을 가리켰어요. “먼저 셋째에게 도움을 청해! 나도 따라갈게.” 첫째는 과수원 쪽으로 달려갔어요.</span>':''),fx:pgHide},
- {kind:'scene',img:'pgWoodGrove',ar:2,need:'pgEscapeWood',tx:[5,3,39],text:()=>inside?'첫째가 숨을 돌리기도 전에 늑대가 나무집 앞에 도착했어요. 늑대가 바람을 불자 창틀과 나무판이 덜컹거렸어요. “여기도 오래 버티지 못하겠어. 셋째에게 가자!”'+(C.pgEscapeWood?' <span class="res">두 번째 입김에 나무판이 흩어졌어요. 두 형제는 언덕길을 따라 과수원으로 달렸어요.</span>':''):'늑대는 첫째를 따라 숲가까지 왔어요. 둘째가 문을 붙잡고 있는 동안, 첫째는 샛길로 언덕을 넘었지요. 나무집이 덜컹거리자 둘째도 빠져나갈 틈을 찾았어요.'+(C.pgEscapeWood?' <span class="res">나무집이 무너지는 순간 둘째는 옆길로 달려 나왔어요. 언덕 위에서는 첫째가 손을 흔들고 있었어요.</span>':''),fx:()=>pgEscape(1,!inside)},
+ {kind:'scene',img:'pgWoodGrove',ar:2,need:'pgEscapeWood',tx:[5,3,39],text:()=>inside?'첫째가 숨을 돌리기도 전에 늑대가 나무집 앞에 도착했어요. 늑대가 바람을 불자 창틀과 나무판이 덜컹거렸어요. “여기도 오래 버티지 못하겠어. 셋째에게 가자!”'+(C.pgEscapeWood?' <span class="res">두 번째 입김에 나무판이 흩어졌어요. 두 형제는 언덕길을 따라 과수원으로 달렸어요.</span>':''):'늑대는 첫째를 따라 숲가까지 왔어요. 둘째가 문을 붙잡고 있는 동안, 첫째는 샛길로 언덕을 넘었어요. 나무집이 덜컹거리자 둘째도 빠져나갈 틈을 찾았어요.'+(C.pgEscapeWood?' <span class="res">나무집이 무너지는 순간 둘째는 옆길로 달려 나왔어요. 언덕 위에서는 첫째가 손을 흔들고 있었어요.</span>':''),fx:()=>pgEscape(1,!inside)},
  {kind:'scene',img:'pgBrickYard',ar:2,need:'pgBrickDoor',tx:[5,3,39],text:()=>(inside?'언덕을 오르자 과수원 옆에 셋째의 벽돌집이 보였어요. 두 형제의 목소리를 들은 셋째가 문을 열었어요.':'첫째가 셋째에게 도움을 청하고 있을 때, 둘째도 언덕 위에 도착했어요. 셋째가 서둘러 문을 열었어요.')+' “형들, 어서 들어와! 이번에는 셋이 함께 지키자.”'+(C.pgBrickDoor?' <span class="res">모두 들어온 것을 확인한 셋째가 문을 닫았어요. 뒤따라오던 늑대의 발소리가 가까워졌어요.</span>':''),fx:pgBrickHome},
- {kind:'scene',img:'pgInterior',ar:2,need:'pgBolt',tx:[5,3,38],text:()=>'문을 닫자 늑대가 밖에서 문고리를 덜컥거렸어요. “빗장도 걸어야 해!” 셋째가 문 안쪽의 나무 막대를 가리켰어요. 첫째와 둘째도 곁으로 달려와 힘을 보탰지요.'+(C.pgBolt?' <span class="res">덜컥! 빗장이 걸리자 문이 단단히 잠겼어요. 삼형제는 귀를 기울이며 바깥의 소리를 들었어요.</span>':''),fx:pgBolt},
+ {kind:'scene',img:'pgInterior',ar:2,need:'pgBolt',tx:[5,3,38],text:()=>'문을 닫자 늑대가 밖에서 문고리를 덜컥거렸어요. “빗장도 걸어야 해!” 셋째가 문 안쪽의 나무 막대를 가리켰어요. 첫째와 둘째도 곁으로 달려와 힘을 보탰어요.'+(C.pgBolt?' <span class="res">덜컥! 빗장이 걸리자 문이 단단히 잠겼어요. 삼형제는 귀를 기울이며 바깥의 소리를 들었어요.</span>':''),fx:pgBolt},
  {kind:'scene',img:'pgBrickYard',ar:2,need:'pgWord',tx:[5,3,39],text:()=>'늑대는 언덕길에서 숨을 고른 뒤, 셋째의 <span class="pgw-slot'+(C.pgWord&&C.pgWord!=='text'?' gone':'')+'">튼튼한</span> 벽돌집을 향해 있는 힘껏 바람을 불었어요. 후우우—!'+(C.pgWord==='home'?' <span class="res">바람에 날아간 “튼튼한”을 벽돌집에 꼭 붙이자, 집은 더욱 든든해졌어요. “벽돌을 꼼꼼히 쌓길 잘했어!”</span>':C.pgWord==='wolf'?' <span class="res">“튼튼한”이 붙은 늑대의 숨이 한층 거세졌어요! 벽돌집은 버텼지만, 삼형제는 다른 방법을 찾아야 했어요.</span>':C.pgWord==='text'?' <span class="res">나뭇잎만 흔들렸을 뿐, 벽돌집은 꿈쩍도 하지 않았어요.</span>':''),fx:pgBrickWind},
- {kind:'scene',img:'pgHearth',ar:2,need:'pgStop',tx:[5,3,39],text:()=>(C.pgWord==='home'?'“튼튼한” 벽돌집은 아무리 불어도 끄떡없었어요. 벽으로는 들어갈 수 없다는 걸 안 늑대는 꾀를 냈어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 하나뿐인 빈틈, 굴뚝으로 들어오려는 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':C.pgWord==='wolf'?'거센 바람에 창문이 덜컹거렸지만 벽돌집은 버텼어요. 숨이 찬 늑대는 다른 길을 찾았어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':'잠잠해진 줄 알았는데, 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.')+' 삼형제는 물이 든 솥과 굴뚝 안쪽 덮개를 바라보았어요.'+(C.pgStop==='cap'?' <span class="res">삼형제가 덮개를 밀어 닫았어요. 굴뚝 길이 막히자 늑대는 더 들어오지 못하고 지붕에서 내려갔어요.</span>':C.pgStop==='pot'?' <span class="res">삼형제는 솥에 불을 지펴 물을 펄펄 끓였어요. 굴뚝으로 미끄러져 내려오던 늑대는 그만 끓는 솥에 풍덩! 빠지고 말았어요. 그 뒤로 늑대는 다시는 나타나지 않았답니다.</span>':''),fx:pgRoof},
+ {kind:'scene',img:'pgHearth',ar:2,need:'pgStop',tx:[5,3,39],text:()=>(C.pgWord==='home'?'“튼튼한” 벽돌집은 아무리 불어도 끄떡없었어요. 벽으로는 들어갈 수 없다는 걸 안 늑대는 꾀를 냈어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 하나뿐인 빈틈, 굴뚝으로 들어오려는 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':C.pgWord==='wolf'?'거센 바람에 창문이 덜컹거렸지만 벽돌집은 버텼어요. 숨이 찬 늑대는 다른 길을 찾았어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':'잠잠해진 줄 알았는데, 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.')+' 삼형제는 물이 든 솥과 굴뚝 안쪽 덮개를 바라보았어요.'+(C.pgStop==='cap'?' <span class="res">삼형제가 덮개를 밀어 닫았어요. 굴뚝 길이 막히자 늑대는 더 들어오지 못하고 지붕에서 내려갔어요.</span>':C.pgStop==='pot'?' <span class="res">삼형제는 솥에 불을 지펴 물을 펄펄 끓였어요. 굴뚝으로 미끄러져 내려오던 늑대는 그만 끓는 솥에 풍덩! 빠지고 말았어요. 그 뒤로 늑대는 다시는 나타나지 않았어요.</span>':''),fx:pgRoof},
  {kind:'scene',img:'pgBrickYard',ar:2,need:'pgEnd',tx:[5,3,39],text:()=>'마당이 조용해지자 셋째가 창문을 조금 열었어요. 늑대는 숲으로 이어지는 길가에 풀죽어 앉아 있었어요. “배가 고팠어. 그래도 집을 무너뜨린 건 내 잘못이야.” 삼형제는 서로를 바라보았어요.'+(C.pgEnd==='soup'?' <span class="res">“다시는 우리를 위협하지 않고, 망가뜨린 집을 고쳐 준다면 수프를 나눠 줄게.” 늑대는 고개를 끄덕였어요.</span>':C.pgEnd==='lock'?' <span class="res">“오늘은 돌아가 줘. 우리는 아직 무서워.” 삼형제는 창문을 닫았어요. 늑대는 사과하고 숲길로 돌아갔어요.</span>':''),fx:pgAfter},
- {kind:'scene',img:'pgBrickYard',ar:2,tx:[5,3,39],text:()=>C.pgEnd==='soup'?'며칠 뒤, 늑대는 약속대로 짚과 나무를 모아 두 형제의 집을 고쳐 주었어요. 일을 마친 뒤에는 벽돌집 마당에서 따뜻한 수프를 나누었지요. 삼형제는 서로 돕는 새 이웃을 얻게 되었답니다.':'늑대가 떠난 뒤 삼형제는 함께 무너진 집들을 고쳤어요. 첫째와 둘째는 셋째에게 튼튼하게 짓는 법을 배웠지요. 각자의 집이 완성될 때까지 세 형제는 벽돌집에서 서로를 돌보며 지냈답니다.',fx:pgEnding},
+ {kind:'scene',img:'pgBrickYard',ar:2,tx:[5,3,39],text:()=>C.pgEnd==='soup'?'며칠 뒤, 늑대는 약속대로 짚과 나무를 모아 두 형제의 집을 고쳐 주었어요. 일을 마친 뒤에는 벽돌집 마당에서 따뜻한 수프를 나누었어요. 삼형제는 서로 돕는 새 이웃을 얻게 되었어요.':'늑대가 떠난 뒤 삼형제는 함께 무너진 집들을 고쳤어요. 첫째와 둘째는 셋째에게 튼튼하게 짓는 법을 배웠어요. 각자의 집이 완성될 때까지 세 형제는 벽돌집에서 서로를 돌보며 지냈어요.',fx:pgEnding},
  {kind:'fin'}];}
 const pgOriginalPagesFor=pagesFor;
 pagesFor=function(id){return id==='pigs'?pagePigs():pgOriginalPagesFor(id);};
@@ -4321,7 +4323,7 @@ const PF=pagesFor;
 pagesFor=function(id){ let P=PF(id); if(id!=='jack') return P;
   P=P.filter(p=>!(p&&p.need==='jhide'));
   const i=P.findIndex(p=>p&&p.need==='cwPath'&&!p.cc); if(i<0) return P; const C=state.choice;
-  const pg={kind:'scene',img:'ccBg',ar:2,need:'cwPath',cc:1,cwScene:'fork',tx:[4,4,40],text:()=>'콩나무 꼭대기에 다다르자 눈앞에 두꺼운 구름이 잔뜩 끼어 있었어요. 구름 너머에서 무언가 커다란 그림자가 어른거렸지요.'+(C.cwPath==='cloud'?' <span class="res">구름이 걷히자 하얀 성이 나타났어요. 그런데 옆 구름 위에서 새가 울고 있었어요. 잭은 새에게 가 보기로 했어요.</span>':C.cwPath?' <span class="res">구름이 걷히자 하얀 성이 나타났어요. 잭은 구름을 밟고 성문 쪽으로 걸어갔어요.</span>':''),fx:ccScene};
+  const pg={kind:'scene',img:'ccBg',ar:2,need:'cwPath',cc:1,cwScene:'fork',tx:[4,4,40],text:()=>'콩나무 꼭대기에 다다르자 눈앞에 두꺼운 구름이 잔뜩 끼어 있었어요. 구름 너머에서 무언가 커다란 그림자가 어른거렸어요.'+(C.cwPath==='cloud'?' <span class="res">구름이 걷히자 하얀 성이 나타났어요. 그런데 옆 구름 위에서 새가 울고 있었어요. 잭은 새에게 가 보기로 했어요.</span>':C.cwPath?' <span class="res">구름이 걷히자 하얀 성이 나타났어요. 잭은 구름을 밟고 성문 쪽으로 걸어갔어요.</span>':''),fx:ccScene};
   /* 꼭대기에 오르면 구름 없이 성이 바로 보여요 (구름 걷기는 없앴어요) */
   P=[...P]; P[i]={...P[i],cc:1};
   // harp wakes the giant on the escape page
@@ -4497,7 +4499,7 @@ const P0=pagePigs;
 pagePigs=function(){ const P=P0(); if(state.choice.pgStop!=='pot') return P; const C=state.choice;
   const Q=P.filter(p=>p.need!=='pgEnd');
   const e=Q.findIndex((p,i)=>i>0&&!p.need&&p.kind==='scene'&&Q[i-1].need==='pgStop');
-  if(e>=0) Q[e]={...Q[e],text:'늑대가 사라진 뒤 삼형제는 함께 무너진 집들을 다시 지었어요. 첫째와 둘째는 셋째에게 튼튼하게 짓는 법을 배웠지요. 그 뒤로 삼형제는 서로 도우며 오래오래 행복하게 살았답니다.'};
+  if(e>=0) Q[e]={...Q[e],text:'늑대가 사라진 뒤 삼형제는 함께 무너진 집들을 다시 지었어요. 첫째와 둘째는 셋째에게 튼튼하게 짓는 법을 배웠어요. 그 뒤로 삼형제는 서로 도우며 오래오래 행복하게 살았어요.'};
   return Q };
 })();
 </script>
@@ -4644,7 +4646,8 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-flip:not(.mb-studio) .mb-backcover,.mb-flip:not(.mb-studio) .mb-side{display:none}
 .mb-flip.mb-studio .mb-backpage{display:none}
 .mb-flip.mb-studio{transform-origin:50% 50%;pointer-events:none}   /* 책 자체는 누르지 않고(돌리기는 바깥에서 처리), 그리는 면만 눌려요 */
-.mb-flip.mb-studio::before{display:none}
+.mb-flip::before{transition:opacity .45s ease}
+.mb-flip.mb-studio::before{opacity:0}
 .mb-flip.mb-studio .face.front{transform:translateZ(calc(var(--D) / 2))}
 .mb-flip.mb-studio .face.back{transform:rotateY(180deg) translateZ(calc(var(--D) / 2))}
 .mb-flip.mb-studio .face .shade{display:none}
@@ -4699,7 +4702,10 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-wash{position:absolute;inset:0;z-index:-1;background:#fff;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .reader.mb-white .mb-wash{opacity:1}
 .reader.mb-white .close{background:#fff!important;border-color:rgba(21,24,58,.12)!important;color:#15183a!important;box-shadow:0 1px 3px rgba(20,20,60,.06)}
-.reader.mb-covermode .dots{opacity:0;transition:opacity .4s}
+.reader.mb-covermode .dots{opacity:0;visibility:hidden;transition:none}
+/* 덮이는 책은 꾸미기 자리로 한 번에, 천천히 미끄러져 가요. 원근도 갑자기 바뀌지 않게 */
+.book.closed.mb-go{transform:translateY(calc(0px - var(--mbShiftY,0px))) scale(var(--mbScale,1)) translateX(calc(-25% - var(--mbShift,0px)));
+  transition:transform .95s cubic-bezier(.45,.05,.3,1),perspective .7s ease,perspective-origin .7s ease}
 body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!important;border-color:#15183a!important;box-shadow:0 .5em 1.4em rgba(20,20,60,.25)!important}
 
 /* --- 덮인 책 옆의 꾸미기 판: 메인의 하얀 카드와 같은 모습 --- */
@@ -5013,7 +5019,8 @@ function decorate(sp){
   if(crt){crt.dataset.orig=crt.textContent;crt.insertAdjacentHTML('afterend','<p class="mb-byline"></p>')}
   syncCredits(sp);
   const go=()=>closeToCover(sp);
-  const cta=sp.querySelector('.mb-cta'); if(cta) cta.addEventListener('click',go);
+  /* 단추를 눌러도 이야기 글이 한꺼번에 펼쳐지지 않게(덮이기 직전에 글이 바뀌어 보이지 않게) 여기서 멈춰요 */
+  const cta=sp.querySelector('.mb-cta'); if(cta) cta.addEventListener('click',e=>{e.stopPropagation();go()});
   if(shared){
     sp.classList.add('shared-cover');
     coverCanvas('f',M,2,400,400,400/36).then(cv=>{const art=sp.querySelector('.page.L .finart');if(!art) return;cv.className='fin-cover';cv.setAttribute('role','img');cv.setAttribute('aria-label',`${M.t} 표지`);art.appendChild(cv)}).catch(e=>console.warn('shared cover',e));
@@ -5394,6 +5401,7 @@ function wash(on){if(!mbWash){mbWash=document.createElement('div');mbWash.classN
 function closeToCover(sp){
   const M=sp._mb;if(!M||M.closed||state.busy||!sp.isConnected) return;
   state.busy=true;M.closed=true;
+  try{cancelAnimationFrame(crRAF)}catch(e){}   // 끝 장 글이 흘러가는 걸 멈춰요: 덮이는 동안 글이 움직이지 않게
   const ui=M.ui||(M.ui=buildCoverUI(sp)),fc=ui.fc;
   ui.sync();
   const bp=fc.querySelector('.mb-backpage');bp.innerHTML='';
@@ -5402,28 +5410,30 @@ function closeToCover(sp){
   fc.classList.remove('mb-studio');ui.rx=0;ui.ry=0;
   fc.style.transform='rotateY(-180deg)';
   book.appendChild(ui.ground);book.appendChild(fc);ui.fit();
+  // 꾸미기 판이 놓일 자리를 미리 재 두고, 덮이는 책이 한 번에 그 자리로 미끄러져 가요 (가운데 갔다가 다시 옆으로 가지 않게)
+  reader.appendChild(ui.panel);sizePanel(ui);studioShift(ui);
   // 왼쪽 판과 종이는 넘어가는 장과 함께 들려요: 그 자리에 빈 종이가 남지 않게 바로 치워요
   book.classList.add('snap','boardR');
   sp.style.clipPath='inset(0 0 0 50%)';
   requestAnimationFrame(()=>requestAnimationFrame(()=>book.classList.remove('snap')));
   reader.classList.add('mb-covermode');
-  const D=reduced?1:680,E='cubic-bezier(.45,.05,.3,1)';
+  const D=reduced?1:860,E='cubic-bezier(.45,.05,.3,1)';
   const f=fc.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],{duration:D,easing:E,fill:'forwards'});
   const bsh=fc.querySelector('.face.back .shade'),fsh=fc.querySelector('.face.front .shade');
   bsh.animate([{opacity:0},{opacity:.6}],{duration:D,fill:'forwards'});
   fsh.animate([{opacity:.6},{opacity:0}],{duration:D,fill:'forwards'});
   // 장이 넘어가는 동안 책이 가운데로 미끄러져 와요 (따로 기다리지 않아요)
   const slideAt=reduced?0:D*.38;
-  setTimeout(()=>{if(fc.isConnected&&M.closed) book.classList.add('closed')},slideAt);
+  setTimeout(()=>{if(fc.isConnected&&M.closed) book.classList.add('closed','mb-go')},slideAt);
   setTimeout(()=>{try{footstep(.2)}catch(e){}},D*.85);
   f.onfinish=()=>{
     fc.style.transform='rotateY(0deg)';f.cancel();bsh.getAnimations().forEach(a=>a.cancel());fsh.getAnimations().forEach(a=>a.cancel());
-    sp.style.visibility='hidden';book.classList.add('closed');
-    const rest=reduced?0:Math.max(40,slideAt+560-D-80);
+    sp.style.visibility='hidden';book.classList.add('closed','mb-go');
+    const rest=reduced?0:90;
     setTimeout(()=>{
       if(!fc.isConnected) return;
       // 입체 책으로: 책등·뒤표지·종이 단면이 생기고, 살짝 돌아가며 옆모습을 보여 줘요
-      reader.appendChild(ui.panel);sizePanel(ui);
+      if(!ui.panel.isConnected){reader.appendChild(ui.panel);sizePanel(ui)}
       studioShift(ui);
       book.classList.add('mb-studio');fc.classList.add('mb-studio');M.studio=true;applyTurn(ui);ui.fit();wash(true);
       turnTo(ui,-8,26,reduced?0:520);
@@ -5444,7 +5454,7 @@ function reopenBook(sp){
   turnTo(ui,0,0,reduced?0:600).then(()=>{
     const fc=ui.fc;
     fc.classList.remove('mb-studio');book.classList.remove('mb-studio');M.studio=false;ui.rx=0;ui.ry=0;fc.style.transform='rotateY(0deg)';
-    book.classList.remove('closed');
+    book.classList.remove('closed','mb-go');
     sp.style.visibility='';
     const D=reduced?1:1000;
     const f=fc.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:D,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards',delay:reduced?0:250});
@@ -5455,6 +5465,7 @@ function reopenBook(sp){
       fc.querySelectorAll('.shade').forEach(s=>s.getAnimations().forEach(a=>a.cancel()));
       book.classList.add('snap');book.classList.remove('boardR');requestAnimationFrame(()=>requestAnimationFrame(()=>book.classList.remove('snap')));
       reader.classList.remove('mb-covermode');M.closed=false;ui.reopening=false;state.busy=false;
+      try{startCredits()}catch(e){}
     };
   });
 }
@@ -6020,27 +6031,56 @@ html.read-only .cw-status,html.read-only .gh-status{display:none!important}
 </script>
 <style id="choice-hint-css">
 /* 한동안 못 고르고 있으면 가운데에 작게 알려 줘요 */
-.choice-hint{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:40;margin:0;padding:0;background:none;color:#3b2a1e;font-size:1.12em;font-weight:700;line-height:1.3;white-space:nowrap;text-shadow:0 0 .2em #fcf7ea,0 0 .45em #fcf7ea;pointer-events:none;animation:chHint .4s ease both}
+.choice-hint{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;z-index:40;margin:0;padding:0;background:none;color:#3b2a1e;font-size:1.12em;font-weight:700;line-height:1.4;text-align:center;word-break:keep-all;text-shadow:0 0 .2em #fcf7ea,0 0 .45em #fcf7ea;pointer-events:none;animation:chHint .4s ease both}
 .choice-hint.out{opacity:0;transition:opacity .25s}
-@keyframes chHint{from{opacity:0;translate:-50% -40%}to{opacity:1;translate:-50% -50%}}
+@keyframes chHint{from{opacity:0;translate:0 -40%}to{opacity:1;translate:0 -50%}}
 /* 잭: 할아버지 손의 콩이 반짝여요 */
 .k1beans img{animation:tapGlow 1.6s ease-in-out infinite}
 </style>
 <script id="choice-hint">
 (function(){
-  const H={path:'사탕 길과 발자국 길 중에 골라 주세요',clue:'지도와 종 중에 골라 주세요',act:'빵과 옆방 문 중에 골라 주세요',
-    cwPath:'성문과 새 중에 골라 주세요',jrPath:'보물과 거인 중에 골라 주세요',loot:'암탉과 하프 중에 골라 주세요',
-    pgHide:'문과 샛길 중에 골라 주세요',pgStop:'굴뚝 덮개와 솥 중에 골라 주세요',pgEnd:'문과 창문 중에 골라 주세요',
-    trade:'할아버지 손의 콩을 잭에게 끌어다 주세요'};
+  /* 고르는 장 + 무언가 해야 넘어가는 장 모두: 한동안 가만히 있으면 할 일을 알려 줘요 (새싹이 저절로 자라는 장처럼 저절로 끝나는 장은 빼요) */
+  const blown=sp=>{const e=sp.querySelector('.pg-escape');return !!(e&&e.classList.contains('blown'))};
+  const H={
+    /* 헨젤과 그레텔 */
+    path:'사탕 길과 발자국 길 중에 골라 주세요',act:'빵과 옆방 문 중에 골라 주세요',
+    win:'덧창을 옆으로 끌어 열어 주세요',out:'창틀의 그레텔을 아래로 끌어 내려 주세요',
+    push:'그레텔을 오른쪽으로 끌어 할머니를 밀어 주세요',free:'열쇠를 헨젤이 갇힌 우리로 끌어다 놓아 주세요',
+    clue:'지도를 옆으로 끌어 펼치거나, 종을 좌우로 흔들어 주세요',fairy:'종을 좌우로 흔들어 요정을 불러 주세요',
+    follow:'반짝이는 빛을 차례로 눌러 요정을 따라가 주세요',cart:'수레를 오른쪽으로 끌어 밀어 주세요',
+    home:'멀리 보이는 오두막을 눌러 주세요',enter:'오두막 문을 눌러 두드려 주세요',
+    cross:'아이들을 한 명씩 배로 끌어다 태워 주세요',row:'배를 왼쪽으로 끌었다 놓으며 노를 저어 주세요',
+    /* 잭과 콩나무 */
+    trade:'할아버지 손의 콩을 잭에게 끌어다 주세요',plant:'모종삽, 콩, 물뿌리개를 차례로 밭에 끌어다 주세요',
+    climb:'잭을 위로 끌어 콩나무를 올라가 주세요',cwPath:'성문과 새 중에 골라 주세요',
+    cwBridge:'구름 조각을 끊긴 길의 빈자리로 끌어다 놓아 주세요',cwSeeds:'바람에 걸린 씨앗을 눌러 하나씩 꺼내 주세요',
+    cwRide:'구름새를 눌러 집으로 날아가 주세요',cwPlant:'씨앗을 눌러 밭에 심어 주세요',
+    hide:'나무 상자를 눌러 잭을 숨겨 주세요',egg:'암탉을 눌러 황금알을 받아 주세요',
+    jrPath:'보물과 거인 중에 골라 주세요',ghEnter:'문을 눌러 온실로 들어가 주세요',
+    ghWater:'나무 조각을 끊긴 물길에 끼우고 밸브를 돌려 주세요',ghBloom:'콩나무를 눌러 돌봐 주세요',
+    ghGift:'잘 익은 콩깍지를 눌러 따 주세요',ghShare:'바구니의 콩을 사람들에게 나눠 주세요',
+    loot:'암탉과 하프 중에 골라 주세요',escape:'잭을 눌러 문 쪽으로 도망가게 해 주세요',
+    descend:'잭을 아래로 끌어 콩나무를 내려가 주세요',chop:'도끼를 눌러 콩나무 밑동을 내리쳐 주세요',
+    /* 아기 돼지 삼형제 */
+    pgBuild:'짚단을 지붕 빈자리로 끌어 얹어 주세요',pgWoodBuild:'나무 지붕 조각을 집 위에 끼워 주세요',
+    pgBrickBuild:'벽돌을 빈자리에 끼워 주세요',
+    pgEscapeStraw:sp=>blown(sp)?'첫째를 눌러 오른쪽으로 달아나게 해 주세요':'늑대를 눌러 바람을 불어 주세요',
+    pgHide:'문과 샛길 중에 골라 주세요',
+    pgEscapeWood:sp=>blown(sp)?'둘째를 눌러 오른쪽으로 달아나게 해 주세요':'늑대를 눌러 바람을 불어 주세요',
+    pgBrickDoor:'삼형제가 다 들어가면 문을 눌러 닫아 주세요',pgBolt:'빗장을 오른쪽으로 밀어 문을 잠가 주세요',
+    pgWord:'늑대를 눌러 바람을 불어 보세요',pgStop:'굴뚝 덮개와 솥 중에 골라 주세요',pgEnd:'문과 창문 중에 골라 주세요'};
+  /* 처음에 긴 장면이 먼저 나오는 장은 조금 더 기다렸다가 알려 줘요 */
+  const WAIT={act:7000,push:6500,egg:6000,pgEscapeStraw:4500,pgEscapeWood:4500,pgWord:4500};
   let tm=0;
   const cur=()=>{try{return pagesFor(state.story)[state.page]}catch(e){return null}};
   const open=p=>p&&p.need&&H[p.need]&&state.choice[p.need]==null;
   function hide(){const e=book.querySelector('.choice-hint');if(e){e.classList.add('out');setTimeout(()=>e.remove(),260)}}
   function arm(){clearTimeout(tm);const p=cur();if(!open(p)) return;const pg=state.page;
     tm=setTimeout(()=>{const q=cur(),sp=book.querySelector(':scope > .spread');if(state.page!==pg||!open(q)||!sp||sp.querySelector('.choice-hint')) return;
-      sp.insertAdjacentHTML('beforeend',`<span class="choice-hint" role="status">${H[q.need]}</span>`);
+      const t=typeof H[q.need]==='function'?H[q.need](sp):H[q.need];if(!t) return;
+      sp.insertAdjacentHTML('beforeend',`<span class="choice-hint" role="status">${t}</span>`);
       /* 흰 상자 없이 글씨만: 그 장의 이야기 글과 같은 색·그림자로 (어두운 숲엔 밝은 글씨, 밝은 장면엔 어두운 글씨) */
-      const sen=sp.querySelector('.sen'),h=sp.querySelector('.choice-hint');if(sen&&h){const cs=getComputedStyle(sen);h.style.color=cs.color;h.style.textShadow=cs.textShadow}},3000)}
+      const sen=sp.querySelector('.sen'),h=sp.querySelector('.choice-hint');if(sen&&h){const cs=getComputedStyle(sen);h.style.color=cs.color;h.style.textShadow=cs.textShadow}},WAIT[p.need]||3000)}
   const prev=pageShown;pageShown=function(){const r=prev.apply(this,arguments);hide();arm();return r};
   /* 뭔가 누르면 알림은 사라지고, 다시 3초 동안 못 고르면 또 알려 줘요 */
   book.addEventListener('pointerdown',()=>{hide();arm()},true);
@@ -6070,7 +6110,7 @@ html.read-only .cw-status,html.read-only .gh-status{display:none!important}
 .fin .mb-cta{animation:none!important;opacity:1!important;background:transparent!important;color:#15183a!important;border:1px solid #15183a!important;border-radius:999px!important;
   font:500 .82em/1 "IBM Plex Mono","Gowun Batang",ui-monospace,monospace!important;letter-spacing:.06em;padding:.9em 1.35em!important;box-shadow:none!important}
 .fin .mb-cta:hover,.fin .mb-cta:focus-visible{background:#15183a!important;color:#fff!important;transform:none!important}
-/* 다시 읽기 · 책장으로 · 책 덮기 는 왼쪽 페이지 그림 밑 */
+/* 다시 읽기 · 메인으로 는 왼쪽 페이지 그림 밑 */
 .fin .page.L .crbtns{position:absolute;top:81%;left:12%;right:7%;z-index:3}
 .fin.shared-cover .fin-cover{width:54%;position:relative;top:-4%}
 .fin .credits{top:6%!important}
