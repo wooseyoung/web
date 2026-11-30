@@ -73,8 +73,8 @@ svg{display:block}
 .nums:hover .num:not(:hover) .digit{opacity:.25}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
 .intro-foot{margin-top:clamp(24px,7vh,72px);font-size:13.5px;color:#8a8eb3;text-align:center;line-height:1.7;word-break:keep-all}
-.intro-foot button{color:var(--ink);font-weight:500;padding:0 1px;transition:opacity .2s}
-.intro-foot button:hover{opacity:.6}
+.intro-foot button{color:inherit;font-weight:500;padding:0 1px;transition:color .2s}   /* 회색으로 한 톤 죽여서 */
+.intro-foot button:hover{color:var(--ink)}
 .num.gone .digit{visibility:hidden}
 .intro.picking .num{pointer-events:none}
 .intro.picking .num:not(.chosen){opacity:0;transform:translateY(36px)}
@@ -216,6 +216,12 @@ svg{display:block}
 .shelf .shelf-row,.shelf .slot,.shelf .bk{transform-style:flat}
 .shelf .slot{z-index:var(--zi,1)}
 .shelf .slot:hover,.shelf .slot:focus-visible{z-index:9999}
+/* 꾹 눌러 든 책: 조금 더 들리고 기울어요. 옮기는 동안 이름표·다른 책 들림은 쉬어요 */
+.shelf .slot{-webkit-touch-callout:none;user-select:none}
+.shelf .slot.picking{z-index:10000;cursor:grabbing}
+.shelf .slot.picking .bk{transform:translateY(calc(var(--u) * -34px)) rotate(-3deg);transition:transform .2s;filter:drop-shadow(0 calc(var(--u) * 18px) calc(var(--u) * 14px) rgba(40,30,20,.25))}
+.shelf .reordering .slot:not(.picking):hover .bk{transform:none}
+.shelf .reordering .tip{opacity:0!important}
 /* 책등의 접히는 홈 + 위아래 모서리 */
 .shelf .spine{box-shadow:inset 0 calc(var(--u) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--u) * -2px) 0 rgba(0,0,0,.22)}
 .shelf .spine::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -268,7 +274,7 @@ html[data-theme=dark] .pick-msg{color:var(--ink)}
 <body data-scene="intro">
 
 <header class="chrome">
-  <div class="brand"><b>동화 만들기</b><small>직접 동화를 만들어요</small></div>
+  <div class="brand"><b>동화 만들기</b></div>
   <div class="tools">
     <div class="switch" role="group" aria-label="책 고르는 방법">
       <button type="button" data-scene="intro">책 만들기</button><button type="button" data-scene="shelf">만든 책 읽기</button>
@@ -281,7 +287,7 @@ html[data-theme=dark] .pick-msg{color:var(--ink)}
 <section class="view intro on" id="intro" aria-label="숫자 고르기">
   <div class="intro-copy">
     <h1>숫자 하나를 골라 주세요</h1>
-    <p class="sub">숫자마다 다른 동화가 숨어 있어요.</p>
+    <p class="sub">숫자마다 다른 동화가 숨어있어요!</p>
     <p class="pick-msg" id="pickMsg"></p>
   </div>
   <div class="nums" role="group" aria-label="1, 2, 3 중 하나 고르기">
@@ -464,13 +470,18 @@ function spineHTML(b){
       <div class="f side"></div><div class="f lside"></div>
     </div><span class="ground"></span></div>`;
 }
-const shelfList=()=>BOOKS.filter(b=>b.shared).sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
+/* 책 순서: 기본은 가장 최근 책이 맨 앞. 꾹 눌러 옮긴 순서는 이 기기에 기억해요 (새로 꽂힌 책은 맨 앞) */
+const ORDER_K='moduShelfOrder';
+const readOrder=()=>{try{const v=JSON.parse(localStorage.getItem(ORDER_K)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+const shelfList=()=>{ const pos=new Map(readOrder().map((id,k)=>[id,k]));
+  return BOOKS.filter(b=>b.shared).sort((a,b)=>{ const pa=pos.has(a.docId)?pos.get(a.docId):-1, pb=pos.has(b.docId)?pos.get(b.docId):-1;
+    return pa!==pb?pa-pb:String(b.created||'').localeCompare(String(a.created||'')) }) };
 let shelfReady=false;
 function buildShelf(){
   const L=shelfList();
   row.innerHTML=L.map(spineHTML).join('');
   $('#shelfEmpty').hidden=!shelfReady||L.length>0;
-  $('#shelfHint').textContent=L.length?`${L.length}권 · 책을 눌러 꺼내 보세요.`:shelfReady?'':'책을 불러오는 중…';
+  $('#shelfHint').textContent=L.length?`${L.length}권 · 책을 눌러 꺼내 보세요. 꾹 누른 채 옮기면 자리를 바꿀 수 있어요.`:shelfReady?'':'책을 불러오는 중…';
   scroller.scrollLeft=0; updateShelf();
 }
 const slotOf=i=>row.querySelector(`.slot[data-i="${i}"]`);
@@ -539,6 +550,52 @@ row.addEventListener('click',e=>{
   if(dragMoved){dragMoved=false;return}
   const s=e.target.closest('.slot'); if(s) openBook(BOOKS[+s.dataset.i],'shelf');
 });
+/* 책 자리 옮기기: 책을 꾹 누르면(0.35초) 살짝 들리고, 그대로 옆으로 옮기면 자리가 바뀌어요 */
+let pick=null, holdT=0;
+row.addEventListener('pointerdown',e=>{
+  const s=e.target.closest('.slot'); if(!s||S.open||(e.pointerType==='mouse'&&e.button!==0)) return;
+  clearTimeout(holdT); const x0=e.clientX, y0=e.clientY;
+  const off=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',off); removeEventListener('pointercancel',off); clearTimeout(holdT) };
+  const mv=ev=>{ if(!pick&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>7) off() };
+  addEventListener('pointermove',mv); addEventListener('pointerup',off); addEventListener('pointercancel',off);
+  holdT=setTimeout(()=>{ off(); startPick(s,x0) },350);
+});
+function startPick(s,x){
+  stopShelfAnim(); drag=null; scroller.classList.remove('dragging'); dragMoved=true;   // 놓을 때 책이 열리지 않게
+  pick={s,x,lastX:x,raf:0}; s.classList.add('picking'); row.classList.add('reordering');
+  try{ navigator.vibrate&&navigator.vibrate(10) }catch(e){}
+  const loop=()=>{ if(!pick) return; const r=scroller.getBoundingClientRect(), ed=Math.min(90,r.width*.12);
+    const v=pick.lastX<r.left+ed?-(r.left+ed-pick.lastX)/ed*14:pick.lastX>r.right-ed?(pick.lastX-(r.right-ed))/ed*14:0;
+    if(v){ const b=scroller.scrollLeft; scroller.scrollLeft+=v; pick.x-=scroller.scrollLeft-b; movePick() }
+    pick.raf=requestAnimationFrame(loop) };
+  pick.raf=requestAnimationFrame(loop);
+}
+function movePick(){
+  const s=pick.s; s.style.translate=`${pick.lastX-pick.x}px 0`;
+  const r=s.getBoundingClientRect(), cx=r.left+r.width/2, nx=s.nextElementSibling, pv=s.previousElementSibling;
+  const mid=el=>{const q=el.getBoundingClientRect(); return q.left+q.width/2};
+  let other=null, after=false;
+  if(nx&&cx>mid(nx)){ other=nx; after=true } else if(pv&&cx<mid(pv)) other=pv;
+  if(!other) return;
+  const vis=r.left, o0=other.getBoundingClientRect().left;
+  after?other.after(s):other.before(s);
+  s.style.translate='0px 0'; const lay=s.getBoundingClientRect().left;
+  pick.x=pick.lastX-(vis-lay); s.style.translate=`${vis-lay}px 0`;
+  const o1=other.getBoundingClientRect().left;                      // 옆 책은 비켜 주듯 미끄러져요
+  other.animate([{translate:`${o0-o1}px 0`},{translate:'0px 0'}],{duration:220,easing:'cubic-bezier(.2,.7,.3,1)'});
+}
+addEventListener('pointermove',e=>{ if(!pick) return; pick.lastX=e.clientX; movePick() });
+scroller.addEventListener('touchmove',e=>{ if(pick) e.preventDefault() },{passive:false});
+row.addEventListener('contextmenu',e=>{ if(pick||holdT) e.preventDefault() });
+function dropPick(){
+  if(!pick) return; const s=pick.s; cancelAnimationFrame(pick.raf); pick=null;
+  const t=parseFloat(s.style.translate)||0;
+  s.animate([{translate:`${t}px 0`},{translate:'0px 0'}],{duration:200,easing:'ease-out'}); s.style.translate='';
+  s.classList.remove('picking'); row.classList.remove('reordering');
+  try{ localStorage.setItem(ORDER_K,JSON.stringify([...row.querySelectorAll('.slot')].map(el=>BOOKS[+el.dataset.i].docId))) }catch(e){}
+  updateShelf();
+}
+addEventListener('pointerup',dropPick); addEventListener('pointercancel',dropPick);
 row.addEventListener('keydown',e=>{
   const s=e.target.closest('.slot'); if(!s) return;
   if(e.key==='Enter'||e.key===' '){e.preventDefault(); openBook(BOOKS[+s.dataset.i],'shelf')}
