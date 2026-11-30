@@ -496,7 +496,6 @@ function resetReveal(){
 rvRead.addEventListener('click',readBook);
 rvBook.addEventListener('click',()=>{ if(spin.moved){ spin.moved=false; return } readBook() });
 $('#rvX').addEventListener('click',closeBook);
-$('#rvAlt').addEventListener('click',closeBook);
 $('#veil').addEventListener('click',closeBook);
 /* 동화에서 '뒤로 가기'로 돌아왔을 때 화면 정리 */
 addEventListener('pageshow',e=>{ if(e.persisted){ resetReveal(); if(S.scene==='intro') resetIntro() } });
