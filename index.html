@@ -55,7 +55,7 @@ svg{display:block}
 .nums{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,6vw,110px);position:relative;padding:0 2vw}
 .nums::after{content:none}
 .num{--tc:var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;outline:none;padding:0 1.5vw;transition:opacity .45s,transform .7s var(--ease)}
-.num[data-tale="hansel"]{--tc:#d9772b}
+.num[data-tale="hansel"]{--tc:#7b5bd6}
 .num[data-tale="jack"]{--tc:#2f9a46}
 .num[data-tale="pigs"]{--tc:#ec6f94}
 .digit{display:block;font-size:clamp(116px,24vw,330px);line-height:.95;font-weight:700;color:var(--tc);transition:transform .55s var(--ease),color .3s,opacity .35s;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--k) * -2s)}
@@ -197,10 +197,10 @@ svg{display:block}
 <body data-scene="intro">
 
 <header class="chrome">
-  <div class="brand"><b>동화 만들기</b><small>길을 골라 읽고, 다 읽으면 내 책으로 꾸미는 동화책</small></div>
+  <div class="brand"><b>동화 만들기</b><small>골라 읽고, 내 책으로 꾸미는 동화</small></div>
   <div class="tools">
     <div class="switch" role="group" aria-label="책 고르는 방법">
-      <button type="button" data-scene="intro">1·2·3</button><button type="button" data-scene="shelf">모두가 쓴 책</button>
+      <button type="button" data-scene="intro">책 만들기</button><button type="button" data-scene="shelf">만든 책 읽기</button>
     </div>
   </div>
 </header>
@@ -217,7 +217,7 @@ svg{display:block}
     <button type="button" class="num" data-n="2" style="--k:1" aria-label="2번"><span class="digit">2</span></button>
     <button type="button" class="num" data-n="3" style="--k:2" aria-label="3번"><span class="digit">3</span></button>
   </div>
-  <p class="intro-foot"><button type="button" data-go="shelf">모두가 쓴 책</button>에서 다른 사람들이 꾸민 동화 보기</p>
+  <p class="intro-foot"><button type="button" data-go="shelf">모두가 쓴 책</button>에서 다른 사람들이 만든 동화 보기</p>
 </section>
 
 <!-- 디자인 1 : 책장 -->
@@ -305,9 +305,9 @@ const ICONS={
 };
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-/* 읽을 수 있는 세 동화는 숫자 색과 같은 색 표지 (헨젤 주황 · 잭 초록 · 돼지 분홍) */
+/* 읽을 수 있는 세 동화는 숫자 색과 같은 색 표지 (헨젤 보라 · 잭 초록 · 돼지 분홍) */
 const TALE_PAL={
-  hansel:{sh:{bg:'#b95616',fg:'#fff4e6'}},
+  hansel:{sh:{bg:'#6a4cc4',fg:'#f4f0ff'}},
   jack:{sh:{bg:'#247a37',fg:'#effaf1'}},
   pigs:{sh:{bg:'#cc4673',fg:'#fff0f5'}}
 };
@@ -451,9 +451,9 @@ let geo=null;
 function layout(){
   const vw=innerWidth, vh=innerHeight, narrow=vw<720;
   let H;
-  if(narrow) H=Math.min(400,vh*.46,vw*.6/.7);
-  else{ const cardW=Math.min(340,vw*.32); H=Math.min(470,vh*.62,(vw-cardW-48-90)/.7) }
-  H=Math.round(H); return {H,C:Math.round(H*.7),narrow};
+  if(narrow) H=Math.min(380,vh*.42,vw*.72);
+  else{ const cardW=Math.min(340,vw*.32); H=Math.min(440,vh*.58,vw-cardW-48-90) }
+  H=Math.round(H); return {H,C:H,narrow};
 }
 function startTransform(mode,faceEl,H,T){
   const r=faceEl.getBoundingClientRect();
@@ -474,7 +474,7 @@ function fill(b,mode){
     :b.shared
     ?`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
-  $('#rvPage').innerHTML=`<p class="pg-no mono"></p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
+  $('#rvPage').innerHTML='';
   $('#rvMeta').textContent=b.shared?`모두가 쓴 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
@@ -565,7 +565,7 @@ function closeStory(){
   story.classList.remove('on');
   setTimeout(()=>{ story.hidden=true; frame.src='about:blank'; resetReveal(); if(S.scene==='intro') resetIntro() },reduced?0:560);
 }
-window.__backToMain=closeStory;
+window.__backToMain=to=>{closeStory();if(to==='shelf') setTimeout(()=>{go('shelf');loadShared(true)},reduced?0:620)};
 let aiSample;                         /* undefined: 아직 모름 · null: 쓸 수 없음 */
 async function parentSample(){
   if(aiSample!==undefined) return aiSample;
@@ -656,6 +656,7 @@ async function loadShared(force){
   finally{ sharedBusy=false; if(!shelfReady&&!S.open){ shelfReady=true; buildShelf() } }
 }
 sizeShelf(); buildShelf(); show('intro'); loadShared(true);
+if(location.hash==='#shelf'){ go('shelf'); history.replaceState(null,'',location.pathname) }
 /* 쉬는 틈에 동화 책 페이지를 미리 받아 둬요: 책을 펼칠 때 빨리 열리게 */
 addEventListener('load',()=>{(window.requestIdleCallback||(f=>setTimeout(f,800)))(()=>{try{const l=document.createElement('link');l.rel='prefetch';l.href='tales.html';document.head.appendChild(l)}catch(e){}})});
 })();

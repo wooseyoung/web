@@ -2381,12 +2381,12 @@ function render(i){
     sp.classList.add('fin');
     const strip=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent.trim() };
     const story=pages.slice(0,i).filter(q=>q.kind==='scene').map(q=>strip(val(q.text))).filter(Boolean);
-    sp.innerHTML=`<div class="page L"><div class="finart"><span class="finpic" style="background-image:url(${IMG[state.story==='jack'?'k13bg':'bg1']})"></span></div></div>
+    sp.innerHTML=`<div class="page L"><div class="finart"><span class="finpic" style="background-image:url(${IMG[state.story==='jack'?'k13bg':'bg1']})"></span></div><p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">책장으로</button><span aria-hidden="true">·</span><button data-act="closebook">책 덮기</button></p></div>
       <div class="page R"><div class="credits" tabindex="0" aria-label="지금까지의 이야기"><div class="crin">
         <p class="crt">${s.title}</p><p class="crsub">내가 고른 이야기</p>
         ${story.map(t=>`<p class="crp">${t}</p>`).join('')}
         <p class="crend">끝</p>
-      </div></div><p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">책장으로</button><span aria-hidden="true">·</span><button data-act="closebook">책 덮기</button></p></div>
+      </div></div></div>
       <button class="pnav prev" data-act="prev" aria-label="이전 장">${ICON.arrowL}</button>`;
   } else if(p.kind==='end'){
     const C=state.choice;
@@ -3721,9 +3721,14 @@ function cwSeedFx(){const found=state.choice.cwFound||[];return `<div class="cw-
  [0,1,2].map(i=>`<button class="cw-seed${found.includes(i)?' freed':''}" style="left:${22+i*9}%;top:${34+(i%2)*10}%" data-act="cw-seed" data-seed="${i}" aria-label="바람에 걸린 씨앗 ${i+1} 풀어주기" ${found.includes(i)?'disabled':''}><span class="cw-wind"></span>${cwImg(IMG.jbean,'')}</button>`).join('')+cwHint(state.choice.cwSeeds?'씨앗 세 알을 구했어요. 구름새가 집까지 태워 주겠대요!':'빙글빙글 도는 씨앗 세 알을 눌러 바람에서 풀어 주세요.')+'</div>';}
 function cwRideFx(){const done=!!state.choice.cwRide;return `<div class="cw-layer cw-sky${done?' flying':''}">`+cwImg(IMG.k11bg,'cw-flight-sky')+`<button class="cw-flight" data-act="cw-fly" aria-label="구름새를 타고 집으로 날아가기">${cwImg(IMG.cwRide,'cw-rider')}</button>`+
  cwHint(done?'잭은 씨앗을 꼭 쥐고, 구름새와 함께 집으로 내려갔어요.':'구름새를 누르면 잭이 집으로 날아가요.')+'</div>';}
+/* 꽃 위로 작은 비구름이 모이고, 비스듬한 빗줄기가 땅에 닿아 작게 튀어요 */
+function cwRainHTML(){let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  const drops=Array.from({length:38},()=>{const x=30+rnd()*20,l=3+rnd()*3,d=.5+rnd()*.3,dl=rnd()*1.2,o=.55+rnd()*.35;return `<i style="left:${x.toFixed(1)}%;--l:${l.toFixed(1)}cqh;--d:${d.toFixed(2)}s;--dl:${dl.toFixed(2)}s;--o:${o.toFixed(2)}"></i>`}).join('');
+  const splash=Array.from({length:7},()=>{const x=31+rnd()*17,y=86+rnd()*7,dl=rnd()*1.4;return `<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--dl:${dl.toFixed(2)}s"></b>`}).join('');
+  return `<div class="cw-rain2" aria-hidden="true"><img class="cw-rcloud a" src="${IMG.puff1}" alt=""><img class="cw-rcloud b" src="${IMG.puff2}" alt=""><span class="cw-drops">${drops}</span>${splash}</div>`}
 function cwPlantFx(){const done=!!state.choice.cwPlant;return `<div class="cw-layer cw-garden${done?' watered':''}">`+cwJack('jack_garden_happy','left:50%;bottom:7%;height:42%')+cwImg(NIMG.mother_happy,'cw-mother','left:67%;bottom:7%;height:48%')+
  `<button class="cw-plant" data-act="cw-plant" aria-label="구름새에게 받은 씨앗 심기" ${done?'disabled':''}>${cwImg(done?IMG.cwFlower:IMG.jbean,'')}</button>`+
- (done?`<div class="cw-rain" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="left:${22+i*3}%;--i:${i}"></i>`).join('')}</div>`:'')+
+ (done?cwRainHTML():'')+
  cwHint(done?'구름꽃이 비를 불러와 밭을 촉촉하게 적셨어요.':'밭 위의 씨앗을 눌러 심어 주세요.')+'</div>';}
 function cwPages(){return [
  {kind:'scene',img:'cwBg',ar:2,visualPage:201,cwScene:'bridge',need:'cwBridge',tx:[4,4,40],text:()=> '성 옆에서 작은 울음소리가 들렸어요. 구름새 앞의 길이 군데군데 끊겨 있었지요. “둥지로 돌아갈 수가 없어.” 잭은 흩어진 구름을 모아 길을 이어 주기로 했어요.'+(state.choice.cwBridge?' <span class="res">“고마워! 저 너머에 바람에 갇힌 씨앗들도 있어.”</span>':''),fx:cwBridgeFx},
@@ -4851,9 +4856,9 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 </style>
 <script id="mybook-js">
 (()=>{
-/* 표지 색: 메인 숫자 색(주황·초록·분홍) + 책장에 쓰인 색 */
-const MB_COLORS=['#c9651c','#2a8a40','#dd5a83','#2b3ee6','#2d3666','#17171e','#e2b64c','#ead3a9','#b8c39f','#2f5d61','#b9aedb'];
-const TALE_COL={hansel:'#c9651c',jack:'#2a8a40',pigs:'#dd5a83'};
+/* 표지 색: 메인 숫자 색(보라·초록·분홍) + 여러 색 */
+const MB_COLORS=['#6a4cc4','#2a8a40','#dd5a83','#c9651c','#2d3666','#17171e','#e2b64c','#ead3a9','#b8c39f','#2f5d61','#b9aedb'];
+const TALE_COL={hansel:'#6a4cc4',jack:'#2a8a40',pigs:'#dd5a83'};
 const ICO=d=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const STORY_ICON={
   hansel:ICO('<path d="M22 86V50L50 26l28 24v36z"/><path d="M14 54 50 20l36 34"/><path d="M42 86V68a8 8 0 0 1 16 0v18"/><circle cx="32" cy="60" r="5"/><circle cx="68" cy="60" r="5"/><path d="M24 46q6.5 6 13 0 6.5 6 13 0 6.5 6 13 0 6.5 6 13 0"/><path d="M88 86V64"/><circle cx="88" cy="57" r="7"/><path d="M6 86h88"/>'),
@@ -4977,9 +4982,8 @@ function decorate(sp){
   const d=shared?{t:shared.title,a:shared.author,c:shared.color,m:markOf(shared.drawing),s:unpackDrawing(shared.drawing)}:load(id);
   const c=okColor(d.c)?d.c:(TALE_COL[id]||MB_COLORS[0]);
   const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),p:shared?stpOf(shared.drawing):normStp(d.p),hist:[],posted:null,ui:null,closed:false};
-  const label='책을 덮고 표지 꾸미기';
-  /* 다른 사람의 책은 읽기만 해요: 끝난 뒤 표지(앞표지·책등·뒤표지)를 넘겨 보는 단계는 없어요 */
-  if(!shared) R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
+  const label=shared?'책을 덮고 표지 보기':'책을 덮고 표지 꾸미기';
+  R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
   const crt=crin.querySelector('.crt');
   if(crt){crt.dataset.orig=crt.textContent;crt.insertAdjacentHTML('afterend','<p class="mb-byline"></p>')}
   syncCredits(sp);
@@ -5020,7 +5024,7 @@ function buildCoverUI(sp){
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   const views=`<div class="mb-views" role="group" aria-label="책 돌려 보기">${FACES.map(k=>`<button type="button" data-view="${k}">${FACE_NAME[k]}</button>`).join('')}</div>`;
   panel.innerHTML=shared
-   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${TURN_HINT}</p>${views}
+   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${SPIN_HINT}</p>
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
@@ -5041,14 +5045,14 @@ function buildCoverUI(sp){
        <p class="mb-lab">굵기</p>
        <input class="mb-size" type="range" min="2" max="20" value="6" aria-label="펜 굵기">
        <div class="mb-dtools"><button type="button" class="mb-eraser" aria-pressed="false">지우개</button><button type="button" class="mb-undo">되돌리기</button><button type="button" class="mb-clear">처음부터</button></div>
-       <button class="mb-done" type="button">다 그렸어요</button>
+       <button class="mb-done" type="button">완료</button>
      </div>
      <div class="mb-stktools">
        <p class="mb-lab">스티커</p>
        <div class="mb-stks" role="group" aria-label="스티커">${STICKERS.filter(([,st])=>st===id||st==='all').map(([i,,l,src])=>`<button type="button" data-stk="${i}" aria-label="${l} 스티커 붙이기" title="${l}"><img src="${src}" alt="" draggable="false"></button>`).join('')}</div>
        <p class="mb-tip">끌어서 옮기기 · 파란 점: 크기·방향 · ×: 떼기</p>
        <div class="mb-dtools"><button type="button" class="mb-stk-clear">이 면 다 떼기</button></div>
-       <button class="mb-done mb-stk-done" type="button">다 붙였어요</button>
+       <button class="mb-done mb-stk-done" type="button">완료</button>
      </div>
      <div class="mb-stptools" style="--stink:${INKS[0][0]}">
        <p class="mb-lab">도장</p>
@@ -5059,7 +5063,7 @@ function buildCoverUI(sp){
        <input class="mb-stp-size" type="range" min="140" max="620" value="320" aria-label="도장 크기">
        <p class="mb-tip">표지를 누르면 쿵! 찍혀요.</p>
        <div class="mb-dtools"><button type="button" class="mb-stp-undo">되돌리기</button><button type="button" class="mb-stp-clear">이 면 다 지우기</button></div>
-       <button class="mb-done mb-stp-done" type="button">다 찍었어요</button>
+       <button class="mb-done mb-stp-done" type="button">완료</button>
      </div>`;
   const tIn=panel.querySelector('.mb-title'),aIn=panel.querySelector('.mb-author');
   const ui={fc,ground,panel,tIn,aIn,postBtn:panel.querySelector('.mb-post'),rx:0,ry:0,face:'f',drawing:false,cv:{},cx:{}};
@@ -5271,6 +5275,7 @@ function buildCoverUI(sp){
   sync();markFace();
   return ui;
 }
+const SPIN_HINT=matchMedia('(pointer:coarse)').matches?'책을 끌어서 360도 돌려 보세요.':'책을 끌어서 360도 돌려 보세요.';
 const TURN_HINT=matchMedia('(pointer:coarse)').matches?'책 바깥쪽을 끌면 돌아가요.':'마우스 오른쪽 버튼으로 끌면 책이 돌아가요.';
 const nearestFace=ry=>{const a=((ry%360)+360)%360;return a<45||a>=300?'f':a<135?'s':'b'};
 
@@ -5752,6 +5757,15 @@ async function saveBook(sp,btn){
   btn.disabled=false;
 }
 /* ---------- 책장에 꽂기 (모두가 쓴 책) ---------- */
+/* 가운데 작은 알림 창: 제목·한 줄·단추들 */
+function mbAsk(title,text,btns){
+  const old=document.querySelector('.mb-ask');if(old) old.remove();
+  const w=document.createElement('div');w.className='mb-ask';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+  w.innerHTML=`<div class="mb-ask-card"><p class="mb-ask-t">${esc(title)}</p><p class="mb-ask-d">${esc(text)}</p><div class="mb-ask-b">${btns.map(([l],i)=>`<button type="button" class="${i?'sub':''}" data-i="${i}">${esc(l)}</button>`).join('')}</div></div>`;
+  ['pointerdown','touchstart','mousedown','keydown'].forEach(ev=>w.addEventListener(ev,e=>e.stopPropagation()));
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b&&e.target!==w) return;const f=b?btns[+b.dataset.i][1]:null;w.classList.add('out');setTimeout(()=>w.remove(),200);if(f) f()});
+  document.body.appendChild(w);const first=w.querySelector('button');if(first) first.focus({preventScroll:true});
+}
 async function postBook(sp,btn){
   const shelf=SH(),M=sp._mb,ui=M&&M.ui;if(!shelf||!ui||btn.disabled) return;
   if(!M.t){say('먼저 책 제목을 지어 주세요');ui.tIn.classList.remove('mb-shake');void ui.tIn.offsetWidth;ui.tIn.classList.add('mb-shake');ui.tIn.focus();return}
@@ -5763,14 +5777,17 @@ async function postBook(sp,btn){
   try{
     const drawing=packDrawing(M);let lite=false,cover='';
     try{const cv=await coverCanvas('f',M,1,360,360,10),c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;const x=c2.getContext('2d');x.fillStyle=color;x.fillRect(0,0,c2.width,c2.height);x.drawImage(cv,0,0);cover=c2.toDataURL('image/jpeg',.82);if(cover.length>120000) cover=''}catch(e){cover=''}
-    try{await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing,cover})}
-    catch(e1){
-      /* 저장소 규칙이 꾸민 그림을 아직 받지 않으면: 그림은 빼고 책만이라도 꽂아요 */
-      if(!drawing&&!cover) throw e1;console.warn('shelf add (그림 포함) 실패, 그림 없이 다시',e1);
-      await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:'',cover:''});lite=true;
+    /* 저장소 규칙에 따라: 그림+표지 → 그림만 → 글만 순서로 꽂아 봐요 */
+    const base={title:M.t,author:M.a,color,story:M.id,path};let err='';
+    const tries=[{drawing,cover},{drawing,cover:''},{drawing:'',cover:''}].filter((t,i,a)=>i===0||(t.drawing!==a[i-1].drawing||t.cover!==a[i-1].cover));
+    let ok=false;
+    for(let i=0;i<tries.length&&!ok;i++){
+      try{await shelf.add({...base,...tries[i]});ok=true;lite=!!(drawing&&!tries[i].drawing);if(i>0) console.warn('shelf add: 앞선 시도 실패',err)}
+      catch(e1){err=String(e1&&e1.message||e1);console.warn('shelf add 실패',i,err)}
     }
+    if(!ok) throw new Error(err);
     M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책장에 꽂았어요';
-    say(lite?'책장에 꽂았어요! (꾸민 그림은 빠졌어요)':'‘모두가 쓴 책’에 꽂았어요!');
+    mbAsk(lite?`책장에 꽂았어요! (꾸민 그림은 빠졌어요${err.match(/\d{3}/)?' · '+err.match(/\d{3}/)[0]:''})`:'책장에 꽂았어요!','메인으로 돌아갈까요?',[['메인으로',()=>{try{if(parent!==window&&parent.__backToMain){parent.__backToMain('shelf');return}}catch(e){}location.href='index.html#shelf'}],['계속 보기',null]]);
   }catch(e){
     console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책장에 꽂기';
     say('꽂지 못했어요. 다시 눌러 주세요');
@@ -5954,6 +5971,80 @@ html.read-only .cw-status,html.read-only .gh-status{display:none!important}
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
+<style id="choice-hint-css">
+/* 한동안 못 고르고 있으면 가운데에 작게 알려 줘요 */
+.choice-hint{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:40;padding:.55em 1.15em;border-radius:999px;background:rgba(255,255,255,.95);color:#2b2118;font-size:1.05em;line-height:1.3;white-space:nowrap;box-shadow:0 .4em 1.3em rgba(40,30,20,.22);pointer-events:none;animation:chHint .4s ease both}
+.choice-hint.out{opacity:0;transition:opacity .25s}
+@keyframes chHint{from{opacity:0;translate:-50% -40%}to{opacity:1;translate:-50% -50%}}
+/* 잭: 할아버지 손의 콩이 반짝여요 */
+.k1beans img{animation:tapGlow 1.6s ease-in-out infinite}
+</style>
+<script id="choice-hint">
+(function(){
+  const H={path:'사탕 길과 발자국 길 중에 골라 주세요',clue:'지도와 종 중에 골라 주세요',act:'빵과 옆방 문 중에 골라 주세요',
+    cwPath:'성문과 새 중에 골라 주세요',jrPath:'보물과 거인 중에 골라 주세요',loot:'암탉과 하프 중에 골라 주세요',
+    pgHide:'문과 샛길 중에 골라 주세요',pgStop:'굴뚝 덮개와 솥 중에 골라 주세요',pgEnd:'문과 창문 중에 골라 주세요',
+    trade:'할아버지 손의 콩을 잭에게 끌어다 주세요'};
+  let tm=0;
+  const cur=()=>{try{return pagesFor(state.story)[state.page]}catch(e){return null}};
+  const open=p=>p&&p.need&&H[p.need]&&state.choice[p.need]==null;
+  function hide(){const e=book.querySelector('.choice-hint');if(e){e.classList.add('out');setTimeout(()=>e.remove(),260)}}
+  function arm(){clearTimeout(tm);const p=cur();if(!open(p)) return;const pg=state.page;
+    tm=setTimeout(()=>{const q=cur(),sp=book.querySelector(':scope > .spread');if(state.page!==pg||!open(q)||!sp||sp.querySelector('.choice-hint')) return;
+      sp.insertAdjacentHTML('beforeend',`<span class="choice-hint" role="status">${H[q.need]}</span>`)},3000)}
+  const prev=pageShown;pageShown=function(){const r=prev.apply(this,arguments);hide();arm();return r};
+  /* 뭔가 누르면 알림은 사라지고, 다시 3초 동안 못 고르면 또 알려 줘요 */
+  book.addEventListener('pointerdown',()=>{hide();arm()},true);
+  const ac=applyChoice;applyChoice=function(){clearTimeout(tm);hide();return ac.apply(this,arguments)};
+  /* 장이 바뀌면(책 펼치기 포함) 다시 3초를 세요 */
+  new MutationObserver(()=>{hide();arm()}).observe(book,{childList:true});
+  if(document.readyState==='complete') arm(); else addEventListener('load',arm);
+})();
+</script>
+<style id="cw-rain-css">
+.cw-rain2{position:absolute;inset:0;pointer-events:none;z-index:3;animation:rainOff 1.2s ease 6.5s forwards}
+.cw-rcloud{position:absolute;width:15%;filter:brightness(.86) saturate(.55) drop-shadow(0 .6cqh .8cqh rgba(80,100,120,.25));opacity:0;animation:rcIn 1.4s ease .1s forwards,rcBob 5s ease-in-out 1.5s infinite}
+.cw-rcloud.a{left:29%;top:36%}
+.cw-rcloud.b{left:39%;top:33%;width:12%;animation-delay:.35s,1.8s}
+.cw-drops{position:absolute;inset:0;overflow:hidden;clip-path:inset(46% 0 7% 0)}
+.cw-drops i{position:absolute;top:44%;width:.2cqw;height:var(--l);border-radius:1px;background:linear-gradient(rgba(130,170,205,0),rgba(95,140,185,.95));opacity:0;rotate:12deg;animation:rDrop var(--d) linear calc(var(--dl) + 1s) infinite}
+@keyframes rDrop{0%{opacity:0;translate:0 0}12%{opacity:var(--o)}100%{opacity:var(--o);translate:-7cqh 46cqh}}
+.cw-rain2 b{position:absolute;width:1.6%;aspect-ratio:3;border:.12cqw solid rgba(120,160,195,.7);border-radius:50%;translate:-50% -50%;opacity:0;animation:rSplash 1.1s ease-out calc(var(--dl) + 1.3s) infinite}
+@keyframes rSplash{0%{opacity:.8;scale:.2}100%{opacity:0;scale:1.4}}
+@keyframes rcIn{to{opacity:.95}}
+@keyframes rcBob{50%{translate:.6cqw -.4cqh}}
+@keyframes rainOff{to{opacity:.0}}
+@media (prefers-reduced-motion:reduce){.cw-drops i,.cw-rain2 b{animation:none}}
+</style>
+<style id="end-ui-css">
+/* 끝 장: '책을 덮고 표지 꾸미기'는 바로 보이고, 메인처럼 흰 바탕에 남색 테두리 */
+.fin .mb-cta{animation:none!important;opacity:1!important;background:#fff!important;color:#15183a!important;border:1px solid #15183a!important;border-radius:4px!important;
+  font:500 .82em/1 "IBM Plex Mono","Gowun Batang",ui-monospace,monospace!important;letter-spacing:.06em;padding:.9em 1.15em!important;box-shadow:0 .6em 1.4em -.7em rgba(20,20,60,.35)!important}
+.fin .mb-cta:hover,.fin .mb-cta:focus-visible{background:#15183a!important;color:#fff!important;transform:none!important}
+/* 다시 읽기 · 책장으로 · 책 덮기 는 왼쪽 페이지 위 */
+.fin .page.L .crbtns{position:absolute;top:3.6%;left:7%;right:7%;z-index:3}
+.fin .credits{top:6%!important}
+/* 책 다시 펼치기: 밑줄 없이 */
+.mb-reopen{border-bottom:0!important}
+/* 알림 창 */
+.mb-ask{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:askIn .2s ease both}
+.mb-ask.out{opacity:0;transition:opacity .2s}
+.mb-ask-card{width:min(320px,86vw);background:#fff;color:#15183a;border-radius:10px;padding:22px 22px 18px;border:1px solid rgba(21,24,58,.08);box-shadow:0 28px 60px -24px rgba(20,20,60,.3);text-align:center;font-family:var(--font)}
+.mb-ask-t{margin:0;font-size:18px;font-weight:700}
+.mb-ask-d{margin:8px 0 18px;font-size:14px;color:#4c5077}
+.mb-ask-b{display:flex;gap:8px;justify-content:center}
+.mb-ask-b button{flex:1;padding:10px 12px;border-radius:4px;border:1px solid #15183a;background:#15183a;color:#fff;font:500 12.5px/1 "IBM Plex Mono","Gowun Batang",monospace;letter-spacing:.06em;cursor:pointer}
+.mb-ask-b button.sub{background:#fff;color:#15183a}
+.mb-ask-b button:hover{opacity:.85}
+@keyframes askIn{from{opacity:0}}
+</style>
+<style id="white-reader">
+/* 동화 읽는 화면도 메인처럼 흰 바탕 */
+html,body{background:#fff!important}
+.reader{background:#fff!important}
+.reader::before{background:none!important;opacity:0!important}
+.travel::before{display:none!important}
+</style>
 <script id="prefetch-js">
 /* 다음 두 장에 나올 그림을 쉬는 틈에 미리 받아 둬요: 장을 넘길 때 그림이 늦게 뜨지 않게 */
 (function(){
