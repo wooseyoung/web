@@ -1001,7 +1001,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .key17.held .keyfx{transform:rotateX(0) rotateZ(-28deg) scale(1.2);filter:drop-shadow(.4cqw 1.6cqw .7cqw rgba(60,30,10,.35))}
 .key17.flying{transition:left .75s cubic-bezier(.45,0,.3,1),top .75s cubic-bezier(.3,-.4,.5,1)}
 .key17.home{transition:left .35s ease,top .35s ease}
-.key17.used{pointer-events:none;animation:keyturn .5s ease-in forwards}
+.key17.used{pointer-events:none;animation:keyturn .5s ease-in forwards!important}
 @keyframes keyturn{0%{opacity:1}60%{opacity:1;rotate:0 0 1 -90deg}100%{opacity:0;rotate:0 0 1 -90deg;scale:.6}}
 .cage17.target{filter:drop-shadow(0 0 .9cqw rgba(255,220,130,.95))}
 .keyspark i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);color:#ffe9a6;pointer-events:none;z-index:5;filter:drop-shadow(0 0 .5cqw rgba(255,210,120,.95));animation:spark15 1.8s ease-in-out infinite;animation-delay:calc(1.2s + var(--dl))}
@@ -2542,6 +2542,7 @@ function bellChime(){
 let kd=null;
 function keyCage(ill){ return ill.querySelector('.cage17') }
 function overCage(ill,x,y){ const c=keyCage(ill); if(!c) return false; const r=c.getBoundingClientRect(); return x>r.left+r.width*.08&&x<r.right-r.width*.05&&y>r.top+r.height*.1&&y<r.bottom-r.height*.05 }
+const LOCK17=[23.5,59.5]; // 새 우리 그림의 자물쇠 자리
 function unlockCage(ill,k){
   if(state.choice.free||ill._walking) return;
   const g=ill.querySelector('.chr2[aria-label="그레텔"]');
@@ -2551,9 +2552,11 @@ function unlockCage(ill,k){
     swapToSpr(g,'gkey',4,{dur:.9,k:1.02});
     g.style.transition='left 1.9s linear'; g.style.left='29%';
     for(let i=0;i<6;i++) sndTimers.push(setTimeout(()=>footstep(.12),i*310));
-    sndTimers.push(setTimeout(()=>{ unSpr(g); ill._walking=false; k.style.opacity=''; unlockCage(ill,k) },1950));
+    sndTimers.push(setTimeout(()=>{ unSpr(g); ill._walking=false; k.style.left=LOCK17[0]+'%'; k.style.top=LOCK17[1]+'%'; k.style.opacity=''; unlockCage(ill,k) },1950));
     return }
-  k.classList.remove('held','flying','home'); k.classList.add('used');
+  /* 열쇠는 자물쇠 구멍에 꽂힌 뒤 돌아가며 사라져요 */
+  k.classList.remove('held','home'); k.classList.add('flying'); k.style.left=LOCK17[0]+'%'; k.style.top=LOCK17[1]+'%';
+  setTimeout(()=>{ k.classList.remove('flying'); k.classList.add('used') },380);
   try{ footstep(.25) }catch(e){}
   setTimeout(()=>{
     state.choice.free='yes'; ill.dataset.pick='yes'; ill.classList.add('unlocked');
@@ -2564,11 +2567,11 @@ function unlockCage(ill,k){
     const tp=cur.querySelector('.storytext p'); if(tp){ tp.innerHTML=p.text(); readAlong(true) }
     const nxb=cur.querySelector('.pnav.next'); if(nxb){ nxb.disabled=false; nxb.hidden=!(state.page<pagesFor(state.story).length-1) }
     const g=cur.querySelector('.chr2[aria-label="그레텔"]'); if(g) setPose(g,IMG.g_basket2,true);
-  },420);
+  },880);
 }
 function keyToCage(ill,k){
   k.classList.add('held','flying');
-  k.style.left='22%'; k.style.top='50%';
+  k.style.left=LOCK17[0]+'%'; k.style.top=LOCK17[1]+'%';
   setTimeout(()=>unlockCage(ill,k),780);
 }
 book.addEventListener('pointerdown',e=>{
@@ -3700,7 +3703,7 @@ function cwBird(style='',extra=''){return `<span class="cw-bird ${extra}" style=
 function cwCloud(){return cwImg(IMG.puff1,'');}
 function cwHint(t){return `<p class="cw-status" role="status" aria-live="polite">${t}</p>`;}
 function cwBridgeFx(){const C=state.choice,filled=C.cwFilled||[],used=C.cwUsed||[],ready=!!C.cwBridge;return `<div class="cw-layer cw-bridge${ready?' complete arrived':''}">`+
- cwJack()+`<span class="nc4 cw-walk" style="left:15%;bottom:10%;height:43%;aspect-ratio:.911;--d:.56s">${['jack_walk_walk_1','jack_walk_walk_2','jack_walk_walk_3','jack_walk_walk_2'].map(k=>`<img src="${NIMG[k]}" alt="">`).join('')}</span>`+cwJack('jack_base_stand','left:47%;bottom:10%;height:43%').replace('class="cw-jack"','class="cw-jack cw-jack2"')+cwBird('left:64%;top:30%;width:26%')+
+ cwJack('jack_base_stand','left:10.5%;bottom:10%;height:43%')+`<span class="nc4 cw-walk" style="left:10.5%;bottom:10%;height:43%;aspect-ratio:.911;--d:.56s">${['jack_walk_walk_1','jack_walk_walk_2','jack_walk_walk_3','jack_walk_walk_2'].map(k=>`<img src="${NIMG[k]}" alt="">`).join('')}</span>`+cwJack('jack_base_stand','left:47%;bottom:10%;height:43%').replace('class="cw-jack"','class="cw-jack cw-jack2"')+cwBird('left:64%;top:30%;width:26%')+
  CW_POINTS.map(([x,y],i)=>`<button class="cw-slot${filled.includes(i)?' filled':''}" style="left:${x}%;top:${y}%" data-act="cw-slot" data-slot="${i}" aria-label="구름길 빈자리 ${i+1}" ${filled.includes(i)?'disabled':''}>${cwCloud()}</button>`).join('')+
  [0,1,2].map(i=>`<button class="cw-piece${used.includes(i)?' used':''}" style="left:${25+i*16}%;top:83%" data-act="cw-piece" data-piece="${i}" aria-pressed="false" aria-label="구름 조각 ${i+1}, 끌거나 선택한 뒤 빈자리 누르기">${cwCloud()}</button>`).join('')+
  cwHint(ready?'구름길이 이어졌어요. 구름새를 따라가 볼까요?':'구름 조각을 끌어 빈자리에 놓아 주세요. 눌러서 선택한 뒤 빈자리를 눌러도 돼요.')+'</div>';}
