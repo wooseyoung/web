@@ -4808,6 +4808,32 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .credits .crt{transition:color .3s}
 .credits .crbtns .mb-link{font-weight:700;color:#6b4122}
 @media (prefers-reduced-motion:reduce){.fin .mb-cta{animation:none;opacity:1}}
+
+/* ---- 스티커 ---- */
+.mb-stk{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.mb-flip.mb-sticking .mb-sk{--stp:.9em}
+.mb-sk{position:absolute;display:block;padding:var(--stp,0);box-sizing:content-box;margin:0;border:0;background:none;translate:-50% -50%;pointer-events:none;touch-action:none;filter:drop-shadow(0 .1em .16em rgba(40,25,10,.3));-webkit-tap-highlight-color:transparent}
+.mb-sk img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.mb-flip.mb-sticking[data-face="f"] .mb-stk[data-face="f"] .mb-sk,.mb-flip.mb-sticking[data-face="s"] .mb-stk[data-face="s"] .mb-sk,.mb-flip.mb-sticking[data-face="b"] .mb-stk[data-face="b"] .mb-sk{pointer-events:auto;cursor:grab}
+.mb-flip.mb-sticking .mb-sk.held{cursor:grabbing;filter:drop-shadow(0 .3em .4em rgba(40,25,10,.35))}
+.mb-sk-x,.mb-sk-h{display:none;position:absolute;width:1.5em;height:1.5em;border-radius:50%;place-items:center;font:700 .95em/1 system-ui,sans-serif}
+.mb-flip.mb-sticking .mb-sk.sel{outline:1.5px dashed #2b3ee6;outline-offset:-.75em}
+.mb-flip.mb-sticking .mb-sk.sel .mb-sk-x,.mb-flip.mb-sticking .mb-sk.sel .mb-sk-h{display:grid}
+.mb-sk-x{right:0;top:0;background:#fff;color:#15183a;box-shadow:0 0 0 1px rgba(21,24,58,.28),0 .1em .3em rgba(0,0,0,.18);cursor:pointer}
+.mb-sk-h{right:0;bottom:0;background:#2b3ee6;box-shadow:0 0 0 .2em #fff,0 .1em .3em rgba(0,0,0,.2);cursor:nwse-resize}
+.mb-raster .mb-stk{display:none}
+.mb-flip.mb-sticking .mb-stk[data-face="s"] .mb-sk{--stp:.45em}.mb-stk[data-face="s"] .mb-sk-x,.mb-stk[data-face="s"] .mb-sk-h{width:1.05em;height:1.05em;font-size:.7em}
+.mb-two{display:flex;gap:.45em}.mb-two .mb-line{flex:1;padding-left:.4em;padding-right:.4em}
+.mb-stktools{display:none;flex-direction:column;gap:.85em}
+.mb-panel.mb-sticking .mb-normal{display:none}
+.mb-panel.mb-sticking .mb-stktools{display:flex}
+.mb-stks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em}
+.mb-stks button{position:relative;min-width:0;aspect-ratio:1;display:block;padding:0;overflow:hidden;border:1px solid rgba(21,24,58,.14);border-radius:6px;background:#fff;cursor:pointer;transition:border-color .15s,transform .15s}
+.mb-stks button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.mb-stks button:active{transform:scale(.94)}
+.mb-stks button:focus-visible{outline:2px solid #2b3ee6;outline-offset:2px}
+.mb-stks img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain;pointer-events:none}
+.mb-tip{margin:0;font-size:.72em;line-height:1.55;color:#5d6084}
 </style>
 <script id="mybook-js">
 (()=>{
@@ -4855,7 +4881,8 @@ function paintStrokes(x,strokes,W,H,wRef){
 /* 책 더미에 올릴 때: 너무 크면 점을 솎아서 줄여요 */
 function packDrawing(M){
   const S=M.strokes;let st={};FACES.forEach(k=>{const v=((S&&S[k])||[]).filter(s=>s.p&&s.p.length>=2);if(v.length) st[k]=v});
-  const pack=()=>JSON.stringify(M.m&&M.m!=='story'?{...st,m:M.m}:st);
+  const extra={...(M.m&&M.m!=='story'?{m:M.m}:{}),...(M.k&&M.k.length?{k:M.k}:{})};
+  const pack=()=>JSON.stringify({...st,...extra});
   let out=pack();
   for(let n=0;n<6&&out.length>DRAW_MAX;n++){for(const k in st) st[k]=st[k].map(s=>({c:s.c,w:s.w,p:s.p.filter((v,i)=>(i>>1)%2===0||i>=s.p.length-2)}));out=pack()}
   if(out.length>DRAW_MAX){st={};out=pack()}
@@ -4876,6 +4903,16 @@ const FACES=['f','s','b'];
 const FACE_NAME={f:'앞표지',s:'책등',b:'뒤표지'};
 const FACE_ANGLE={f:0,s:88,b:180};   // 책등은 88°: 딱 90°면 브라우저가 그 면을 누를 수 없게 처리해서 살짝 덜 돌려요
 function normStrokes(v){if(Array.isArray(v)) return {f:v,s:[],b:[]};const o={f:[],s:[],b:[]};if(v&&typeof v==='object') FACES.forEach(k=>{if(Array.isArray(v[k])) o[k]=v[k]});return o}
+const STICKERS=[["hansel", "hansel", "헨젤", "img/stk-hansel.webp"], ["gretel", "hansel", "그레텔", "img/stk-gretel.webp"], ["witch", "hansel", "마녀", "img/stk-witch.webp"], ["lolli", "hansel", "막대사탕", "img/stk-lolli.webp"], ["cookie", "hansel", "하트 쿠키", "img/stk-cookie.webp"], ["bread", "hansel", "빵", "img/stk-bread.webp"], ["bluebird", "hansel", "파랑새", "img/stk-bluebird.webp"], ["key", "hansel", "열쇠", "img/stk-key.webp"], ["jack", "jack", "잭", "img/stk-jack.webp"], ["hen", "jack", "암탉", "img/stk-hen.webp"], ["egg", "jack", "황금알", "img/stk-egg.webp"], ["harp", "jack", "하프", "img/stk-harp.webp"], ["bean", "jack", "콩", "img/stk-bean.webp"], ["cow", "jack", "소", "img/stk-cow.webp"], ["giant", "jack", "거인", "img/stk-giant.webp"], ["sprout", "jack", "새싹", "img/stk-sprout.webp"], ["pig1", "pigs", "첫째 돼지", "img/stk-pig1.webp"], ["pig2", "pigs", "둘째 돼지", "img/stk-pig2.webp"], ["pig3", "pigs", "셋째 돼지", "img/stk-pig3.webp"], ["wolf", "pigs", "늑대", "img/stk-wolf.webp"], ["brickhouse", "pigs", "벽돌집", "img/stk-brickhouse.webp"], ["pot", "pigs", "냄비", "img/stk-pot.webp"], ["straw", "pigs", "짚단", "img/stk-straw.webp"], ["brick", "pigs", "벽돌", "img/stk-brick.webp"], ["sparkle", "all", "반짝", "img/stk-sparkle.webp"], ["sun", "all", "해", "img/stk-sun.webp"], ["flower", "all", "꽃", "img/stk-flower.webp"], ["heart", "all", "하트", "img/stk-heart.webp"]];
+const STICK_BY={};STICKERS.forEach(([i,st,l,src])=>STICK_BY[i]={st,l,src});
+const STK_MAX=40;
+let stkUid=0;
+const stkTag=o=>{Object.defineProperty(o,'u',{value:++stkUid,enumerable:false,writable:true});return o};
+const clampN=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d};
+/* 스티커: {i:종류, f:면, x·y:가운데(0~1000), s:면 너비에 대한 크기(0~1000), r:기울기(도)} */
+function normStk(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STICK_BY[o.i]&&FACES.includes(o.f)).slice(0,STK_MAX)
+  .map(o=>stkTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0)}))}
+function stkOf(str){try{const v=JSON.parse(str||'{}');return normStk(v&&v.k)}catch(e){return []}}
 const okStroke=s=>s&&Array.isArray(s.p)&&(s.c==='e'||/^#[0-9a-f]{6}$/i.test(s.c));
 function unpackDrawing(str){let v;try{v=JSON.parse(str||'[]')}catch(e){v=[]}const o=normStrokes(v);FACES.forEach(k=>o[k]=o[k].filter(okStroke));return o}
 const strokeCount=S=>FACES.reduce((n,k)=>n+S[k].length,0);
@@ -4897,7 +4934,7 @@ function decorate(sp){
   const shared=sharedNow();
   const d=shared?{t:shared.title,a:shared.author,c:shared.color,m:markOf(shared.drawing),s:unpackDrawing(shared.drawing)}:load(id);
   const c=okColor(d.c)?d.c:(TALE_COL[id]||MB_COLORS[0]);
-  const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),hist:[],posted:null,ui:null,closed:false};
+  const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),hist:[],posted:null,ui:null,closed:false};
   const label=shared?'책을 덮고 표지 보기':'책을 덮고 표지 꾸미기';
   R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
   const btns=crin.querySelector('.crbtns');
@@ -4913,8 +4950,8 @@ function syncCredits(sp){
   const M=sp._mb,crt=sp.querySelector('.credits .crt'),by=sp.querySelector('.credits .mb-byline');
   if(crt) crt.textContent=M.t||crt.dataset.orig; if(by) by.textContent=M.a?`지은이 ${M.a}`:'';
 }
-const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes})};
-const mbSig=M=>[M.t,M.a,M.c,M.m,...FACES.map(k=>M.strokes[k].length+':'+M.strokes[k].reduce((n,s)=>n+s.p.length,0))].join('|');
+const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes,k:M.k})};
+const mbSig=M=>[M.t,M.a,M.c,M.m,JSON.stringify(M.k||[]),...FACES.map(k=>M.strokes[k].length+':'+M.strokes[k].reduce((n,s)=>n+s.p.length,0))].join('|');
 
 /* ---------- 표지 세 면 (메인의 책과 같은 짜임) ---------- */
 const bookTitle=M=>M.t||STORIES[M.id].title;
@@ -4928,11 +4965,11 @@ function spineHTML(M){return `<b class="mb-st">${esc(bookTitle(M))}</b><span cla
 function buildCoverUI(sp){
   const M=sp._mb,id=M.id,shared=!!M.shared,canPost=!!SH()&&!shared;
   const fc=document.createElement('div');fc.className='flip-cover mb-flip';
-  fc.innerHTML=`<div class="face front"><div class="mb-face" data-face="f"><div class="mb-front"></div><canvas class="mb-draw" data-face="f"></canvas></div><div class="shade"></div></div>
+  fc.innerHTML=`<div class="face front"><div class="mb-face" data-face="f"><div class="mb-front"></div><canvas class="mb-draw" data-face="f"></canvas><div class="mb-stk" data-face="f"></div></div><div class="shade"></div></div>
     <div class="face back"><div class="mb-backpage"></div>
-      <div class="mb-face mb-backcover" data-face="b"><div class="mb-backin"></div><canvas class="mb-draw" data-face="b"></canvas></div>
+      <div class="mb-face mb-backcover" data-face="b"><div class="mb-backin"></div><canvas class="mb-draw" data-face="b"></canvas><div class="mb-stk" data-face="b"></div></div>
       <div class="shade"></div></div>
-    <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas></div></div>
+    <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas><div class="mb-stk" data-face="s"></div></div></div>
     <div class="mb-side mb-edge-r"></div><div class="mb-side mb-edge-t"></div><div class="mb-side mb-edge-b"></div>`;
   const ground=document.createElement('div');ground.className='mb-ground';
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
@@ -4942,14 +4979,14 @@ function buildCoverUI(sp){
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">나만의 동화 · 표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
-     <p class="mb-pd">색부터 골라 보세요. 책을 끌면 360도로 돌아가고, 앞표지·책등·뒤표지 어디든 그릴 수 있어요.</p>
+     <p class="mb-pd">색부터 골라 보세요. 책을 끌면 360도로 돌아가고, 앞표지·책등·뒤표지 어디든 그리거나 스티커를 붙일 수 있어요.</p>
      ${views}
      <div class="mb-normal">
        <div class="mb-grp"><p class="mb-lab">표지 색</p><div class="mb-colors" role="group" aria-label="표지 색">${MB_COLORS.map((c,k)=>`<button type="button" style="--sw:${c}" data-c="${c}" aria-label="표지 색 ${k+1}" aria-pressed="false"></button>`).join('')}<label class="mb-custom" title="다른 색 고르기"><input type="color" aria-label="다른 색 고르기" value="${M.c}"></label></div></div>
        <div class="mb-grp"><p class="mb-lab">표지 그림</p><div class="mb-marks" role="group" aria-label="표지 그림">${MARKS.map(([k,l])=>`<button type="button" data-m="${k}" aria-label="${l}" title="${l}" aria-pressed="false">${k==='story'?STORY_ICON[id]:MARK_SVG[k]}</button>`).join('')}</div></div>
        <label class="mb-field"><span class="mb-lab">책 제목</span><input class="mb-title" type="text" maxlength="16" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="${esc(STORIES[id].title)}" value="${esc(M.t)}"></label>
        <label class="mb-field"><span class="mb-lab">지은이</span><input class="mb-author" type="text" maxlength="10" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="이름" value="${esc(M.a)}"></label>
-       <button class="mb-drawbtn mb-line" type="button">${BRUSH}<span>그려서 꾸미기</span></button>
+       <div class="mb-two"><button class="mb-drawbtn mb-line" type="button">${BRUSH}<span>그려서 꾸미기</span></button><button class="mb-stkbtn mb-line" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><span>스티커 붙이기</span></button></div>
        <div class="mb-acts">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책 더미에 올리기</span></button>`:''}<button class="mb-save${canPost?' sub':''}" type="button">${SAVE}<span>이미지로 저장</span></button></div>
        <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>
      </div>
@@ -4960,6 +4997,13 @@ function buildCoverUI(sp){
        <input class="mb-size" type="range" min="2" max="20" value="6" aria-label="펜 굵기">
        <div class="mb-dtools"><button type="button" class="mb-eraser" aria-pressed="false">지우개</button><button type="button" class="mb-undo">되돌리기</button><button type="button" class="mb-clear">처음부터</button></div>
        <button class="mb-done" type="button">다 그렸어요</button>
+     </div>
+     <div class="mb-stktools">
+       <p class="mb-lab">스티커</p>
+       <div class="mb-stks" role="group" aria-label="스티커">${STICKERS.filter(([,st])=>st===id||st==='all').map(([i,,l,src])=>`<button type="button" data-stk="${i}" aria-label="${l} 스티커 붙이기" title="${l}"><img src="${src}" alt="" draggable="false"></button>`).join('')}</div>
+       <p class="mb-tip">눌러서 붙이고, 끌어서 옮겨요. 파란 점을 끌면 크기와 방향이 바뀌고, ×를 누르면 떼어져요.</p>
+       <div class="mb-dtools"><button type="button" class="mb-stk-clear">이 면 스티커 모두 떼기</button></div>
+       <button class="mb-done mb-stk-done" type="button">다 붙였어요</button>
      </div>`;
   const tIn=panel.querySelector('.mb-title'),aIn=panel.querySelector('.mb-author');
   const ui={fc,ground,panel,tIn,aIn,postBtn:panel.querySelector('.mb-post'),rx:0,ry:0,face:'f',drawing:false,cv:{},cx:{}};
@@ -4989,7 +5033,7 @@ function buildCoverUI(sp){
     mBtns.forEach(b=>b.addEventListener('click',()=>{M.m=b.dataset.m;markMark();sync();changed()}));
     markColor();markMark();
   }
-  panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
+  panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing||ui.sticking) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
   panel.querySelector('.mb-save').addEventListener('click',e=>saveBook(sp,e.currentTarget));
   if(ui.postBtn) ui.postBtn.addEventListener('click',()=>postBook(sp,ui.postBtn));
   panel.querySelectorAll('.mb-reopen').forEach(b=>b.addEventListener('click',()=>reopenBook(sp)));
@@ -5017,6 +5061,7 @@ function buildCoverUI(sp){
     });
     panel.querySelector('.mb-clear').addEventListener('click',()=>{const k=ui.face;if(!M.strokes[k].length) return;D.cleared={k,s:M.strokes[k]};M.strokes[k]=[];M.hist=M.hist.filter(h=>h!==k);redraw(k);changed()});
     const setDrawing=on=>{
+      if(on&&ui.sticking) ui.setSticking(false);
       ui.drawing=on;fc.classList.toggle('mb-drawing',on);panel.classList.toggle('mb-drawing',on);
       if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}
       requestAnimationFrame(()=>placePanel(ui));
@@ -5043,6 +5088,68 @@ function buildCoverUI(sp){
       const end=()=>{if(!cur||curK!==k) return;cur=null;redraw(k);changed()};
       c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);c.addEventListener('lostpointercapture',end);
     });
+  }
+
+  /* 스티커 */
+  ui.sl={};fc.querySelectorAll('.mb-stk').forEach(L=>ui.sl[L.dataset.face]=L);ui.sel=0;
+  const stkEl=o=>{const S=STICK_BY[o.i];return `<button type="button" class="mb-sk${o.u===ui.sel?' sel':''}" data-u="${o.u}" aria-label="${S.l} 스티커" style="left:${o.x/10}%;top:${o.y/10}%;width:${o.s/10}%;rotate:${o.r}deg"><img src="${S.src}" alt="" draggable="false"><span class="mb-sk-x" aria-hidden="true">×</span><span class="mb-sk-h" aria-hidden="true"></span></button>`};
+  const drawStk=()=>FACES.forEach(k=>{ui.sl[k].innerHTML=M.k.filter(o=>o.f===k).map(stkEl).join('')});
+  const place=(el,o)=>{el.style.left=o.x/10+'%';el.style.top=o.y/10+'%';el.style.width=o.s/10+'%';el.style.rotate=o.r+'deg'};
+  const select=u=>{ui.sel=u;fc.querySelectorAll('.mb-sk').forEach(b=>b.classList.toggle('sel',+b.dataset.u===u))};
+  ui.drawStk=drawStk;
+  drawStk();
+  if(!shared){
+    const remove=u=>{M.k=M.k.filter(o=>o.u!==u);if(ui.sel===u) ui.sel=0;drawStk();changed()};
+    const setSticking=on=>{
+      if(on&&ui.drawing) ui.setDrawing(false);
+      ui.sticking=on;fc.classList.toggle('mb-sticking',on);panel.classList.toggle('mb-sticking',on);
+      if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}else select(0);
+      requestAnimationFrame(()=>placePanel(ui));
+    };
+    ui.setSticking=setSticking;
+    panel.querySelector('.mb-stkbtn').addEventListener('click',()=>setSticking(true));
+    panel.querySelector('.mb-stk-done').addEventListener('click',()=>setSticking(false));
+    panel.querySelectorAll('[data-stk]').forEach(b=>b.addEventListener('click',()=>{
+      if(M.k.length>=STK_MAX){say(`스티커는 ${STK_MAX}개까지 붙일 수 있어요`);return}
+      const k=ui.face,n=M.k.filter(o=>o.f===k).length;
+      const o=stkTag({i:b.dataset.stk,f:k,x:500+((n%5)-2)*55,y:470+((n%3)-1)*70,s:k==='s'?820:300,r:Math.round(Math.random()*16-8)});
+      M.k.push(o);ui.sel=o.u;drawStk();changed();
+      const el=ui.sl[k].querySelector(`[data-u="${o.u}"]`);if(el&&!reduced) el.animate([{scale:.4,opacity:0},{scale:1.12,opacity:1,offset:.7},{scale:1}],{duration:320,easing:'ease-out'});
+    }));
+    panel.querySelector('.mb-stk-clear').addEventListener('click',()=>{const k=ui.face;if(!M.k.some(o=>o.f===k)) return;M.k=M.k.filter(o=>o.f!==k);ui.sel=0;drawStk();changed()});
+    let sd=null;
+    FACES.forEach(k=>{
+      const L=ui.sl[k];
+      L.addEventListener('pointerdown',e=>{
+        const b=e.target.closest('.mb-sk');if(!b||!ui.sticking||ui.face!==k||ui.anim||e.button>0) return;
+        e.preventDefault();e.stopPropagation();
+        const u=+b.dataset.u,o=M.k.find(x=>x.u===u);if(!o) return;
+        if(e.target.closest('.mb-sk-x')){remove(u);return}
+        M.k=M.k.filter(x=>x!==o);M.k.push(o);L.appendChild(b);select(u);   // 누른 스티커를 맨 위로
+        const r=L.getBoundingClientRect(),cx=r.left+o.x/1000*r.width,cy=r.top+o.y/1000*r.height;
+        sd={o,b,r,id:e.pointerId,turn:!!e.target.closest('.mb-sk-h'),x0:e.clientX,y0:e.clientY,ox:o.x,oy:o.y,os:o.s,or:o.r,cx,cy,
+            d0:Math.max(4,Math.hypot(e.clientX-cx,e.clientY-cy)),a0:Math.atan2(e.clientY-cy,e.clientX-cx),moved:false};
+        try{b.setPointerCapture(e.pointerId)}catch(x){}
+        b.classList.add('held');
+      });
+    });
+    addEventListener('pointermove',e=>{
+      if(!sd||e.pointerId!==sd.id) return;e.preventDefault();
+      const o=sd.o;sd.moved=true;
+      if(sd.turn){
+        o.s=clampN(sd.os*Math.hypot(e.clientX-sd.cx,e.clientY-sd.cy)/sd.d0,40,1000,o.s);
+        let r=sd.or+(Math.atan2(e.clientY-sd.cy,e.clientX-sd.cx)-sd.a0)*180/Math.PI;r=((r+540)%360)-180;o.r=Math.round(r);
+      }else{
+        o.x=clampN(sd.ox+(e.clientX-sd.x0)/sd.r.width*1000,30,970,o.x);o.y=clampN(sd.oy+(e.clientY-sd.y0)/sd.r.height*1000,30,970,o.y);
+      }
+      place(sd.b,o);
+    },{passive:false});
+    const sdEnd=()=>{if(!sd) return;sd.b.classList.remove('held');sd=null;changed()};
+    addEventListener('pointerup',sdEnd);addEventListener('pointercancel',sdEnd);
+    /* 스티커 밖을 누르면 고른 것을 놓아요 */
+    reader.addEventListener('pointerdown',e=>{if(ui.sticking&&!e.target.closest('.mb-sk,.mb-panel')) select(0)},true);
+    addEventListener('keydown',e=>{if(!ui.sticking||!ui.sel||!fc.isConnected) return;if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove(ui.sel)}});
   }
   sync();markFace();
   return ui;
@@ -5072,7 +5179,7 @@ addEventListener('pointermove',e=>{
   ui.ry=mbDrag.ry+(e.clientX-mbDrag.x)*.45;ui.rx=Math.max(-40,Math.min(40,mbDrag.rx-(e.clientY-mbDrag.y)*.3));applyTurn(ui);
   const k=nearestFace(ui.ry);if(k!==ui.face){ui.face=k;ui.markFace()}
 });
-const mbDragEnd=()=>{if(!mbDrag) return;const ui=mbDrag.ui;mbDrag=null;reader.classList.remove('mb-grabbing');if(ui.drawing) turnTo(ui,0,FACE_ANGLE[ui.face],380)};
+const mbDragEnd=()=>{if(!mbDrag) return;const ui=mbDrag.ui;mbDrag=null;reader.classList.remove('mb-grabbing');if(ui.drawing||ui.sticking) turnTo(ui,0,FACE_ANGLE[ui.face],380)};
 addEventListener('pointerup',mbDragEnd);addEventListener('pointercancel',mbDragEnd);
 
 /* 꾸미기 판은 덮인 책 옆(오른쪽, 자리가 없으면 왼쪽)에 놓아요 */
@@ -5307,6 +5414,13 @@ async function rasterize(root,W,H,S){
   return cv;
 }
 /* 앞표지·뒤표지를 반듯하게 다시 그려 그림(캔버스)으로 만들어요 */
+async function paintStickers(cv,list){
+  if(!list.length) return;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);
+  for(const o of list){let im;try{im=await getImg(STICK_BY[o.i].src)}catch(e){continue}
+    const w=o.s/1000*cv.width,h=w*im.naturalHeight/im.naturalWidth;
+    x.save();x.translate(o.x/1000*cv.width,o.y/1000*cv.height);x.rotate(o.r*Math.PI/180);
+    x.shadowColor='rgba(40,25,10,.28)';x.shadowBlur=w*.035;x.shadowOffsetY=w*.018;x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+}
 async function faceCanvas(ui,k,M,S){
   const src=ui.fc.querySelector(k==='f'?'.face.front':'.face.back'),W=src.offsetWidth,H=src.offsetHeight;
   const em=parseFloat(getComputedStyle(book).fontSize)||16;
@@ -5318,6 +5432,7 @@ async function faceCanvas(ui,k,M,S){
   try{
     const cv=await rasterize(box,W,H,S);
     const st=M.strokes[k];if(st&&st.length){const oc=document.createElement('canvas');oc.width=cv.width;oc.height=cv.height;paintStrokes(oc.getContext('2d'),st,oc.width,oc.height);const c2=cv.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.drawImage(oc,0,0)}
+    await paintStickers(cv,(M.k||[]).filter(o=>o.f===k));
     return cv;
   }finally{box.remove()}
 }
