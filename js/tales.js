@@ -1285,7 +1285,9 @@ book.addEventListener('click',e=>{
   const act=a.dataset.act, ill=a.closest('.ill');
   if(act==='witchgo'){ if(ill.classList.contains('wgone')) return; ill.classList.add('wgone'); sndTimers.push(setTimeout(creak,1500)); return }
   if(act==='tooven'){ go(state.page+1); return }
-  if(act==='enter17'){ if(state.choice.enter) return; [0,260].forEach(t=>sndTimers.push(setTimeout(()=>{ try{ footstep(.55) }catch(e){} },t))); for(let i=0;i<4;i++) sndTimers.push(setTimeout(()=>{ try{ footstep(.12+i*.04) }catch(e){} },900+i*380)); a.remove(); const M=ill.querySelector('.mom17'); sndTimers.push(setTimeout(()=>{ try{ creak() }catch(e){} M.classList.add('on','f1') },1500)); sndTimers.push(setTimeout(()=>{ M.classList.replace('f1','f2'); [0,200,400].forEach(t=>setTimeout(()=>{ try{ footstep(.15) }catch(e){} },t)) },3000)); sndTimers.push(setTimeout(()=>{ M.classList.replace('f2','f3'); try{ miniDing(.15) }catch(e){} applyChoice('enter','yes',null,300) },3900)); return }
+  if(act==='enter17'){ if(state.choice.enter) return;   /* 문을 누르면 바로 엄마와 아이가 안고 있는 장면으로 */
+    a.remove(); try{ creak(); miniDing(.15) }catch(e){}
+    ill.querySelector('.mom17').classList.add('on','f3'); applyChoice('enter','yes',null,300); return }
   if(act==='exitdoor'){ if(ill.classList.contains('leaving')||!state.choice.free) return; ill.classList.add('leaving'); { const g=ill.querySelector('.chr2[aria-label="그레텔"]'); if(g){ swapToSpr(g,'gwalk4',4,{dur:.66,k:1.02,flip:true}); g.style.transition='left 2.1s linear, opacity .5s ease 1.7s'; g.style.left='38%'; g.style.opacity='0' } } try{ creak() }catch(e){} for(let i=0;i<6;i++) sndTimers.push(setTimeout(()=>footstep(.12),i*340)); sndTimers.push(setTimeout(()=>go(state.page+1),2300)); return }
   if(act==='kidwave'){ if(a._w) return; a._w=1; const sp=a.querySelector('.spr'); [1,2,1,2,0].forEach((f,i)=>setTimeout(()=>{ sprFrame(sp,f); if(i===4) a._w=0 },i*280)); return }
   if(act==='ring'){ a.classList.remove('ding'); void a.offsetWidth; a.classList.add('ding'); bellChime() }

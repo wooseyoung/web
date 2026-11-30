@@ -1435,9 +1435,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ill:has(.fnhome.lit)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,214,160,.28),transparent 45%);opacity:1;animation:fadein 4s ease 1.5s both;z-index:1}
 .ill.cut .door15 .dleaf,.ill.cut .door15 .dleaf *{visibility:visible!important;transform:none!important;animation:none!important;transition:none!important}
 .ill:has(.sp.g1) .sp{transition:none!important}
-.mom17{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .6s ease}
+.mom17{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s ease}
 .mom17.on{opacity:1}
-.ill:has(.mom17.on) .arrive17{opacity:0;transition:opacity .5s ease}
+.ill:has(.mom17.on) .arrive17{opacity:0;transition:opacity .3s ease}
 .mom17 .hg{position:absolute;left:39%;bottom:8%;height:39%}   /* 아이들 크기 줄이기 (오두막에 맞게) */
 .mom17 .mk{position:absolute;left:61%;bottom:5.5%;height:45%;aspect-ratio:527/436}
 .mom17 .mk img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease}
