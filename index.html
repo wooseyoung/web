@@ -170,7 +170,7 @@ svg{display:block}
 .rv-read[disabled]{opacity:.45;cursor:not-allowed}
 .rv-read.nope{animation:nope .4s}
 @keyframes nope{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
-.rv-foot{margin-top:16px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.12em;opacity:.5;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
+.rv-foot{margin-top:16px;display:flex;justify-content:flex-end;font-size:9.5px;letter-spacing:.12em;opacity:.5;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
 .rv-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;opacity:.5;transition:opacity .2s,background .2s}
 .rv-x:hover{opacity:1;background:rgba(0,0,0,.05)}
 .rv-x svg{width:16px;height:16px}
@@ -189,7 +189,6 @@ svg{display:block}
   .rv-card{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}
   .rv-desc{font-size:13.5px}
 }
-@media (hover:none){.rv-foot span:first-child{display:none}.rv-foot{justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){
   .digit{animation:none!important}
 }
@@ -253,7 +252,7 @@ svg{display:block}
     <h2 class="rv-title" id="rvTitle"></h2>
     <p class="rv-desc" id="rvDesc"></p>
     <div class="rv-btns"><button type="button" class="rv-read" id="rvRead"></button><button type="button" class="rv-alt" id="rvAlt">다른 숫자 고르기</button></div>
-    <p class="rv-foot mono"><span>ESC 닫기</span><span>책을 눌러도 펼쳐져요</span></p>
+    <p class="rv-foot mono"><span>책을 눌러도 펼쳐져요</span></p>
   </aside>
 </div>
 <div class="paper" id="paper"></div>
@@ -277,11 +276,11 @@ const canRead=b=>!!b.shared||(b.real&&CONFIG.ready.includes(b.id));
    desc = 숫자를 눌렀을 때, 책장에서 책을 꺼냈을 때 카드에 나오는 짧은 소개 */
 const REAL={
   hansel:{title:'헨젤과 그레텔',origin:'그림 형제',icon:'candy',
-    desc:'숲에서 길을 잃은 남매가 과자로 지은 집을 만나요.'},
+    desc:'숲에서 길을 잃은 남매 앞에 과자로 지은 집이 나타났어요. 들어가도 괜찮을까요?'},
   jack:{title:'잭과 콩나무',origin:'영국 옛이야기',icon:'bean',
-    desc:'콩 몇 알이 하룻밤 새 구름 위까지 자라나요.'},
+    desc:'소 한 마리와 바꾼 콩 몇 알. 하룻밤 새 어디까지 자라날까요?'},
   pigs:{title:'아기 돼지 삼형제',origin:'영국 옛이야기',icon:'houses',
-    desc:'짚·나무·벽돌로 집을 지은 세 형제에게 늑대가 찾아와요.'},
+    desc:'짚, 나무, 벽돌로 집을 지은 세 형제. 늑대가 찾아오면 누구의 집이 버텨 낼까요?'},
 };
 /* =========================================================
    그림 재료
