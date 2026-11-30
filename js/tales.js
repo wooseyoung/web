@@ -20,8 +20,6 @@ const ICON={
   hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V3.5a1.5 1.5 0 0 1 3 0V10M15 10V5a1.5 1.5 0 0 1 3 0v7c0 5-3 9-7 9s-6-2-8-6l-1.5-3a1.5 1.5 0 0 1 2.6-1.5L6 13V7a1.5 1.5 0 0 1 3 0v4"/></svg>',
   leafFall:c=>`<svg viewBox="0 0 20 20"><path fill="${c}" d="M3 17C3 8 9 3 17 3c0 8-5 14-14 14z"/><path d="M4 16L14 6" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg>`,
 };
-const CAT=`<svg class="cat" viewBox="0 0 64 30"><path class="tail" fill="#1b1b22" d="M8 22c-6 0-8-6-4-8 2-1 3 1 2 2-1 2 1 3 3 3z"/><path fill="#1b1b22" d="M8 26c0-9 9-14 22-14 9 0 15 2 19 4l2-6 3 5 3-4 1 7c2 2 3 5 3 8z"/><path stroke="#f2d48a" stroke-width="1.2" stroke-linecap="round" fill="none" d="M51 19.5q1.5 1.2 3 0M56 19.5q1.2 1 2.4 0"/></svg>`;
-const GLASSES=`<svg viewBox="0 0 60 20"><g fill="none" stroke="#1b1b22" stroke-width="2.4"><circle cx="15" cy="11" r="7.5"/><circle cx="45" cy="11" r="7.5"/><path d="M22.5 10q7.5-5 15 0M7.5 9 2 6M52.5 9 58 6"/></g></svg>`;
 
 /* ---------- stories ---------- */
 const AIMG={"basket0": "img/f213571cdfb0.webp", "basket1": "img/406094325d47.webp" };
@@ -56,7 +54,6 @@ const state={story:null,page:0,choice:{},busy:false};
 const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/256f0e945540.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/96fe660ce618.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
 const duo=()=>'';
 const tw=(x,y,s,dl,t)=>`<span class="tw" style="left:${x}%;top:${y}%;width:${s}em;--dl:${dl}s;--t:${t||2.4}s">${ICON.star}</span>`;
-function leaves(n){let h='';const cols=['#8fa35c','#d98a4a','#b9c46a','#c66b3d','#7c9150'];for(let i=0;i<n;i++){h+=`<span class="leaf fx" style="left:${(i*97)%92+2}%;--t:${8+(i*37)%7}s;--dl:${-(i*1.9)}s;--dx:${(i%2?1:-1)*(2+i%4)}em;width:${1+(i%3)*.3}em">${ICON.leafFall(cols[i%cols.length])}</span>`}return h}
 function fireflies(n){let h='';for(let i=0;i<n;i++){const r=k=>((i*53+k*31)%100)/100;h+=`<span class="ff fx" style="left:${8+r(1)*84}%;top:${35+r(2)*50}%;--t:${6+r(3)*5}s;--dl:${-r(4)*6}s;--a:${(r(5)-.5)*8}em;--b:${(r(6)-.5)*5}em;--c2:${(r(7)-.5)*8}em;--d2:${(r(8)-.5)*5}em"></span>`}return h}
 
 /* a character that changes pose when tapped: poses = [[img, sheetHeightPx, xShift%]] ; 465px on the sheet = 44% of the art height */
@@ -89,18 +86,6 @@ function chr2(id,x,y,poses,unit=1,flip=false,act='pose'){
 }
 /* footprints from the drawn trail, re-laid one by one along the path so the trail follows its bend.
    per print: [position along path 0..1, its angle in the drawing, left/right offset, width %] */
-const FOOT=[[0,33.4,-23.3,3.18],[.078,31,23.9,3.18],[.223,28.8,-19.5,2.91],[.35,28,16.7,2.53],[.459,27.1,-14,2.26],[.554,23.6,13.2,1.95],[.64,25.6,-8.1,1.8],[.73,33.7,-3.7,1.57],[.812,31.2,10.1,1.42],[.871,29.5,-8.5,1.3],[.93,39.4,-.3,1.11],[.981,38.1,5.8,.96],[1,25.6,-6.8,.92]];
-function footTrail(pts){
-  const P=pts.map(([x,y])=>[x*16.72,y*9.41]); let L=[0];
-  for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
-  const at=d=>{let i=1;while(i<P.length-1&&L[i]<d)i++;const t=(d-L[i-1])/(L[i]-L[i-1]);return[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t,P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]]};
-  return FOOT.map(([f,src,off,w],k)=>{
-    let [x,y,dx,dy]=at(L[L.length-1]*f*.99); const len=Math.hypot(dx,dy);
-    x+=(-dy/len)*off*.8; y+=(dx/len)*off*.8;
-    const rot=Math.atan2(dx,-dy)*180/Math.PI-src;
-    return `<span class="prop foot" style="left:${(x/16.72).toFixed(2)}%;top:${(y/9.41).toFixed(2)}%;width:${w}%;--rot:${rot.toFixed(1)}deg;--dl:${(k*.38).toFixed(2)}s"><img src="${IMG['fp'+k]}" alt=""></span>`;
-  }).join('');
-}
 /* footprints placed one by one along the measured centreline of the right-hand path.
    size, spacing and flattening all follow the path's perspective (wide & near -> narrow & far) */
 const RPATH=[[60.5,71.2],[63,69],[66,67.4],[69,66.1],[72,64.6],[75,62.5],[78,60.1],[80,57.4],[81.2,55.4],[81.4,53.6],[81,52.2],[81.3,50.7],[82.4,49.4]];
@@ -127,7 +112,6 @@ function turnHead(btn,src){ if(!btn) return; const cur=btn.querySelector('img.on
   btn.classList.remove('turn'); void btn.offsetWidth; btn.classList.add('turn'); clearTimeout(btn._tt);
   btn._tt=setTimeout(()=>{ btn.classList.add('snapimg'); setPose(btn,src,false); setTimeout(()=>btn.classList.remove('snapimg'),60) },170);
   setTimeout(()=>btn.classList.remove('turn'),420) }
-function setPoseFade(btn,src){ if(!btn) return; setPose(btn,src,false) }
 function setPose(btn,src,flip){
   if(!btn) return; const imgs=[...btn.querySelectorAll('img')];
   imgs.forEach(m=>m.classList.toggle('on',m.getAttribute('src')===src)); btn.classList.toggle('flip',!!flip);
@@ -317,7 +301,7 @@ function pageHansel(i){
           { kind:'scene', img:'fn4bg', ar:2, dark:true, need:'home', tx:[3,3,38],
           text:()=>'숲을 빠져나오자 요정이 손가락으로 멀리 한 곳을 가리켰어요. "저기 불빛이 보이니?"'+(C.home?' <span class="res">작은 빛들이 길을 따라 하나씩 켜지며 오두막까지 이어졌어요. 그 너머로 해가 떠오르며 숲이 환하게 밝아졌어요. "우리 집이야!"</span>':''),
           fx:()=>`<div class="fnhome${C.home?' lit':''}">`+fnc('fn4c0',6,32,60)+fnc('fn4c1',34,39,53)+fnc('fn4c2',46,36,56)+`<img class="fn fnfly" src="${IMG.fn4c3}" alt="요정" draggable="false" style="left:60%;top:37%;height:17%">`+
-            [[68,57],[72.5,54],[76.5,51],[80,48],[83.5,45.5]].map(([x,y],k)=>`<span class="fnway" style="left:${x}%;top:${y}%;--d:${k*.35}s"></span>`).join('')+`<span class="fnwin"></span></div><img class="fndawn" src="${IMG.fn4dawn}" alt="" draggable="false"><span class="fnsun"></span><span class="fnrays"></span>`+
+            [[68,57],[72.5,54],[76.5,51],[80,48],[83.5,45.5]].map(([x,y],k)=>`<span class="fnway" style="left:${x}%;top:${y}%;--d:${k*.35}s"></span>`).join('')+`</div><img class="fndawn" src="${IMG.fn4dawn}" alt="" draggable="false">`+
             (C.home?'':`<button class="fnhouse" data-act="fnhouse" aria-label="멀리 보이는 오두막"></button>`) },
           ARRIVE17(),
           { kind:'fin' }]:[]),
@@ -1053,7 +1037,6 @@ function pushFinish(ill){
   T(1000,()=>{ ['g1','g2','g3'].forEach(c=>{const e=q('.sp.'+c); if(e){ e.classList.remove('on'); e.style.translate='' }}); if(g){ g.style.left='35%'; g.style.opacity='1'; g.style.pointerEvents=''; g.removeAttribute('data-drag') } });
   T(1200,()=>applyChoice('push','yes',null,0));
 }
-function pushSeq(ill){ pushFinish(ill) }
 const SOUNDS={
   k8in(){ [0,600,1200].forEach(t=>sndTimers.push(setTimeout(()=>{ try{ footstep(.4) }catch(e){} },t))) },
   k10(){ const il=book.querySelector(':scope > .spread .ill'); if(!il||state.choice.chase) return; try{ creak() }catch(e){} [0,500,1000,1500,2000].forEach(t=>sndTimers.push(setTimeout(()=>{ try{ footstep(.45) }catch(e){} },400+t))) },
@@ -1084,14 +1067,6 @@ const SOUNDS={
    (start time of each word) and play the audio in readAlong where marked. */
 const NARRATION={};
 let readTok=0;
-function wrapWords(el){
-  const walk=n=>{ [...n.childNodes].forEach(c=>{
-    if(c.nodeType===3){ const parts=c.textContent.split(/(\s+)/); const f=document.createDocumentFragment();
-      parts.forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const w=document.createElement('span'); w.className='w'; w.textContent=t; f.appendChild(w) } });
-      c.replaceWith(f) }
-    else if(c.nodeType===1 && !c.classList.contains('w')) walk(c) }) };
-  walk(el); return [...el.querySelectorAll('.w')];
-}
 function wrapSentences(el){
   const walk=n=>{ [...n.childNodes].forEach(c=>{
     if(c.nodeType===3){ const parts=c.textContent.match(/[^.!?]+[.!?]+["”’']?\s*|[^.!?]+$/g)||[]; const f=document.createDocumentFragment();
@@ -1747,11 +1722,8 @@ const PG_HOUSES=['pgStrawHouse','pgWoodHouse','pgBrickHouse'];
 function pgDoorSpace(i,open){const [x,y,w,h]=PG_DOORS[i];return `<span class="pg-door-space ${open?'open':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--leaf:${cssUrl(IMG[PG_HOUSES[i]])};--bs:${10000/w}% ${10000/h}%;--bp:${x/(100-w)*100}% ${y/(100-h)*100}%"><span class="pg-door-leaf">${[1,2,3,4,5,6].map(z=>`<i class="pg-dth" style="--z:${z}"></i>`).join('')}</span></span>`;}
 function pgHome(i,style='',cls='',open=false){const [x,y,w,h]=PG_DOORS[i];return `<span class="pg-home ${cls}" data-home="${i}" style="${style};--reveal:${['#c9a24f','#c08f58','#c76a50'][i]}">${pgHouse(i)}<span class="pg-door-space ${open?'open':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--leaf:${cssUrl(IMG[PG_HOUSES[i]])};--bs:${10000/w}% ${10000/h}%;--bp:${x/(100-w)*100}% ${y/(100-h)*100}%"><span class="pg-door-leaf">${[1,2,3,4,5,6].map(z=>`<i class="pg-dth" style="--z:${z}"></i>`).join('')}</span></span></span>`;}
 function pgHint(t){return `<span class="pg-whisper" role="status" aria-live="polite">${t}</span>`;}
-function pgDoors(i,style='',action='pg-enter'){return `<button class="pg-door-hit" data-act="${action}" data-home="${i}" style="${style}" aria-label="${PG_LABELS[i]}집 문 열기"></button>`;}
 /* ===== 아기돼지 삼형제: 선택에 따라 이야기가 달라지는 루트 ===== */
-function pgPicks(key,opts,style){return `<span class="pg-picks" style="${style}">${opts.map(([v,l])=>`<button class="pg-pick" data-act="pg-pick" data-key="${key}" data-v="${v}">${l}</button>`).join('')}</span>`;}
 function pgHs(act,style,label,extra=''){return `<button class="hs pg-hs" data-act="${act}" ${extra} style="${style}" aria-label="${label}"></button>`;}
-function pgShout(t,style){return `<span class="pg-shout" style="${style}">${t}</span>`;}
 function pgOpening(){return `<div class="pg-scene pg-opening">${[0,1,2].map(i=>pgPig(i,`left:${36+i*14}%;bottom:9%;width:11.5%;--delay:${i*.18}s`,'pg-outgoing')).join('')}</div>`;}
 /* 1. 첫째: 다 지은 짚집, 문을 눌러 들어가기 */
 function pgBuild(){const done=!!state.choice.pgBuild;return `<div class="pg-scene pg-at-home pg-roof-building${done?' entered built':''}"><span class="pg-home pg-build-home" data-home="0" style="left:47%;bottom:-7%;width:49%">${pgHouse(0)}${[0,1].map(n=>`<img class="pg-roof-gap pg-gap-${n}${done?' filled':''}" src="${IMG.pgStrawUnfinished}" alt="" aria-hidden="true"><button class="pg-roof-place pg-place-${n}" data-act="pg-roof-place" data-bay="${n}" aria-label="지붕 빈자리 ${n+1}에 짚단 얹기" ${done?'disabled':''}></button>`).join('')}${pgDoorSpace(0,done)}</span>${pgPig(0,'left:29%;bottom:9%;width:14%;--walk:48cqw','pg-going-in')}${[0,1].map(n=>`<button class="pg-straw-bundle${done?' placed':''}" data-act="pg-pick-bundle" data-bundle="${n}" aria-label="짚단 ${n+1} 집기" aria-pressed="false" style="left:${43+n*12}%;bottom:${3+n*2}%" ${done?'disabled':''}><img src="${IMG.pgStrawBundle}" alt="" draggable="false"></button>`).join('')}${done?'':pgHint('짚단 두 개를 지붕의 빈 곳에 끌어 얹어 주세요.')}</div>`;}
@@ -1767,7 +1739,7 @@ function pgBrickHome(){const done=!!state.choice.pgBrickDoor;return `<div class=
 function pgBolt(){const done=!!state.choice.pgBolt;return `<div class="pg-scene pg-interior${done?' bolted':''}"><span class="pg-inside-pigs">${[0,1,2].map(i=>pgNeutral(i,`left:${i*29}%;bottom:0;width:28%`)).join('')}</span><span class="pg-bolt-brackets" aria-hidden="true"><i></i><i></i></span><button class="pg-bolt" data-act="pg-bolt" aria-label="빗장을 오른쪽으로 밀어 문 잠그기"><span></span></button>${done?'':pgHint('문 안쪽의 나무 빗장을 오른쪽으로 밀어 주세요.')}</div>`;}
 function pgBrickWind(){return `<div class="pg-scene pg-escape pg-strong-house pg-solo${state.choice.pgWord==='wolf'?' pgw-wolf':''}">${pgHome(2,'left:45%;bottom:10%;width:49%','pg-focus-home')}${state.choice.pgWord==='home'?'<span class="pgw-sign pgw-sign-home" style="animation:none">튼튼한</span>':''}<span class="pg-wind" aria-hidden="true">${Array.from({length:6},(_,n)=>`<i style="--n:${n}"></i>`).join('')}</span><button class="pg-wolf-blow pg-wolf-big" data-act="pg-blow" aria-label="늑대를 눌러 바람 불기">${pgWolf('position:relative;height:auto;width:100%','pg-blowing-wolf')}${state.choice.pgWord==='wolf'?'<span class="pgw-sign pgw-sign-wolf" style="animation:none">튼튼한</span>':''}<span class="hs pg-cue" style="left:80%;top:26%"></span></button><button class="pg-knock" data-act="pg-peek" aria-label="튼튼한 벽돌집 창문 살펴보기"></button><span class="pg-window-peek">${pgPig(2,'position:relative;width:100%')}</span>${pgHint('늑대를 눌러 바람을 불어 보세요.')}</div>`;}
 /* 8. 굴뚝에서 달그락: 벽난로의 물솥 / 굴뚝 구멍 중 고르기 (집 안) */
-function pgRoof(){const v=state.choice.pgStop,done=!!v;return `<div class="pg-scene pg-interior pg-stop${done?' picked':''}" ${done?`data-pick="${v}"`:''}><span class="pg-hearth-pigs">${[0,1,2].map(i=>pgNeutral(i,`left:${i*29}%;bottom:0;width:28%`)).join('')}</span><button class="pg-real-pot" data-act="pg-pick" data-key="pgStop" data-v="pot" aria-label="벽난로의 물솥을 데워 김으로 막기" ${done?'disabled':''}><img src="${IMG.pgPot}" alt="물이 든 솥"><span class="pg-steam"><i></i><i></i><i></i></span></button><span class="pg-glow" aria-hidden="true"></span><span class="pg-fire-back" aria-hidden="true">${[[7,15,1.5,.46],[17,13,1.25,.58],[36,12,1,.52],[60,12,1,.5],[80,13,1.3,.61],[91,15,1.55,.44]].map(([x,w,k,t])=>`<i class="pg-flame" style="left:${x}%;--w:${w}%;--k:${k};--t:${t}s"></i>`).join('')}</span><span class="pg-flue" aria-hidden="true"><span class="pg-vapor">${[0,1,2,3,4,5].map(n=>`<i style="--n:${n};--x:${[54,72,63,84,58,78][n]}%;--dx:${[-2,1.5,-1,2.5,.5,-1.5][n]}cqw"></i>`).join('')}</span></span><span class="pg-fire-front" aria-hidden="true"><b class="pg-log l1"></b><b class="pg-log l2"></b>${[[26,13,.42],[50,16,.5],[73,12,.38]].map(([x,w,t])=>`<i class="pg-flame" style="left:${x}%;--w:${w}%;--k:1.2;--t:${t}s"></i>`).join('')}</span><button class="pg-damper" data-act="pg-pick" data-key="pgStop" data-v="cap" aria-label="굴뚝 안쪽 덮개 닫기" ${done?'disabled':''}><span>${[1,2,3,4,5,6,7,8,9].map(z=>`<i class="pg-lid-th" style="--z:${z}"></i>`).join('')}</span></button>${done?'':pgHint('벽난로의 물솥과 굴뚝 덮개를 살펴보세요.')}</div>`;}
+function pgRoof(){const v=state.choice.pgStop,done=!!v;return `<div class="pg-scene pg-interior pg-stop${done?' picked':''}" ${done?`data-pick="${v}"`:''}><span class="pg-hearth-pigs">${[0,1,2].map(i=>pgNeutral(i,`left:${i*29}%;bottom:0;width:28%`)).join('')}</span><button class="pg-real-pot" data-act="pg-pick" data-key="pgStop" data-v="pot" aria-label="벽난로의 물솥을 데워 김으로 막기" ${done?'disabled':''}><img src="${IMG.pgPot}" alt="물이 든 솥"></button><span class="pg-glow" aria-hidden="true"></span><span class="pg-fire-back" aria-hidden="true">${[[7,15,1.5,.46],[17,13,1.25,.58],[36,12,1,.52],[60,12,1,.5],[80,13,1.3,.61],[91,15,1.55,.44]].map(([x,w,k,t])=>`<i class="pg-flame" style="left:${x}%;--w:${w}%;--k:${k};--t:${t}s"></i>`).join('')}</span><span class="pg-flue" aria-hidden="true"><span class="pg-vapor">${[0,1,2,3,4,5].map(n=>`<i style="--n:${n};--x:${[54,72,63,84,58,78][n]}%;--dx:${[-2,1.5,-1,2.5,.5,-1.5][n]}cqw"></i>`).join('')}</span></span><span class="pg-fire-front" aria-hidden="true"><b class="pg-log l1"></b><b class="pg-log l2"></b>${[[26,13,.42],[50,16,.5],[73,12,.38]].map(([x,w,t])=>`<i class="pg-flame" style="left:${x}%;--w:${w}%;--k:1.2;--t:${t}s"></i>`).join('')}</span><button class="pg-damper" data-act="pg-pick" data-key="pgStop" data-v="cap" aria-label="굴뚝 안쪽 덮개 닫기" ${done?'disabled':''}><span>${[1,2,3,4,5,6,7,8,9].map(z=>`<i class="pg-lid-th" style="--z:${z}"></i>`).join('')}</span></button>${done?'':pgHint('벽난로의 물솥과 굴뚝 덮개를 살펴보세요.')}</div>`;}
 /* 9. 풀 죽은 늑대: 문을 열지 / 창문을 닫을지 고르기 */
 function pgAfter(){const v=state.choice.pgEnd,done=!!v;return `<div class="pg-scene pg-after${done?' picked':''}" ${done?`data-pick="${v}"`:''}>${pgHome(2,'left:45%;bottom:10%;width:49%','pg-focus-home',done&&v==='soup')}<span class="pg-window-peek show">${pgNeutral(2,'position:relative;width:100%')}</span>${pgRestWolf('left:8%;bottom:10%;height:31%','pg-sad-wolf')}${pgSoupTable('left:40%;bottom:0%;width:20%','pg-offer-table')}${[0,1,2].map(i=>pgNeutral(i,`left:${61+i*9}%;bottom:7%;width:10%`,'pg-out-pig')).join('')}${done?'':pgHs('pg-pick','left:79%;top:61%;width:7%;height:24%','문 열어 주기','data-key="pgEnd" data-v="soup"')+pgHs('pg-pick','left:58%;top:62%;width:8%;height:15%','창문 닫기','data-key="pgEnd" data-v="lock"')}</div>`;}
 function pgEnding(){const soup=state.choice.pgEnd==='soup';return `<div class="pg-scene pg-ending${soup?' with-wolf':''}">${pgHome(2,'left:52%;bottom:15%;width:39%')}${soup?pgRestWolf('left:22%;bottom:9%;height:31%','pg-friend-wolf')+pgSoupTable('left:40%;bottom:0%;width:20%'):''}${[0,1,2].map(i=>`<button class="pg-end-pig" data-act="pg-cheer" style="left:${soup?63+i*10.5:14+i*14}%;bottom:8%;width:${soup?11:12}%" aria-label="${PG_NAMES[i]}와 이야기하기">${pgNeutral(i,'position:relative;width:100%')}</button>`).join('')}</div>`;}
