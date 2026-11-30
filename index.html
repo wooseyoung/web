@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>동화 만들기 — 숫자를 골라 주세요</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -650,6 +651,8 @@ async function loadShared(force){
   finally{ sharedBusy=false; if(!shelfReady&&!S.open){ shelfReady=true; buildShelf() } }
 }
 sizeShelf(); buildShelf(); show('intro'); loadShared(true);
+/* 쉬는 틈에 동화 책 페이지를 미리 받아 둬요: 책을 펼칠 때 빨리 열리게 */
+addEventListener('load',()=>{(window.requestIdleCallback||(f=>setTimeout(f,800)))(()=>{try{const l=document.createElement('link');l.rel='prefetch';l.href='tales.html';document.head.appendChild(l)}catch(e){}})});
 })();
 </script>
 </body>
