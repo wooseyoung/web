@@ -428,7 +428,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   --bw:min(94vw,1320px,calc((100vh - 130px)*2));
   position:relative;width:var(--bw);height:calc(var(--bw)/2);font-size:calc(var(--bw)/72);
   touch-action:none;user-select:none;-webkit-user-select:none;
-  perspective:2800px;transition:transform .9s cubic-bezier(.45,.05,.3,1);
+  perspective:2800px;transition:transform .56s cubic-bezier(.45,.05,.3,1);
 }
 .book::before{content:"";position:absolute;inset:-.55em -.7em -.7em;background:var(--cover);border-radius:.5em;
   box-shadow:0 2.2em 3em -1em rgba(0,0,0,.6), inset 0 0 0 .12em rgba(0,0,0,.25);transition:left .9s cubic-bezier(.45,.05,.3,1)}
@@ -658,7 +658,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fin .finclose svg{width:2.6em;height:2.6em;padding:.45em;border-radius:50%;background:#fffaf0;border:.08em solid var(--line);color:#6b4a2e;box-sizing:border-box}
 .fin .finclose:hover svg,.fin .finclose:focus-visible svg{transform:translateX(.15em)}
 .fin .finclose:focus-visible{outline:none}
-.book::before{transition:left .9s cubic-bezier(.45,.05,.3,1),right .9s cubic-bezier(.45,.05,.3,1)}
+.book::before{transition:left .56s cubic-bezier(.45,.05,.3,1),right .56s cubic-bezier(.45,.05,.3,1)}
 .book.closedback{transform:translateX(25%)}
 .book.closedback::before,.book.cbinstant::before{right:calc(50% - .1em)}
 .book.cbinstant::before{transition:none}
@@ -787,7 +787,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stump12{position:absolute;left:40.3%;top:65.95%;width:24.24%;pointer-events:none}
 .clue{position:absolute;border:0;padding:0;background:none;cursor:pointer;z-index:2;transition:filter .4s,opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1)}
 .clue img{display:block;width:100%;height:100%}
-.clue.map{left:44.53%;top:67.42%;width:9.58%;height:5.9%;transform-origin:50% 100%;--p:0;touch-action:none;cursor:grab;
+.clue.map{left:42%;top:67%;width:9.58%;height:5.9%;transform-origin:50% 100%;--p:0;touch-action:none;cursor:grab;
   transform:translateY(calc(-35% * var(--p))) scale(calc(1 + .5 * var(--p)),calc(1 + 1.2 * var(--p)))}
 .clue.map{position:absolute}.clue.map img.fold{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--p) * 2.2)}
 .clue.map img.op{opacity:clamp(0,calc(var(--p) * 2 - .2),1);clip-path:inset(0 calc((1 - var(--p)) * 62%) 0 0);transform:translateX(calc((1 - var(--p)) * 31%));filter:drop-shadow(calc((1 - var(--p)) * .3cqw) .15cqw .1cqw rgba(60,40,20,.35))}
@@ -795,7 +795,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .clue.bell{cursor:grab;touch-action:none;rotate:-78deg;translate:1.2cqw 1.2cqh;transition:rotate .35s cubic-bezier(.3,1.4,.5,1),translate .35s ease}
 .clue.bell.lift,.ill[data-pick="bell"] .clue.bell{rotate:0deg;translate:0 0}.clue.bell img{transform-origin:50% 12%}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.clue.bell{left:58.5%;top:58.4%;width:3.2%;height:11.6%;transform-origin:50% 100%}
+.clue.bell{left:52.6%;top:57.6%;width:3.2%;height:11.6%;transform-origin:50% 100%}
 .clue:hover{filter:drop-shadow(0 0 .6cqw rgba(255,235,170,.95))}
 .ill[data-pick] .clue{opacity:.55;filter:saturate(.6) brightness(.85)}
 .ill[data-pick="map"] .clue.map,.ill[data-pick="bell"] .clue.bell{opacity:1;filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.95))}
@@ -803,7 +803,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ill[data-pick] .clue{opacity:.8}
 .ill[data-pick="bell"] .clue.bell img{transform-origin:50% 12%;animation:ring 1.6s ease-out}
 @keyframes ring{0%{transform:rotate(0)}10%{transform:rotate(16deg)}25%{transform:rotate(-13deg)}40%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}72%{transform:rotate(3deg)}100%{transform:rotate(0)}}
-.chimewave{position:absolute;left:60.1%;top:63%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;border:.15cqw solid rgba(255,240,190,.9);opacity:0;pointer-events:none}
+.chimewave{position:absolute;left:54.2%;top:62.2%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;border:.15cqw solid rgba(255,240,190,.9);opacity:0;pointer-events:none}
 .ill[data-pick="bell"] .chimewave{animation:chime 1.6s ease-out .1s 2}
 .ill[data-pick="bell"] .chimewave.w2{animation-delay:.6s}
 @keyframes chime{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
@@ -880,7 +880,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes door6{0%{transform:rotateY(0)}15%,70%{transform:rotateY(-72deg)}100%{transform:rotateY(0)}}
 .witchin{position:absolute;width:0;height:0;transform-origin:0 0;animation:witchIn 3.4s cubic-bezier(.35,.2,.45,1) 7s both;pointer-events:none}
 @keyframes witchIn{0%{transform:translate(-34cqw,-17.3cqw) scale(.5);opacity:0}10%{opacity:1}100%{transform:none;opacity:1}}
-.witchidle.w6{height:72cqh;animation:wsway 3.6s ease-in-out 10.4s infinite}
+.witchidle.w6{height:58cqh;animation:wsway 3.6s ease-in-out 10.4s infinite}
 .witchidle.w6 img{animation:wbob .42s ease-in-out 7s 8 alternate}
 .drowse{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease-in;background:radial-gradient(ellipse at 50% 45%,rgba(20,12,6,.15),rgba(20,12,6,.75) 75%,rgba(10,6,3,.9))}
 
@@ -929,7 +929,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ill.wgone .witchout .witchidle>img{animation:wbob .42s ease-in-out 8 alternate}
 .ill.wgone .witchhs{display:none}
 @keyframes witchExit{0%{transform:none;opacity:1}78%{transform:translate(-19.4cqw,-17.3cqw) scale(.55);opacity:1}100%{transform:translate(-19.8cqw,-17.7cqw) scale(.5);opacity:0}}
-.witchidle.nw{height:80cqh;scale:-1 1}
+.witchidle.nw{height:64cqh;scale:-1 1}
 .witchidle.nw .wexit{position:absolute;bottom:0;left:50%;height:86%;translate:-50% 0;display:none}
 .ill.wgone .witchidle.nw>img{display:none}.ill.wgone .witchidle.nw .wexit{display:block}
 .ill.wgone .witchidle.nw{animation:none}
@@ -942,7 +942,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .witch15{position:absolute;width:0;height:0;pointer-events:none;z-index:2;animation:walk15 3.4s cubic-bezier(.35,.2,.45,1) 1s both,hide15 .35s linear 4.4s forwards}
 @keyframes walk15{0%{transform:translate(-39cqw,-25.4cqh) scale(.5);opacity:0}8%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes hide15{to{opacity:0;visibility:hidden}}
-.witch15 .wbody{position:absolute;bottom:0;left:0;height:59cqh;translate:-50% 0;display:block}
+.witch15 .wbody{position:absolute;bottom:0;left:0;height:48cqh;translate:-50% 0;display:block}
 .witch15 .wbody .spr{height:100%}
 .witch15 .wbob{display:block;height:100%;transform-origin:50% 100%;animation:wbob .42s ease-in-out 1s 8 alternate}
 .witch15 img{display:block;height:100%;width:auto}
@@ -1868,7 +1868,7 @@ const GLASSES=`<svg viewBox="0 0 60 20"><g fill="none" stroke="#1b1b22" stroke-w
 
 /* ---------- stories ---------- */
 const AIMG={"basket0": "img/f213571cdfb0.webp", "basket1": "img/406094325d47.webp" };
-const NIMG={"beans_cut": "img/50cb2b0bd69c.webp", "giant_chase": "img/891cb4e87351.webp", "giant_talk": "img/f1094b647626.webp", "girl_receive": "img/4cf88bd0860e.webp", "grandfather_offer_empty": "img/a3446af5301b.webp", "grandfather_stand": "img/cb12b87eeabe.webp", "jack_base_stand": "img/6b118ccbc359.webp", "jack_base_surprised": "img/a6da80577c31.webp", "jack_base_talk": "img/d33a42d12e6e.webp", "jack_garden_happy": "img/646159e34b34.webp", "jack_garden_offer_basket": "img/7ffa920fcd63.webp", "jack_garden_receive_beans": "img/68138dd6ccf0.webp", "jack_harp_harp_run": "img/ba1bc7876ebc.webp", "jack_harp_harp_stand": "img/7b257ee97d9e.webp", "jack_harp_harp_step": "img/329ac1b1342d.webp", "jack_hen_hen_run": "img/d5f05e03cc60.webp", "jack_hen_hen_stand": "img/454318d3a8f0.webp", "jack_hen_hen_step": "img/3384719f99e4.webp", "jack_walk_walk_1": "img/d6895810d92b.webp", "jack_walk_walk_2": "img/f58ffdcfd641.webp", "jack_walk_walk_3": "img/427ca3d61384.webp", "mother_happy": "img/458c20bb5660.webp", "mother_receive": "img/e9cd7e5c2638.webp" };
+const NIMG={"beans_cut": "img/50cb2b0bd69c.webp", "giant_chase": "img/b5a6a9c4828c.webp", "giant_talk": "img/4c1c19a9356f.webp", "girl_receive": "img/4cf88bd0860e.webp", "grandfather_offer_empty": "img/b81bf12ee94c.webp", "grandfather_stand": "img/cb12b87eeabe.webp", "jack_base_stand": "img/6b118ccbc359.webp", "jack_base_surprised": "img/a6da80577c31.webp", "jack_base_talk": "img/d33a42d12e6e.webp", "jack_garden_happy": "img/646159e34b34.webp", "jack_garden_offer_basket": "img/7ffa920fcd63.webp", "jack_garden_receive_beans": "img/68138dd6ccf0.webp", "jack_harp_harp_run": "img/ba1bc7876ebc.webp", "jack_harp_harp_stand": "img/7b257ee97d9e.webp", "jack_harp_harp_step": "img/329ac1b1342d.webp", "jack_hen_hen_run": "img/d5f05e03cc60.webp", "jack_hen_hen_stand": "img/454318d3a8f0.webp", "jack_hen_hen_step": "img/3384719f99e4.webp", "jack_walk_walk_1": "img/d6895810d92b.webp", "jack_walk_walk_2": "img/f58ffdcfd641.webp", "jack_walk_walk_3": "img/427ca3d61384.webp", "mother_happy": "img/458c20bb5660.webp", "mother_receive": "img/e9cd7e5c2638.webp" };
 IMG.k2jackold='img/71e9fb31db49.webp';
 IMG.k13hug='img/0c5b02c5bc09.webp';
 IMG.ax0='img/a23724a0a385.webp';
@@ -2057,8 +2057,8 @@ function pageHansel(i){
             `<span class="plateshadow" style="left:75.66%;top:57.9%;width:11.4%"></span>`+
             `<button class="bread5${C.act?' ready':''}" data-choose="act:bread" aria-label="빵" style="left:70.9%;top:50.6%;width:9.6%">${sprHold('bread',6,'','width:100%;position:relative;display:block',C.act==='bread'?4:0)}</button>`+
             [0,1,2].map(k=>`<span class="steam fx" style="left:${72.8+k*2}%;top:${46.5-k}%;--dl:${-k}s"><svg viewBox="0 0 10 20"><path d="M5 19c-4-4 4-6 0-10s4-6 0-8" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round"/></svg></span>`).join('')+
-            chr2('hansel',17.5,93.5,[['b_stand',465,0],['b_think2',444,0]],.66)+
-            chr2('gretel',33.5,91.5,[['gR',460,0],['gL',460,0]],.66)+
+            chr2('hansel',17.5,93.5,[['b_stand',465,0],['b_think2',444,0]],.89)+
+            chr2('gretel',31.5,91.5,[['gR',460,0],['gL',460,0]],.89)+
             `<button class="hs later${C.act?' ready':''} ${C.act==='bread'?'chosen':C.act?'quiet':''}" data-choose="act:bread" style="left:76.2%;top:52%;width:9%;aspect-ratio:1" aria-label="빵 먹기"></button>`+
             `<button class="hs later${C.act?' ready':''} ${C.act==='side'?'chosen':C.act?'quiet':''}" data-choose="act:side" style="left:3%;top:58%;width:8%;aspect-ratio:.6;border-radius:40%" aria-label="옆방으로 가기"></button>`},
         ...(C.act==='side'?[{ kind:'scene', img:'bg7b', ar:1672/941, tx:[3,3,40], need:'win',
@@ -2067,8 +2067,8 @@ function pageHansel(i){
             `<span class="shutO r" style="left:88.64%;top:13.07%;width:6.52%;height:40.28%">${leaf(IMG.shutOR,.9)}</span>`+
             `<span class="shutC l" data-drag="shutter" style="left:72.49%;top:14.77%;width:8.07%;height:36.24%">${leaf(IMG.shutL,.9)}</span>`+
             `<span class="shutC r" data-drag="shutter" style="left:80.56%;top:14.03%;width:8.13%;height:36.98%">${leaf(IMG.shutR,.9)}</span>`+
-            `<span class="nightair"></span>`+chr2('gretel',41,93,[['g_basket',422,0],['g_shy',395,0]],.62)+
-            chr2('hansel',58.5,92,[['b_stand',465,0],['b_point',456,6],['b_think2',444,0]],.62) },
+            `<span class="nightair"></span>`+chr2('gretel',43,93,[['g_basket',422,0],['g_shy',395,0]],.84)+
+            chr2('hansel',56.5,92,[['b_stand',465,0],['b_point',456,6],['b_think2',444,0]],.84) },
         { kind:'scene', img:'bg8n', ar:1672/941, dark:true, need:'out', tx:[3,3,40],
           text:()=>'남매는 창문을 넘어 살금살금 빠져나왔어요. 먼저 내려온 헨젤이 창틀에 앉은 그레텔에게 손을 내밀었어요.'+(C.out?' <span class="res">그레텔이 사뿐히 뛰어내리자, 헨젤이 깜깜한 숲길을 가리켰어요. "이쪽이야!"</span>':''),
           fx:()=>`<span class="nightbits">`+tw(8,4,.6,0)+tw(22,9,.5,-1.1,2.6)+tw(38,3,.6,-.6,2.2)+
@@ -2087,7 +2087,7 @@ function pageHansel(i){
             `<img class="tablefg" src="${IMG.tablefg}" alt="" draggable="false" style="left:59.99%;top:52.39%;width:39.89%">`+
             `<img class="cage" src="${IMG.cagehansel}" alt="우리에 갇힌 헨젤" draggable="false" style="left:${40/16.72}%;top:${215/9.41}%;width:${360/16.72}%;filter:drop-shadow(.25cqw .5cqw .5cqw rgba(70,40,15,.35))">`+
             `<button class="ovenbtn" data-act="tooven" aria-label="화덕으로" style="left:86.8%;top:35.4%;width:11.6%;height:16.6%"></button>`+
-            chr2('gretel',38.3,93,[['g_basket2',415,0],['g_basket',422,0],['g_walk',421,0]],.72,true)+
+            chr2('gretel',38.3,93,[['g_basket2',415,0],['g_basket',422,0],['g_walk',421,0]],.97,true)+
             `<span class="lid top"></span><span class="lid bot"></span>`},
           { kind:'scene', img:'bg15', ar:2, need:'push', tx:[53.5,2.5,44], sound:'ovenScene',
           text:()=>'끼이익, 문이 열리고 할머니가 들어왔어요. "화덕에 불이 잘 붙었는지 들여다보렴." 속셈을 눈치챈 그레텔이 말했어요. "어떻게 하는지 모르겠어요. 먼저 보여 주세요."'+
@@ -2103,11 +2103,11 @@ function pageHansel(i){
             `<span class="seam15${C.push?' on':''}" style="left:72.9%;top:54%"></span>`+
             `<span class="door5 ${C.push?'still':'d15'}" style="left:7.9%;top:18%;width:12.2%;height:50.2%">${leaf(IMG.door5,.65)}</span>`+
             (C.push
-              ? chr2('gretel',35,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.66)
-              : chr2('gretel',30,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.66,false,'grab').replace('<button ','<button data-drag="push" ')+
+              ? chr2('gretel',35,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.89)
+              : chr2('gretel',30,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.89,false,'grab').replace('<button ','<button data-drag="push" ')+
                 `<div class="witch15" style="left:55%;top:93%"><span class="wbody">${sprHTML('wwalk',4,'','height:100%;position:relative;display:block',.8)}</span></div>`+
-                sp('w1 enter','wpush1',41,56.2)+sp('w2','wpush2',44.5,46.6)+sp('w3','wpush3',43,35.6,19)+
-                sp('g1','gpush1',13,55.6)+sp('g2','gpush2',16,52.9)+sp('g3','gpush3',18,52.7)+
+                sp('w1 enter','wpush1',41,46.1)+sp('w2','wpush2',44.5,38.2)+sp('w3','wpush3',43,29.2,22)+
+                sp('g1','gpush1',20,41.1)+sp('g2','gpush2',23.5,39.1)+sp('g3','gpush3',25.5,39)+
                 ``)+
             `` } },
           { kind:'scene', img:'bg18', ar:1672/941, need:'free', tx:[53,2.5,44],
@@ -2116,7 +2116,7 @@ function pageHansel(i){
           fx:()=>`<span class="door5 still" style="left:32.6%;top:16.79%;width:10.53%;height:45.7%">${leaf(IMG.door5,.65)}</span>`+
                         `<img class="cage cage17${C.free?' gone':''}" src="${IMG.cagehansel}" alt="우리에 갇힌 헨젤" draggable="false" style="left:${40/16.72}%;top:${215/9.41}%;width:${360/16.72}%">`+
             `<img class="cage cageopen17${C.free?' on':''}" src="${IMG.cageopen}" alt="문이 열린 우리" draggable="false" style="left:${40/16.72}%;top:${215/9.41}%;width:${500/16.72}%">`+
-            chr2('gretel',47,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.72,true)+
+            chr2('gretel',47,93,[['g_basket2',415,0],['g_shy',395,0],['g_walk',421,0]],.97,true)+
             (C.free?'':
               `<button class="key17" aria-label="열쇠 (우리로 끌어다 놓기)" style="left:76%;top:57.2%;width:10.5%"><span class="keyfx"><img src="${IMG.key}" alt="" draggable="false"></span></button>`)+
             `<button class="doorbtn17" data-act="exitdoor" aria-label="현관문으로 나가기" style="left:32.6%;top:16.79%;width:10.53%;height:45.7%"></button>` },
@@ -2216,7 +2216,7 @@ function pageJack(){
         `<img class="k1 cow" src="${IMG.cow2}" alt="소" draggable="false" style="left:26.49%;top:31.12%;width:33.99%">`+
         nj('grandfather_offer_empty','ol1',G)+nj('grandfather_stand','ol2',G)+
         nj('jack_base_stand','jk1',J)+nj('jack_garden_receive_beans','jk2',J)+nj('jack_base_talk','jk3',J)+
-        (t?'':`<button class="k1beans" data-drag="k1beans" aria-label="콩 (잭에게 건네기)" style="left:84.6%;top:46.8%;width:9%"><img src="${NIMG.beans_cut}" alt="" draggable="false"></button>`)+
+        (t?'':`<button class="k1beans" data-drag="k1beans" aria-label="콩 (잭에게 건네기)" style="left:65.2%;top:52.2%;width:9%"><img src="${NIMG.beans_cut}" alt="" draggable="false"></button>`)+
         `</div>` } },
     { kind:'scene', img:'k2bg', ar:2, need:'plant', tx:[12,4,37],
       text:()=>'집에 돌아온 잭은 밭에 콩을 심기로 했어요. 모종삽으로 흙을 파고, 콩을 한 알씩 넣고, 물을 주어야 해요.'+(C.plant?' <span class="res">흙을 꼭꼭 덮고 물을 듬뿍 주자, 작은 새싹이 고개를 내밀었어요.</span>':''),
@@ -2254,7 +2254,7 @@ function pageJack(){
       text:()=>'쿵, 쿵! 커다란 거인이 암탉과 황금 하프를 들고 부엌에 들어왔어요. 하프를 식탁에 세워 두고 암탉에게 말했어요. "알을 낳아라!" 상자 틈으로 내다보던 잭은 눈이 휘둥그레졌어요.'+(C.egg?' <span class="res">암탉이 낳은 것은 반짝반짝 빛나는 황금알이었어요!</span>':''),
       fx:()=>`<img class="k8giant nj" src="${NIMG.giant_talk}" alt="거인" draggable="false">`+
         `<img class="k8basket b0 k8put" src="${AIMG['basket'+(C.egg?1:0)]}" alt="" draggable="false">`+
-        `<button class="k8hen" data-act="k8hen" data-f="0" aria-label="암탉"><img class="h0" src="img/85b5b9c0c599.webp" alt="" draggable="false"><img class="h1" src="img/b559e21c5bee.webp" alt="" draggable="false"><img class="h2" src="img/1a0441121d93.webp" alt="" draggable="false"></button>`+
+        `<button class="k8hen" data-act="k8hen" data-f="0" aria-label="암탉"><img class="h0" src="img/95680fe31e92.webp" alt="" draggable="false"><img class="h1" src="img/9147a9c7bb2b.webp" alt="" draggable="false"><img class="h2" src="img/717f9bda9186.webp" alt="" draggable="false"></button>`+
         `<img class="jk-room-chest" src="${IMG.jackChestClosed}" alt="잭이 숨어 있는 상자" draggable="false"><img class="k9it harp" src="${IMG.harp9}" alt="황금 하프" draggable="false">` },
     { kind:'scene', img:'k7', ar:2, need:'loot', tx:[3,2,43],
       text:()=>'배가 부른 거인은 식탁 앞 의자에 기대어 드르렁드르렁 코를 골며 잠이 들었어요. 상자에서 살금살금 나온 잭의 눈에 식탁 위의 황금알 낳는 암탉과 황금 하프가 보였어요. 무엇을 가져갈까요?'+(C.loot?(C.loot==='harp'?' <span class="res">잭은 황금 하프를 품에 꼭 안았어요.</span>':' <span class="res">잭은 암탉을 품에 꼭 안았어요.</span>'):''),
@@ -2886,7 +2886,7 @@ function k12Press(ill,key){ const k=ill&&ill.querySelector('.k12'); if(!k||state
   T(620,()=>{ j.dataset.p=3 });
   if(h>=6){ T(760,()=>{ try{ creak() }catch(e){} k.dataset.fall=0 }); T(1180,()=>{ k.dataset.fall=1; try{ footstep(.5) }catch(e){} }); T(1640,()=>{ k.dataset.fall=2; k.classList.add('down'); try{ footstep(1) }catch(e){} }); T(2000,()=>applyChoice('chop','yes',null,600)) }
   else T(800,()=>{ k._busy=false }) }
-window.addEventListener('keydown',e=>{ if(!K12DIRS.includes(e.key)) return; const ill=book.querySelector(':scope > .spread .ill'); const k=ill&&ill.querySelector('.k12'); if(!k||state.choice.chop) return; e.preventDefault(); e.stopImmediatePropagation(); k12Press(ill,e.key) },true);
+
 function pushFinish(ill){
   if(ill.classList.contains('pushing')) return; ill.classList.add('pushing');
   const q=c=>ill.querySelector(c), on=(c,v)=>{const e=q('.sp.'+c); if(e) e.classList.toggle('on',v)};
@@ -3694,7 +3694,7 @@ IMG.fn4dawn='img/cfee6010677e.webp';
 <script>
 IMG.cwBg="img/998ab09803a1.webp";
 IMG.cwBird="img/b24fece9bc8d.webp";
-IMG.cwRide="img/cc15f44be5d5.webp";
+IMG.cwRide="img/32315afb3387.webp";
 IMG.cwFlower="img/c35e70fc03ce.webp";
 /* Cloud path: a fourth Jack ending. Existing characters remain canonical. */
 const CW_KEYS=['cwBridge','cwSeeds','cwRide','cwPlant'];
@@ -3800,7 +3800,7 @@ document.addEventListener('pointercancel',()=>{if(cwDrag){cwDrag.a.style.transfo
 
 
 <script>
-IMG.pgWolf="img/68d365d9f8bf.webp";
+IMG.pgWolf="img/5d6ca6248092.webp";
 IMG.pgMeadow="img/01ec17128dba.webp";
 IMG.pgWoodHouse="img/ef0e00669995.webp";
 IMG.pgBrickHouse="img/04a79602567d.webp";
@@ -3813,7 +3813,7 @@ IMG.pgWoodGrove="img/049f3b92f696.webp";
 IMG.pgBrickYard="img/ea6b09b46999.webp";
 IMG.pgHearth="img/d1531dc8ad25.webp";
 IMG.pgPot="img/879146a6907b.webp";
-IMG.pgWolfRest="img/b1c13d8d8acc.webp";
+IMG.pgWolfRest="img/b7adf9dad5a9.webp";
 IMG.pgSoupTable="img/93e4163f7a77.webp";
 IMG.pgStrawUnfinished="img/f9984848f459.webp";
 IMG.pgStrawBundle="img/19c6605dcc2c.webp";
@@ -4185,6 +4185,24 @@ JACT['pgh-lift']=function(a,ill){
 .pgw-wolf .pg-blowing-wolf{scale:1.12;transform-origin:50% 100%;transition:scale .6s cubic-bezier(.3,1.6,.5,1)}
 .pgw-wolf .pg-wind i{height:5.6%;border-top-width:.9cqh}
 @media(prefers-reduced-motion:reduce){.pgw-card{animation:none}}
+</style>
+<style id="cw-natural">
+/* 구름길: 동그라미·점선 없이 자연스럽게 */
+.cw-slot{border:0!important;background:none!important;border-radius:0!important}
+.cw-slot img{opacity:.5!important;filter:drop-shadow(0 0 .9cqh rgba(222,178,96,.85))!important;animation:cwGhost 2.4s ease-in-out infinite}
+.cw-slot.filled img{opacity:1!important;filter:drop-shadow(0 .6cqh .35cqh rgba(110,80,40,.35))!important;animation:none}
+@keyframes cwGhost{50%{opacity:.25;scale:1.04}}
+.cw-piece{border:0!important;background:none!important;border-radius:0!important;animation:cwBob 3.2s ease-in-out infinite}
+.cw-piece:nth-of-type(2n){animation-delay:-1.1s}.cw-piece:nth-of-type(3n){animation-delay:-2.2s}
+.cw-piece img{filter:drop-shadow(0 .5cqh .3cqh rgba(110,80,40,.3)) drop-shadow(0 0 1cqh rgba(232,190,100,.9))!important}
+.cw-piece.dragging,.cw-piece.selected{animation:none}
+@keyframes cwBob{50%{translate:0 -.8cqh}}
+.cw-wind{display:none!important}
+.cw-seed{animation:cwDrift 3.4s ease-in-out infinite!important}
+.cw-seed:nth-of-type(2n){animation-delay:-1.2s!important}.cw-seed:nth-of-type(3n){animation-delay:-2.3s!important}
+.cw-seed img{filter:drop-shadow(0 0 .7cqh rgba(255,240,170,.95)) drop-shadow(0 .3cqh .2cqh rgba(80,60,30,.25))}
+.cw-seed.freed{animation:cwFree .6s ease-in both!important}
+@keyframes cwDrift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(.6cqw,-1cqh) rotate(10deg)}}
 </style>
 <script id="pgw-js">(function(){
 Object.assign(SKIPN,{ghEnter:'yes',ghWater:'yes',ghBloom:'yes',ghShare:'yes',pgBuild:'yes',pgWoodBuild:'yes',pgBrickBuild:'yes',pgEscapeStraw:'yes',pgHide:'inside',pgEscapeWood:'yes',pgBrickDoor:'yes',pgBolt:'yes',pgWord:'text',pgStop:'cap',pgEnd:'soup'});
@@ -4770,8 +4788,6 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-sp{position:absolute;translate:-50% -50%;height:auto;pointer-events:none;opacity:.94}
 .mb-sp.light{opacity:.92}
 .mb-stp-ghost{position:absolute;translate:-50% -50%;pointer-events:none;background:var(--stink,#2f5fbf);opacity:.28;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.mb-stamper{position:absolute;display:block;pointer-events:none;z-index:3;border-radius:12%;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(225,236,246,.35) 45%,rgba(255,255,255,.55));box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 -.5em 1em rgba(150,175,200,.35),0 .8em 1.4em rgba(20,30,50,.28);backdrop-filter:blur(1px)}
-.mb-stamper i{position:absolute;inset:9%;background:var(--stink,#2f5fbf);opacity:.5;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:scaleX(-1)}
 .mb-raster .mb-stp{display:none}
 .mb-tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em}
 .mb-tool{display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.75em .2em .65em;border:1px solid rgba(21,24,58,.25);border-radius:6px;background:#fff;color:var(--ink);font-family:var(--mbm);font-size:.72em;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -4896,7 +4912,7 @@ const clampN=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.roun
 function normStk(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STICK_BY[o.i]&&FACES.includes(o.f)).slice(0,STK_MAX)
   .map(o=>stkTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0)}))}
 function stkOf(str){try{const v=JSON.parse(str||'{}');return normStk(v&&v.k)}catch(e){return []}}
-const STAMPS=[["h-hansel", "hansel", "헨젤", "img/stp-h-hansel.webp", 1.0], ["h-gretel", "hansel", "그레텔", "img/stp-h-gretel.webp", 1.0], ["h-witch", "hansel", "마녀", "img/stp-h-witch.webp", 1.2381], ["h-bird", "hansel", "파랑새", "img/stp-h-bird.webp", 1.2381], ["h-lolli", "hansel", "막대사탕", "img/stp-h-lolli.webp", 1.0764], ["h-key", "hansel", "열쇠", "img/stp-h-key.webp", 0.3977], ["j-jack", "jack", "잭", "img/stp-j-jack.webp", 1.0], ["j-giant", "jack", "거인", "img/stp-j-giant.webp", 1.0], ["j-hen", "jack", "암탉", "img/stp-j-hen.webp", 1.2381], ["j-harp", "jack", "하프", "img/stp-j-harp.webp", 1.2381], ["j-egg", "jack", "황금알", "img/stp-j-egg.webp", 1.2941], ["j-bean", "jack", "콩", "img/stp-j-bean.webp", 0.8727], ["p-pig1", "pigs", "첫째", "img/stp-p-pig1.webp", 1.0], ["p-pig2", "pigs", "둘째", "img/stp-p-pig2.webp", 1.0], ["p-pig3", "pigs", "셋째", "img/stp-p-pig3.webp", 1.0], ["p-wolf", "pigs", "늑대", "img/stp-p-wolf.webp", 1.2381], ["p-house", "pigs", "벽돌집", "img/stp-p-house.webp", 1.2381], ["p-pot", "pigs", "냄비", "img/stp-p-pot.webp", 0.4955], ["c-good", "all", "참 잘했어요", "img/stp-c-good.webp", 1.0], ["c-end", "all", "끝", "img/stp-c-end.webp", 1.0], ["c-mine", "all", "나만의 동화", "img/stp-c-mine.webp", 0.5264], ["c-heart", "all", "하트", "img/stp-c-heart.webp", 0.9045]];
+const STAMPS=[["h-hansel","hansel","헨젤","img/stp2-h-hansel.webp",1.0],["h-gretel","hansel","그레텔","img/stp2-h-gretel.webp",1.0],["h-witch","hansel","마녀","img/stp2-h-witch.webp",1.2381],["h-bird","hansel","파랑새","img/stp2-h-bird.webp",1.2381],["h-lolli","hansel","막대사탕","img/stp2-h-lolli.webp",1.0764],["h-key","hansel","열쇠","img/stp2-h-key.webp",0.3977],["j-jack","jack","잭","img/stp2-j-jack.webp",1.0],["j-giant","jack","거인","img/stp2-j-giant.webp",1.0],["j-hen","jack","암탉","img/stp2-j-hen.webp",1.2381],["j-harp","jack","하프","img/stp2-j-harp.webp",1.2381],["j-egg","jack","황금알","img/stp2-j-egg.webp",1.2941],["j-bean","jack","콩","img/stp2-j-bean.webp",0.8727],["p-pig1","pigs","첫째","img/stp2-p-pig1.webp",1.0],["p-pig2","pigs","둘째","img/stp2-p-pig2.webp",1.0],["p-pig3","pigs","셋째","img/stp2-p-pig3.webp",1.0],["p-wolf","pigs","늑대","img/stp2-p-wolf.webp",1.2381],["p-house","pigs","벽돌집","img/stp2-p-house.webp",1.2381],["p-pot","pigs","냄비","img/stp2-p-pot.webp",0.4955],["c-good","all","참 잘했어요","img/stp2-c-good.webp",1.0],["c-end","all","끝","img/stp2-c-end.webp",1.0],["c-heart","all","하트","img/stp2-c-heart.webp",0.9045]];
 const STAMP_BY={};STAMPS.forEach(([i,st,l,src,ar])=>STAMP_BY[i]={st,l,src,ar});
 const INKS=[['#2f5fbf','파랑'],['#c9403a','빨강'],['#2f7d4f','초록'],['#6a4bb0','보라'],['#3a2a22','검정'],['#fbf6ea','흰색']];
 const STP_MAX=40;
@@ -4965,7 +4981,7 @@ const mbSig=M=>[M.t,M.a,M.c,M.m,JSON.stringify(M.k||[]),JSON.stringify(M.p||[]),
 /* ---------- 표지 세 면 (메인의 책과 같은 짜임) ---------- */
 const bookTitle=M=>M.t||STORIES[M.id].title;
 function frontHTML(M){const s=STORIES[M.id];
-  return `<div class="mb-cv"><p class="mb-cv-no mb-mono">${M.shared?'모두가 만든 책':'나만의 동화'}</p><h3 class="mb-cv-title">${esc(bookTitle(M))}</h3><i class="mb-cv-rule"></i><div class="mb-cv-icon">${markSVG(M.m,M.id)}</div><p class="mb-cv-by mb-mono">${M.a?'지은이 '+esc(M.a):esc(s.title)+' · 다시 쓴 이야기'}</p></div>`}
+  return `<div class="mb-cv"><h3 class="mb-cv-title">${esc(bookTitle(M))}</h3><i class="mb-cv-rule"></i><div class="mb-cv-icon">${markSVG(M.m,M.id)}</div><p class="mb-cv-by mb-mono">${M.a?'지은이 '+esc(M.a):''}</p></div>`}
 function backHTML(M){
   return `<div class="mb-bk"><p class="mb-bk-no mb-mono">나만의 동화</p><b class="mb-bt">${esc(bookTitle(M))}</b><span class="mb-ba mb-mono">${M.a?'지은이 '+esc(M.a):''}</span><div class="mb-bk-icon">${markSVG(M.m,M.id)}</div></div>`}
 function spineHTML(M){return `<b class="mb-st">${esc(bookTitle(M))}</b><span class="mb-sa mb-mono">${esc(M.a||'')}</span><i class="mb-sg">${markSVG(M.m,M.id)}</i>`}
@@ -5070,11 +5086,19 @@ function buildCoverUI(sp){
   if(!shared){
     const D={pen:null,size:6,erase:false,cleared:null};
     const pens=[...panel.querySelectorAll('.mb-pens button')],eraser=panel.querySelector('.mb-eraser'),size=panel.querySelector('.mb-size');
-    const pickPen=c=>{D.pen=c;D.erase=false;eraser.setAttribute('aria-pressed','false');pens.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pen===c)))};
+    /* 그리기 마우스 포인터: 펜 굵기만 한 동그라미 */
+    const setCur=()=>{const fr=ui.cv.f.getBoundingClientRect();let d=Math.round(D.size/1000*(fr.width||300));d=Math.max(9,Math.min(90,d));const z=d+4,r=d/2;
+      const col=D.erase?'#ffffff':(D.pen||'#2b2118');
+      const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${z}' height='${z}'><circle cx='${z/2}' cy='${z/2}' r='${r}' fill='${D.erase?'none':col}' fill-opacity='.25' stroke='#ffffff' stroke-width='2.2'/><circle cx='${z/2}' cy='${z/2}' r='${r}' fill='none' stroke='${D.erase?'#555':col}' stroke-width='1.1'/></svg>`;
+      const cur=`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${Math.round(z/2)} ${Math.round(z/2)}, crosshair`;
+      FACES.forEach(k=>{ui.cv[k].style.cursor=cur})};
+    ui.setCur=setCur;
+    const pickPen=c=>{D.pen=c;D.erase=false;eraser.setAttribute('aria-pressed','false');pens.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pen===c)));setCur()};
     pickPen('#2b2118');
     pens.forEach(b=>b.addEventListener('click',()=>pickPen(b.dataset.pen)));
-    size.addEventListener('input',()=>{D.size=+size.value});
-    eraser.addEventListener('click',()=>{D.erase=!D.erase;eraser.setAttribute('aria-pressed',String(D.erase));pens.forEach(b=>b.setAttribute('aria-pressed',String(!D.erase&&b.dataset.pen===D.pen)))});
+    size.addEventListener('input',()=>{D.size=+size.value;setCur()});
+    addEventListener('resize',()=>{if(ui.drawing) setCur()});
+    eraser.addEventListener('click',()=>{D.erase=!D.erase;eraser.setAttribute('aria-pressed',String(D.erase));pens.forEach(b=>b.setAttribute('aria-pressed',String(!D.erase&&b.dataset.pen===D.pen)));setCur()});
     panel.querySelector('.mb-undo').addEventListener('click',()=>{
       if(D.cleared){M.strokes[D.cleared.k]=D.cleared.s;D.cleared=null;redraw(ui.face);changed();return}
       const k=M.hist.pop();if(!k) return;M.strokes[k].pop();redraw(k);changed();
@@ -5084,7 +5108,7 @@ function buildCoverUI(sp){
       if(on&&ui.sticking) ui.setSticking(false);
       if(on&&ui.stamping) ui.setStamping(false);
       ui.drawing=on;fc.classList.toggle('mb-drawing',on);panel.classList.toggle('mb-drawing',on);
-      if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}
+      if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry));setTimeout(setCur,450)}
       requestAnimationFrame(()=>placePanel(ui));
     };
     ui.setDrawing=setDrawing;
@@ -5155,17 +5179,10 @@ function buildCoverUI(sp){
         if(M.p.length>=STP_MAX){say(`도장은 ${STP_MAX}번까지 찍을 수 있어요`);return}
         const [x,y]=ptIn(L,e),S=STAMP_BY[P.sel];
         const o=stpTag({i:P.sel,f:k,x:Math.max(0,Math.min(1000,x)),y:Math.max(0,Math.min(1000,y)),s:sizeFor(k),r:Math.round(Math.random()*14-7),c:P.ink,n:1+Math.floor(Math.random()*99999)});
-        /* 투명한 도장이 내려와 쿵 찍고 올라가요 */
-        const sp=document.createElement('span');sp.className='mb-stamper';sp.setAttribute('aria-hidden','true');
-        sp.style.cssText=`left:${o.x/10}%;top:${o.y/10}%;width:${o.s/10*1.16}%;aspect-ratio:${(1/S.ar).toFixed(3)};--m:url(${S.src});rotate:${o.r}deg`;
-        sp.innerHTML='<i></i>';L.appendChild(sp);
-        const dur=reduced?1:640;
-        sp.animate([{transform:'translate(-50%,-50%) translateY(-70%) scale(1.25)',opacity:0},{transform:'translate(-50%,-50%) translateY(-6%) scale(1.04)',opacity:1,offset:.38},
-          {transform:'translate(-50%,-50%) scale(.96)',opacity:1,offset:.52},{transform:'translate(-50%,-50%) scale(.96)',opacity:1,offset:.64},
-          {transform:'translate(-50%,-50%) translateY(-60%) scale(1.18)',opacity:0}],{duration:dur,easing:'ease-in-out'}).onfinish=()=>sp.remove();
-        setTimeout(()=>{if(!L.isConnected) return;M.p.push(o);const el=stpEl(o);L.insertBefore(el,ghost.parentNode===L?ghost:sp.isConnected?sp:null);
-          if(!reduced) el.animate([{opacity:.25,scale:1.02},{opacity:1,scale:1}],{duration:220,easing:'ease-out'});
-          try{footstep(.35)}catch(err){}changed()},dur*.5);
+        /* 누른 자리에 바로 콱 찍혀요 */
+        M.p.push(o);const el=stpEl(o);L.insertBefore(el,ghost.parentNode===L?ghost:null);
+        if(!reduced) el.animate([{opacity:.3,scale:1.06},{opacity:1,scale:1}],{duration:180,easing:'ease-out'});
+        try{footstep(.35)}catch(err){}changed();
       });
     });
   }
@@ -5322,7 +5339,7 @@ function closeToCover(sp){
   sp.style.clipPath='inset(0 0 0 50%)';
   requestAnimationFrame(()=>requestAnimationFrame(()=>book.classList.remove('snap')));
   reader.classList.add('mb-covermode');
-  const D=reduced?1:1000,E='cubic-bezier(.45,.05,.3,1)';
+  const D=reduced?1:680,E='cubic-bezier(.45,.05,.3,1)';
   const f=fc.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],{duration:D,easing:E,fill:'forwards'});
   const bsh=fc.querySelector('.face.back .shade'),fsh=fc.querySelector('.face.front .shade');
   bsh.animate([{opacity:0},{opacity:.6}],{duration:D,fill:'forwards'});
@@ -5334,19 +5351,19 @@ function closeToCover(sp){
   f.onfinish=()=>{
     fc.style.transform='rotateY(0deg)';f.cancel();bsh.getAnimations().forEach(a=>a.cancel());fsh.getAnimations().forEach(a=>a.cancel());
     sp.style.visibility='hidden';book.classList.add('closed');
-    const rest=reduced?0:Math.max(60,slideAt+900-D-120);
+    const rest=reduced?0:Math.max(40,slideAt+560-D-80);
     setTimeout(()=>{
       if(!fc.isConnected) return;
       // 입체 책으로: 책등·뒤표지·종이 단면이 생기고, 살짝 돌아가며 옆모습을 보여 줘요
       reader.appendChild(ui.panel);sizePanel(ui);
       studioShift(ui);
       book.classList.add('mb-studio');fc.classList.add('mb-studio');M.studio=true;applyTurn(ui);ui.fit();wash(true);
-      turnTo(ui,-8,26,reduced?0:850);
+      turnTo(ui,-8,26,reduced?0:520);
       setTimeout(()=>{
         if(!fc.isConnected) return;
         placePanel(ui);ui.panel.classList.add('on');
         if(!M.shared&&!M.t&&ui.tIn&&!matchMedia('(pointer:coarse)').matches){try{ui.tIn.focus({preventScroll:true})}catch(e){}}
-      },reduced?0:380);
+      },reduced?0:120);
     },rest);
   };
 }
@@ -5763,7 +5780,7 @@ img.cage[src="img/ded8ca01529b.webp"]{width:33.543%!important;margin-left:-0.000
 <script id="hg-fit-js">
 /* 왼쪽 끝을 기준으로 놓는 그림(요정 장면, 남매 나란히)은 왼쪽에 넓어진 만큼 당겨요 */
 (()=>{
-const LEFT={"img/2347beafe6a8.webp": 0.0825, "img/abc4929f6b0f.webp": 0.0047, "img/8d06f5d9a899.webp": 0.0613, "img/3aaaefb24613.webp": 0.029, "img/fe042530f9e9.webp": 0.0094, "img/c397fc273070.webp": 0.055, "img/8245fd2b4a47.webp": 0.0653, "img/4cf88bd0860e.webp": 0.029, "img/a3446af5301b.webp": 0.0471, "img/0a425db934de.webp": 0.0781};
+const LEFT={"img/2347beafe6a8.webp": 0.0825, "img/abc4929f6b0f.webp": 0.0047, "img/8d06f5d9a899.webp": 0.0613, "img/3aaaefb24613.webp": 0.029, "img/fe042530f9e9.webp": 0.0094, "img/c397fc273070.webp": 0.055, "img/8245fd2b4a47.webp": 0.0653, "img/4cf88bd0860e.webp": 0.029, "img/b81bf12ee94c.webp": 0.0471, "img/0a425db934de.webp": 0.0781};
 const fix=im=>{const f=LEFT[im.getAttribute('src')];if(f==null) return;const w=im.offsetWidth;im.style.marginLeft=w?(-f*w).toFixed(1)+'px':''};
 let ro=null;try{ro=new ResizeObserver(es=>es.forEach(e=>fix(e.target)))}catch(e){}
 const scan=root=>root.querySelectorAll('img').forEach(im=>{if(LEFT[im.getAttribute('src')]!=null&&!im._hgfit){im._hgfit=1;if(ro) ro.observe(im);else fix(im)}});
@@ -5792,6 +5809,41 @@ scan(document.body);
   addEventListener('resize',kick);
 })();
 </script>
+<script id="jack-easy">
+/* 잭: 알은 몇 초 뒤 저절로, 도끼질은 화살표 없이 잭을 눌러서 */
+(function(){
+  const T=(ill,ms,f)=>sndTimers.push(setTimeout(()=>{ if(ill.isConnected) f() },ms));
+  function autoEgg(ill){
+    const a=ill.querySelector('.k8hen'); if(!a||state.choice.egg||ill._autoEgg) return; ill._autoEgg=1;
+    T(ill,4600,()=>{ if(state.choice.egg) return; a._busy=true; a.dataset.f=1; try{ miniDing(.1) }catch(e){}
+      T(ill,520,()=>{ a.dataset.f=2; try{ const r=jPct(ill,a,.35,.75); jFly(ill,'k8egg',r,jPct(ill,ill.querySelector('.k8basket'),.5,.35),{w:2.6,ms:800,end:.8,arc:8}) }catch(e){} });
+      T(ill,1500,()=>{ a.dataset.f=0; const bk=ill.querySelector('.k8basket'); if(bk) bk.src=AIMG.basket1; applyChoice('egg','yes',null,300) }) });
+  }
+  new MutationObserver(()=>{ const ill=book.querySelector(':scope > .spread .ill'); if(ill&&ill.querySelector('.k8hen')) autoEgg(ill) }).observe(book,{childList:true});
+  /* 도끼질: 잭을 한 번 누를 때마다 두 번씩 쿵! (세 번 누르면 쓰러져요) */
+  const P0=k12Press;
+  k12Press=function(ill,key){ if(key) return; const k=ill&&ill.querySelector('.k12'); if(k&&!k._busy&&!state.choice.chop){ const h=+k.dataset.hits||0; if(h<5) k.dataset.hits=h+1 } return P0(ill,null) };
+  book.addEventListener('click',e=>{ const ill=e.target.closest('.ill'); if(!ill||!ill.querySelector('.k12')||state.choice.chop) return;
+    if(e.target.closest('.k12st,.k12chips,.kf')){ e.stopPropagation(); k12Press(ill,null) } },true);
+})();
+</script>
+<style id="jack-easy-css">
+/* 알 낳기는 저절로: 암탉은 누르지 않아요 */
+.spread[data-story="jack"] .k8hen{pointer-events:none!important;cursor:default}
+.ill.idle .k8hen img{animation:none!important}
+/* 도끼질 화살표 없애기 */
+.k12seq{display:none!important}
+/* 눌러야 할 곳은 은은하게 빛나요 */
+@keyframes tapGlow{0%,100%{filter:drop-shadow(0 0 .2cqh rgba(255,215,120,.0)) drop-shadow(0 .45cqh .25cqh rgba(80,50,25,.3))}50%{filter:drop-shadow(0 0 1.4cqh rgba(255,212,110,1)) drop-shadow(0 0 .5cqh rgba(255,236,170,1))}}
+.k9pick:not(.tk) .k9it{animation:tapGlow 1.6s ease-in-out infinite}
+.k9jack.ready .jsw img{animation:tapGlow 1.6s ease-in-out infinite}
+.k5:not([style*="--q:1"]) .k11jack img{animation:tapGlow 1.6s ease-in-out infinite}
+.k12:not(.down) .k12jack img{animation:tapGlow 1.6s ease-in-out infinite!important}
+.k12:not(.down) .k12st{cursor:pointer}
+/* 콩나무 내려가기: 아래로 끌라는 화살표 */
+.k11pad::after{content:"";position:absolute;left:50%;bottom:6%;width:5cqh;height:5cqh;translate:-50% 0;border-right:.7cqh solid rgba(255,212,110,.95);border-bottom:.7cqh solid rgba(255,212,110,.95);rotate:45deg;filter:drop-shadow(0 0 .6cqh rgba(255,220,140,.9));animation:downHint 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes downHint{0%,100%{translate:-50% -1cqh;opacity:.5}50%{translate:-50% 1.2cqh;opacity:1}}
+</style>
 <script id="read-only">
 /* 책 더미에서 꺼낸 남의 책: 그 사람이 고른 길 그대로, 넘기면서 읽기만 해요 (고르거나 바꿀 수 없어요) */
 (function(){
