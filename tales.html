@@ -2032,7 +2032,7 @@ function pageHansel(i){
         `<span class="latestars fx">${tw(44,8,.7,0)+tw(66,6,.6,-1)+tw(52,18,.5,-1.8,2.6)+tw(58,4,.5,-.7,2.2)+tw(37,14,.4,-1.4,3)}</span><span class="latestars fx">${fireflies(3)+[[5,36],[11,42]].map(([x,y],k)=>`<span class="ff fx" style="left:${x}%;top:${y}%;--t:${6+k%3*1.5}s;--dl:${-k*1.1}s;--a:${(k%2?1:-1)*2.5}em;--b:${-1.5+k%3}em;--c2:${(k%2?-1:1)*2}em;--d2:${1-k%2}em"></span>`).join('')}</span>`+
         `<button class="hs ${C.path==='candy'?'chosen':C.path?'quiet':''}" data-choose="path:candy" style="left:30%;top:57%;width:13%;aspect-ratio:1" aria-label="사탕 길 고르기"></button>`+
         `<button class="hs ${C.path==='home'?'chosen':C.path?'quiet':''}" data-choose="path:home" style="left:72%;top:61%;width:13%;aspect-ratio:1" aria-label="발자국 길 고르기"></button>`+
-        chr2('hansel',42.5,91.5,[['b_map',465,0],['b_think2',444,0],['b_point',456,6]])+
+        chr2('hansel',42.5,91.5,[['b_think2',444,0],['b_point',456,6]])   /* 지도는 나중에 그루터기에서 찾으니, 여기서는 들고 있지 않아요 */+
         chr2('gretel',59.5,92,[['gL',460,0],['gR',460,0]])},
     ...(C.path==='candy'
       ? [{ kind:'scene', img:'bg4', ar:1672/941, dark:true, dim:true, tx:[4,5,44], sound:'autoDoor', longanim:il=>il.classList.add('opened'),
@@ -2963,7 +2963,10 @@ function readAlong(onlyNew){
   if(reduced){ todo.forEach(x=>x.classList.remove('pend')); return }
   let t=onlyNew?80:(st.closest('.spread').querySelector('.lid')?4300:350);
   // TODO(voice): when narration audio exists, start it here and time each sentence to it
-  todo.forEach(x=>{ setTimeout(()=>{ if(tok===readTok) x.classList.remove('pend') },t); t+=Math.max(900,500+x.textContent.length*38) });
+  /* 문장 중간에 끼워 넣은 낱말(예: 끌 수 있는 “튼튼한”) 때문에 한 문장이 여러 조각으로 나뉘어도, 문장 끝까지 한꺼번에 보여 줘요 */
+  const ends=x=>/[.!?…~”"’'」』)]\s*$/.test(x.textContent.trim());
+  const groups=[];todo.forEach(x=>{ const g=groups[groups.length-1]; if(g&&!g.done) g.items.push(x); else groups.push({items:[x],done:false}); groups[groups.length-1].done=ends(x) });
+  groups.forEach(g=>{ const at=t; setTimeout(()=>{ if(tok===readTok) g.items.forEach(x=>x.classList.remove('pend')) },at); t+=Math.max(900,500+g.items.reduce((n,x)=>n+x.textContent.length,0)*38) });
 }
 let idleT=null;
 function armIdle(){ clearTimeout(idleT); const ill=book.querySelector(':scope > .spread .ill'); if(!ill) return; ill.classList.remove('idle'); idleT=setTimeout(()=>{ if(book.querySelector(':scope > .spread .ill')===ill) ill.classList.add('idle') },ill.querySelector('.lid')?11000:7000) }
@@ -4035,8 +4038,8 @@ const SVG_PLANK=`<svg viewBox="0 0 120 30"><rect x="3" y="4" width="114" height=
 const SVG_BRICK=`<svg viewBox="0 0 80 40"><rect x="3" y="4" width="74" height="32" rx="3" fill="#cf7254" stroke="#6b3626" stroke-width="3"/><path d="M10 12h22M44 26h24" stroke="#e8977a" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;
 const PILE_PLANK=`<svg viewBox="0 0 160 90"><g stroke="#5b3a22" stroke-width="3"><rect x="10" y="58" width="140" height="22" rx="3" fill="#b9814b"/><rect x="18" y="36" width="130" height="22" rx="3" fill="#c48d55"/><rect x="6" y="14" width="136" height="22" rx="3" fill="#bf8850" transform="rotate(-4 74 25)"/></g><path d="M24 69h40M84 47h40M20 24h44" stroke="#8a5a30" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const PILE_BRICK=`<svg viewBox="0 0 150 100"><g fill="#cf7254" stroke="#6b3626" stroke-width="3"><rect x="5" y="66" width="46" height="28" rx="3"/><rect x="52" y="66" width="46" height="28" rx="3"/><rect x="99" y="66" width="46" height="28" rx="3"/><rect x="28" y="38" width="46" height="28" rx="3"/><rect x="75" y="38" width="46" height="28" rx="3"/><rect x="52" y="10" width="46" height="28" rx="3"/></g></svg>`;
-const PGB={1:{key:'pgWoodBuild',lv:[0,20,38,56,100],svg:SVG_PLANK,pile:PILE_PLANK,house:'left:46%;bottom:13%;width:47%',pig:'left:15%;bottom:8%;width:12%',pileSt:'left:29%;bottom:5%;width:13%'},
-           2:{key:'pgBrickBuild',lv:[0,14,28,42,57,100],svg:SVG_BRICK,pile:PILE_BRICK,house:'left:45%;bottom:10%;width:49%',pig:'left:14%;bottom:8%;width:11%',pileSt:'left:28%;bottom:5%;width:12%'}};
+const PGB={1:{key:'pgWoodBuild',lv:[0,20,38,56,100],svg:SVG_PLANK,pile:PILE_PLANK,house:'left:46%;bottom:13%;width:47%',pig:'left:11%;bottom:8%;width:16.3%',pileSt:'left:29%;bottom:5%;width:13%'},
+           2:{key:'pgBrickBuild',lv:[0,14,28,42,57,100],svg:SVG_BRICK,pile:PILE_BRICK,house:'left:45%;bottom:10%;width:49%',pig:'left:12%;bottom:8%;width:14%',pileSt:'left:28%;bottom:5%;width:12%'}};
 window.pgBuildHouse=function(i){const c=PGB[i],done=!!state.choice[c.key],n=c.lv.length-1;
   return `<div class="pg-scene pg-house-build${done?' done':''}" data-home="${i}" data-step="${done?n:0}" style="--rv:${done?100:0}%"><span class="pg-bh" style="${c.house}">${pgHouse(i,'','pg-bh-ghost')}${pgHouse(i,'','pg-bh-real')}</span>${pgPig(i,c.pig,'pg-builder')}<button class="pg-pile${done?' empty':''}" data-act="pg-build-piece" aria-label="${i===1?'나무판':'벽돌'} 올리기" style="${c.pileSt}">${c.pile}</button></div>`;};
 function place(ill,from){const sc=ill.querySelector('.pg-house-build');if(!sc||sc.classList.contains('done')||sc._busy)return;const i=+sc.dataset.home,c=PGB[i],n=c.lv.length-1;let st=+sc.dataset.step;if(st>=n)return;
@@ -4582,8 +4585,8 @@ new MutationObserver(()=>{ if(reader.hidden) travel.classList.remove('popbook') 
 <style id="straw-collapse">.pgc{display:none!important}.pg-escape.blown .pg-broken-home{animation:none!important;opacity:0!important;transition:none!important}.pg-escape.blown .pg-lone-rubble{transition:none!important;opacity:1}</style>
 <script id="house-build2">
 (function(){
-const HB={1:{key:'pgWoodBuild',un:'img/wood_unfinished.webp',piece:'img/wood_piece.webp',holes:[[231,315,148,53],[454,299,155,64]],house:'left:46%;bottom:13%;width:47%',pig:'left:15%;bottom:8%;width:12%',name:'지붕 조각'},
-          2:{key:'pgBrickBuild',un:'img/brick_unfinished.webp',piece:'img/brick_piece.webp',holes:[[295,571,66,40],[590,532,60,42]],house:'left:45%;bottom:10%;width:49%',pig:'left:14%;bottom:8%;width:11%',name:'벽돌'}};
+const HB={1:{key:'pgWoodBuild',un:'img/wood_unfinished.webp',piece:'img/wood_piece.webp',holes:[[231,315,148,53],[454,299,155,64]],house:'left:46%;bottom:13%;width:47%',pig:'left:11%;bottom:8%;width:16.3%',name:'지붕 조각'},
+          2:{key:'pgBrickBuild',un:'img/brick_unfinished.webp',piece:'img/brick_piece.webp',holes:[[295,571,66,40],[590,532,60,42]],house:'left:45%;bottom:10%;width:49%',pig:'left:12%;bottom:8%;width:14%',name:'벽돌'}};
 const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
 pgBuildHouse=function(i){const c=HB[i],done=!!state.choice[c.key];
   return `<div class="pg-scene hb2${done?' done':''}" data-home="${i}"><span class="hb2-house" style="${c.house}"><img class="hb2-un" src="${c.un}" alt="" draggable="false">${c.holes.map(([x,y,w,h],k)=>`<span class="hb2-hole" data-k="${k}" style="left:${pc(x,1000)};top:${pc(y,750)};width:${pc(w,1000)};height:${pc(h,750)}"><img class="hb2-fill" src="${c.piece}" alt="" draggable="false"></span>`).join('')}${pgHouse(i,'','hb2-done')}</span>${pgPig(i,c.pig,'pg-builder')}${done?'':c.holes.map((_,k)=>`<button class="hb2-piece hb2-p${i}" data-act="hb2-pick" data-k="${k}" aria-label="${c.name} ${k+1} 끼우기" style="left:${28+k*11}%;bottom:${4+k*3}%;rotate:${k?8:-6}deg"><img src="${c.piece}" alt="" draggable="false"></button>`).join('')}</div>`;};
@@ -5322,7 +5325,7 @@ function buildCoverUI(sp){
   return ui;
 }
 const SPIN_HINT=matchMedia('(pointer:coarse)').matches?'책을 끌어서 360도 돌려 보세요.':'책을 끌어서 360도 돌려 보세요.';
-const TURN_HINT=matchMedia('(pointer:coarse)').matches?'책 바깥쪽을 끌면 돌아가요.':'마우스 오른쪽 버튼으로 끌면 책이 돌아가요.';
+const TURN_HINT=matchMedia('(pointer:coarse)').matches?'책 바깥쪽을 끌면 돌아가요.':'오른쪽 버튼으로 끌면 책이 돌아가요.';
 const nearestFace=ry=>{const a=((ry%360)+360)%360;return a<45||a>=300?'f':a<135?'s':'b'};
 
 /* 책 돌리기 */
@@ -6198,5 +6201,12 @@ html[data-theme=dark] .mb-stps button[aria-pressed="true"]{border-color:var(--in
   pageShown=function(){const r=prev.apply(this,arguments);idle(warm,{timeout:1500});return r};
   if(document.readyState==='complete') setTimeout(warm,900); else addEventListener('load',()=>setTimeout(warm,900));
 })();
+</script>
+<script id="hansel-sub">
+/* 헨젤과 그레텔 끝 장: '내가 고른 이야기' 대신, 고른 길에 맞는 한 줄 (다른 두 동화처럼) */
+(function(){const R=render;render=function(i){const sp=R.apply(this,arguments);
+  try{const p=pagesFor(state.story)[i];if(state.story==='hansel'&&p&&p.kind==='fin'){const C=state.choice,sub=sp.querySelector('.crsub');
+    if(sub) sub.textContent=C.path==='candy'?(C.act==='side'?'창문 너머로 빠져나온 남매':'마녀를 이긴 용감한 그레텔'):(C.clue==='map'?'나룻배를 타고 건넌 밤의 강':'요정의 빛을 따라 찾은 집')}}catch(e){}
+  return sp}})();
 </script>
 </body></html>
