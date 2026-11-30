@@ -55,7 +55,7 @@ svg{display:block}
 .kicker{font-size:11px;color:#7c80a8;letter-spacing:.26em}
 .intro h1{margin-top:0;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em;transition:opacity .4s}
 .intro .sub{margin-top:10px;font-size:clamp(14px,1.4vw,16px);color:#5d6187;transition:opacity .4s}
-.pick-msg{position:absolute;left:50%;bottom:0;transform:translate(-50%,8px);white-space:nowrap;font-size:clamp(16px,1.8vw,20px);color:var(--cobalt);opacity:0;transition:opacity .2s,transform .2s}
+.pick-msg{position:absolute;left:50%;bottom:0;transform:translate(-50%,8px);white-space:nowrap;font-size:clamp(16px,1.8vw,20px);color:var(--ink);opacity:0;transition:opacity .2s,transform .2s}
 .intro.picking h1,.intro.picking .sub{opacity:0}
 .intro.picking .pick-msg{opacity:1;transform:translate(-50%,0);transition:opacity .45s .25s,transform .6s .25s var(--ease)}
 .nums{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,6vw,110px);position:relative;padding:0 2vw}
@@ -262,7 +262,7 @@ html[data-theme=dark] .rv-foot{border-top-color:rgba(255,255,255,.1)}
 html[data-theme=dark] .rv-x:hover{background:rgba(255,255,255,.08)}
 html[data-theme=dark] .paper,html[data-theme=dark] .story{background:#11131c}
 html[data-theme=dark] .story iframe{background:#11131c}
-html[data-theme=dark] .pick-msg{color:var(--cobalt)}
+html[data-theme=dark] .pick-msg{color:var(--ink)}
 </style>
 </head>
 <body data-scene="intro">
@@ -420,7 +420,6 @@ function choose(n){
   S.num=n; S.picked=S.map[n];
   intro.querySelectorAll('.num').forEach(b=>b.classList.toggle('chosen',+b.dataset.n===n));
   { const bk=BOOKS.find(b=>b.id===S.picked); $('#pickMsg').textContent=bk?`${bk.title} 꺼내는 중…`:'' }
-  const pickedBtn=intro.querySelector('.num.chosen'); if(pickedBtn) $('#pickMsg').style.color=getComputedStyle(pickedBtn).getPropertyValue('--tc');
   intro.classList.add('picking');
   setTimeout(()=>openBook(BOOKS.find(b=>b.id===S.picked),'intro'),reduced?100:750);
 }
