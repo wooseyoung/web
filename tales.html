@@ -6285,4 +6285,14 @@ html[data-theme=dark] .mb-stps button[aria-pressed="true"]{border-color:var(--in
     if(sub) sub.textContent=C.path==='candy'?(C.act==='side'?'창문 너머로 빠져나온 남매':'마녀를 이긴 용감한 그레텔'):(C.clue==='map'?'나룻배를 타고 건넌 밤의 강':'요정의 빛을 따라 찾은 집')}}catch(e){}
   return sp}})();
 </script>
+<style id="pill-buttons">
+/* 버튼 모양 통일: 글자가 있는 버튼은 모두 알약 모양 (메인 위 단추, '책을 덮고 표지 꾸미기'와 같게) */
+.btn,.mb-done,.mb-post,.mb-save,.mb-ask-b button,.mb-dtools button,.mb-line,.mb-marks button,.pg-scene .pg-picks button.pg-pick{border-radius:999px!important}
+.mb-tool{flex-direction:row!important;justify-content:center;gap:.45em!important;padding:.75em .4em!important;border-radius:999px!important}
+/* 다 읽은 뒤 '처음부터 다시 읽기', '메인으로'도 테두리 알약 단추로 */
+.fin .crbtns{gap:.5em!important;font-size:.8em!important;align-items:center}
+.fin .crbtns>span{display:none}
+.fin .crbtns button{border:1px solid #15183a!important;border-radius:999px;padding:.8em 1.3em!important;color:#15183a!important;letter-spacing:.05em;line-height:1;transition:background .2s,color .2s}
+.fin .crbtns button:hover,.fin .crbtns button:focus-visible{background:#15183a;color:#fff!important}
+</style>
 </body></html>
