@@ -12,10 +12,12 @@ try{addEventListener('storage',function(e){if(e.key===K)set()});mq.addEventListe
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --serif:"Gowun Batang","Noto Serif KR","AppleMyungjo","Batang",serif;
+  --serif:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;   /* 본문 글꼴: 각지지 않은 고딕(프리텐다드) */
   --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --u:1;
   --ink:#15183a;
@@ -171,7 +173,7 @@ svg{display:block}
 .reveal.card-on .rv-card{opacity:1;transform:none;pointer-events:auto}
 .rv-meta{font-size:10px;font-weight:500;color:#6a6e96;letter-spacing:.14em}
 .rv-title{margin-top:10px;font-size:21px;font-weight:700;line-height:1.3;padding-right:20px}
-.rv-desc{margin-top:10px;font-size:14px;line-height:1.7;color:#3f4370;word-break:keep-all;-webkit-text-stroke:.3px currentColor}
+.rv-desc{margin-top:10px;font-size:14px;font-weight:500;line-height:1.7;color:#3f4370;word-break:keep-all}
 .rv-btns{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .rv-alt{display:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;opacity:.6;transition:opacity .2s}
 .rv-alt:hover{opacity:1}
