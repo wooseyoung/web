@@ -3855,8 +3855,8 @@ function pgBrickWind(){return `<div class="pg-scene pg-escape pg-strong-house pg
 /* 8. 굴뚝에서 달그락: 벽난로의 물솥 / 굴뚝 구멍 중 고르기 (집 안) */
 function pgRoof(){const v=state.choice.pgStop,done=!!v;return `<div class="pg-scene pg-interior pg-stop${done?' picked':''}" ${done?`data-pick="${v}"`:''}><span class="pg-hearth-pigs">${[0,1,2].map(i=>pgNeutral(i,`left:${i*29}%;bottom:0;width:28%`)).join('')}</span><button class="pg-real-pot" data-act="pg-pick" data-key="pgStop" data-v="pot" aria-label="벽난로의 물솥을 데워 김으로 막기" ${done?'disabled':''}><img src="${IMG.pgPot}" alt="물이 든 솥"><span class="pg-steam"><i></i><i></i><i></i></span></button><button class="pg-damper" data-act="pg-pick" data-key="pgStop" data-v="cap" aria-label="굴뚝 안쪽 덮개 닫기" ${done?'disabled':''}><span></span></button>${done?'':pgHint('벽난로의 물솥과 굴뚝 덮개를 살펴보세요.')}</div>`;}
 /* 9. 풀 죽은 늑대: 문을 열지 / 창문을 닫을지 고르기 */
-function pgAfter(){const v=state.choice.pgEnd,done=!!v;return `<div class="pg-scene pg-after${done?' picked':''}" ${done?`data-pick="${v}"`:''}>${pgHome(2,'left:45%;bottom:10%;width:49%','pg-focus-home',done&&v==='soup')}<span class="pg-window-peek show">${pgNeutral(2,'position:relative;width:100%')}</span>${pgRestWolf('left:8%;bottom:10%;height:31%','pg-sad-wolf')}${pgSoupTable('left:40%;bottom:0%;width:20%','pg-offer-table')}${[0,1,2].map(i=>pgNeutral(i,`left:${53+i*8.5}%;bottom:7%;width:10%`,'pg-out-pig')).join('')}${done?'':pgHs('pg-pick','left:79%;top:61%;width:7%;height:24%','문 열어 주기','data-key="pgEnd" data-v="soup"')+pgHs('pg-pick','left:58%;top:62%;width:8%;height:15%','창문 닫기','data-key="pgEnd" data-v="lock"')}</div>`;}
-function pgEnding(){const soup=state.choice.pgEnd==='soup';return `<div class="pg-scene pg-ending${soup?' with-wolf':''}">${pgHome(2,'left:52%;bottom:15%;width:39%')}${soup?pgRestWolf('left:22%;bottom:9%;height:31%','pg-friend-wolf')+pgSoupTable('left:40%;bottom:0%;width:20%'):''}${[0,1,2].map(i=>`<button class="pg-end-pig" data-act="pg-cheer" style="left:${soup?60+i*10:14+i*14}%;bottom:8%;width:${soup?11:12}%" aria-label="${PG_NAMES[i]}와 이야기하기">${pgNeutral(i,'position:relative;width:100%')}</button>`).join('')}</div>`;}
+function pgAfter(){const v=state.choice.pgEnd,done=!!v;return `<div class="pg-scene pg-after${done?' picked':''}" ${done?`data-pick="${v}"`:''}>${pgHome(2,'left:45%;bottom:10%;width:49%','pg-focus-home',done&&v==='soup')}<span class="pg-window-peek show">${pgNeutral(2,'position:relative;width:100%')}</span>${pgRestWolf('left:8%;bottom:10%;height:31%','pg-sad-wolf')}${pgSoupTable('left:40%;bottom:0%;width:20%','pg-offer-table')}${[0,1,2].map(i=>pgNeutral(i,`left:${61+i*9}%;bottom:7%;width:10%`,'pg-out-pig')).join('')}${done?'':pgHs('pg-pick','left:79%;top:61%;width:7%;height:24%','문 열어 주기','data-key="pgEnd" data-v="soup"')+pgHs('pg-pick','left:58%;top:62%;width:8%;height:15%','창문 닫기','data-key="pgEnd" data-v="lock"')}</div>`;}
+function pgEnding(){const soup=state.choice.pgEnd==='soup';return `<div class="pg-scene pg-ending${soup?' with-wolf':''}">${pgHome(2,'left:52%;bottom:15%;width:39%')}${soup?pgRestWolf('left:22%;bottom:9%;height:31%','pg-friend-wolf')+pgSoupTable('left:40%;bottom:0%;width:20%'):''}${[0,1,2].map(i=>`<button class="pg-end-pig" data-act="pg-cheer" style="left:${soup?63+i*10.5:14+i*14}%;bottom:8%;width:${soup?11:12}%" aria-label="${PG_NAMES[i]}와 이야기하기">${pgNeutral(i,'position:relative;width:100%')}</button>`).join('')}</div>`;}
 function pagePigs(){const C=state.choice,inside=C.pgHide==='inside';return [
  {kind:'scene',img:'pgDeparture',ar:2,tx:[49,3,43],text:'엄마의 농가 마당에 아기돼지 삼형제가 모였어요. 오늘은 각자의 집을 지으러 떠나는 날이에요. “무슨 일이 생기면 서로 도와주자!” 삼형제는 열린 대문을 지나 들판과 숲가, 과수원으로 향했어요.',fx:pgOpening},
  {kind:'scene',img:'pgMeadow',ar:2,need:'pgBuild',tx:[5,3,38],text:()=>'첫째는 들판에 짚벽을 세웠어요. 지붕에는 아직 나무 골조가 드러난 곳이 두 군데 남아 있었지요. “이것만 덮으면 쉴 수 있겠다!” 첫째 옆에는 마지막 짚단 두 개가 놓여 있었어요.'+(C.pgBuild?' <span class="res">짚단을 모두 얹자 포근한 지붕이 완성됐어요. 첫째는 뿌듯한 마음으로 집 안에 들어갔어요.</span>':''),fx:pgBuild},
@@ -5817,6 +5817,64 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
 scan(document.body);
 })();
 </script>
+<script id="phone-skip">
+(function(){
+  const mq=matchMedia('(max-width:720px) and (orientation:portrait)');
+  const bar=document.createElement('div');bar.className='ph-skip';bar.hidden=true;reader.appendChild(bar);
+  let raf=0,sig='';
+  const sync=()=>{raf=0;
+    const sp=book.querySelector(':scope > .spread');
+    const on=mq.matches&&sp&&!reader.hidden&&!document.documentElement.classList.contains('read-only')&&!reader.classList.contains('mb-covermode');
+    const btns=on?[...sp.querySelectorAll('.skipbtn')].filter(b=>getComputedStyle(b).display!=='none'):[];
+    const s2=btns.map(b=>b.dataset.act+b.textContent).join('|');
+    if(s2!==sig){sig=s2;bar.innerHTML='';btns.forEach(b=>{const c=document.createElement('button');c.type='button';c.className='ph-skipbtn';c.innerHTML=b.innerHTML;c.addEventListener('click',()=>{if(b.isConnected) b.click();kick()});bar.appendChild(c)})}
+    bar.hidden=!btns.length;
+    if(btns.length){const r=sp.getBoundingClientRect();bar.style.top=Math.round(r.bottom+18)+'px'}
+  };
+  const kick=()=>{if(!raf) raf=requestAnimationFrame(sync)};
+  new MutationObserver(kick).observe(book,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-pick','style']});
+  new MutationObserver(kick).observe(reader,{attributes:true,attributeFilter:['class','hidden']});
+  try{mq.addEventListener('change',kick)}catch(e){mq.addListener(kick)}
+  addEventListener('resize',kick);
+})();
+</script>
+<script id="read-only">
+/* 책 더미에서 꺼낸 남의 책: 그 사람이 고른 길 그대로, 넘기면서 읽기만 해요 (고르거나 바꿀 수 없어요) */
+(function(){
+  const OPTS={path:'candy',act:'bread',clue:'bell',cross:'boat',loot:'hen',cwPath:'castle',jrPath:'treasure',pgHide:'back',pgWord:'home',pgStop:'cap',pgEnd:'lock',win:'open'};
+  const isRO=()=>document.documentElement.classList.contains('read-only');
+  /* 올린 뒤에 새 장면이 생겼으면 그 장은 정해 둔 쪽으로 채워 끝까지 넘어가게 해요 */
+  window.__readOnly=function(id,ch){
+    ch=Object.assign({},ch||{});const keep=state.choice;
+    for(let n=0;n<60;n++){state.choice=ch;const P=pagesFor(id);const p=P.find(q=>q&&q.need&&ch[q.need]==null);if(!p) break;ch[p.need]=OPTS[p.need]||'yes'}
+    state.choice=keep;document.documentElement.classList.add('read-only');return ch;
+  };
+  const F=forgetAfter;forgetAfter=function(){if(isRO()) return;return F.apply(this,arguments)};
+  const A=applyChoice;applyChoice=function(){if(isRO()) return;return A.apply(this,arguments)};
+  const I=armIdle;armIdle=function(){if(isRO()) return;return I.apply(this,arguments)};
+  /* 처음부터 다시 읽기: 고른 길은 그대로 두고 첫 장으로 */
+  book.addEventListener('click',e=>{if(!isRO()) return;const a=e.target.closest('[data-act="restart"]');if(!a) return;e.stopPropagation();e.preventDefault();if(typeof go==='function') go(0)},true);
+  /* 그림 속을 눌러도 아무 일도 일어나지 않게 (장 넘기기는 그대로) */
+  book.addEventListener('keydown',e=>{if(!isRO()) return;if(e.target.closest&&e.target.closest('.ill')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation()}},true);
+  addEventListener('keydown',e=>{if(isRO()&&['ArrowUp','ArrowDown'].includes(e.key)&&!(e.target&&e.target.closest&&e.target.closest('.mb-panel'))) e.stopPropagation()},true);
+})();
+</script>
+<style id="read-only-css">
+html.read-only .spread .ill *{pointer-events:none!important}
+html.read-only .spread .ill [tabindex],html.read-only .spread .ill button{cursor:default}
+/* 폰 세로 화면: 책이 작아 버튼이 글을 가려서, 건너뛰기·랜덤 버튼은 책 아래 빈자리에 같은 버튼을 둬요 */
+@media (max-width:720px) and (orientation:portrait){.spread .skipbtn,.spread .mb-help{visibility:hidden!important;pointer-events:none!important}}
+.ph-skip{position:fixed;left:50%;translate:-50% 0;z-index:30;display:flex;gap:10px;white-space:nowrap}
+.ph-skip[hidden]{display:none}
+.ph-skipbtn{display:inline-flex;align-items:center;gap:.45em;padding:.6em 1.1em;border-radius:999px;border:1px solid rgba(243,234,216,.55);background:transparent;color:#f3ead8;font:700 13px/1 inherit;font-family:inherit;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-skipbtn:active{background:rgba(243,234,216,.14)}
+.ph-skipbtn svg{width:1.1em;height:1.1em;flex:none}
+html.read-only .spread .skipbtn,html.read-only .spread .mb-help{display:none!important}
+html.read-only .spread .ill *::after{animation:none!important}
+html.read-only .spread .ill [data-drag]::after,html.read-only .spread .ill .key17::after,html.read-only .spread .ill .ovenbtn::after,html.read-only .spread .ill .doorbtn17::after{display:none!important}
+html.read-only .spread .ill .hs.blink,html.read-only .spread .ill .glow{animation:none!important}
+html.read-only .cw-status,html.read-only .gh-status{display:none!important}
+</style>
 <script id="from-main">
 /* 메인(index.html)에서 열렸을 때만 동작해요. 기존 동화 내용은 그대로예요.
    tales.html?story=hansel 처럼 열면 책장·표지를 거치지 않고 그 책의 첫 장이 바로 펼쳐지고,
@@ -5842,7 +5900,7 @@ scan(document.body);
   const start=()=>{
     if(!bookId||!window.ModuShelf||!ModuShelf.on){ openDirect(); return }
     ModuShelf.get(bookId).then(b=>{
-      let ch={}; if(b&&b.story===id){ try{ ch=JSON.parse(b.path)||{} }catch(e){ ch={} } window.SHARED_BOOK=b }
+      let ch={}; if(b&&b.story===id){ try{ ch=JSON.parse(b.path)||{} }catch(e){ ch={} } ch=window.__readOnly(id,ch); b.path=JSON.stringify(ch); window.SHARED_BOOK=b }
       openDirect(ch); try{ window.__mybook&&__mybook.ribbon() }catch(e){}
     }).catch(()=>openDirect());
   };
