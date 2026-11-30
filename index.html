@@ -149,6 +149,14 @@ svg{display:block}
 .cv-no{font-size:calc(var(--H) * .028px);letter-spacing:.14em;opacity:.8}
 .cv-img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .rv-front:has(.cv-img)::before{z-index:1}
+/* 꾸민 겉표지 한 장(뒤표지|책등|앞표지)을 면마다 잘라 붙여요 */
+.cv-strip,.sp-img{background-repeat:no-repeat}
+.sp-img{position:absolute!important;inset:0;display:block}
+.rv-spine.img::before{z-index:1}
+.rv-book.strip .rv-back{background-repeat:no-repeat}
+.rv-book{touch-action:none;user-select:none;-webkit-user-select:none}
+.rv-book img{pointer-events:none;-webkit-user-drag:none}
+.reveal.spinning .rv-book{cursor:grabbing}
 .cv-title{margin-top:calc(var(--H) * .085px);font-size:calc(var(--H) * .08px);line-height:1.24;font-weight:700;word-break:keep-all}
 .cv-rule{display:block;width:calc(var(--H) * .09px);height:2px;background:currentColor;opacity:.6;margin-top:calc(var(--H) * .05px)}
 .cv-icon{margin-top:auto;align-self:flex-end;width:calc(var(--H) * .24px);height:calc(var(--H) * .24px);opacity:.92}
@@ -251,7 +259,7 @@ svg{display:block}
     <h2 class="rv-title" id="rvTitle"></h2>
     <p class="rv-desc" id="rvDesc"></p>
     <div class="rv-btns"><button type="button" class="rv-read" id="rvRead"></button><button type="button" class="rv-alt" id="rvAlt">다른 숫자 고르기</button></div>
-    <p class="rv-foot mono"><span>책을 눌러도 펼쳐져요</span></p>
+    <p class="rv-foot mono"><span>책을 끌면 돌아가고, 누르면 펼쳐져요</span></p>
   </aside>
 </div>
 <div class="paper" id="paper"></div>
@@ -464,16 +472,55 @@ function startTransform(mode,faceEl,H,T){
 }
 const tf=(x,y,z,s,rx,rz,ry)=>`translate3d(${x}px,${y}px,${z}px) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(${ry}deg)`;
 
+/* 꺼낸 책: 끌면 360° 빙글 돌려 볼 수 있고, 그냥 누르면 펼쳐져요 */
+const spin={rx:0,ry:0,drag:null,moved:false};
+const spinTf=(rx,ry)=>`translate3d(${geo.tx}px,${geo.ty}px,0px) scale3d(1,1,1) rotateX(${rx.toFixed(2)}deg) rotateZ(0deg) rotateY(${ry.toFixed(2)}deg)`;
+const axisOrigin=()=>`0px ${geo.H/2}px ${-geo.T/2}px`, midOrigin=()=>`${geo.C/2}px ${geo.H/2}px ${-geo.T/2}px`;
+rvBook.addEventListener('pointerdown',e=>{
+  if(!S.open||S.busy||!rv.classList.contains('card-on')||e.button!==0) return;
+  spin.drag={x:e.clientX,y:e.clientY,rx:spin.rx,ry:spin.ry,id:e.pointerId}; spin.moved=false;
+});
+rvBook.addEventListener('pointermove',e=>{
+  const d=spin.drag; if(!d||e.pointerId!==d.id) return;
+  const dx=e.clientX-d.x, dy=e.clientY-d.y;
+  if(!spin.moved){
+    if(Math.hypot(dx,dy)<6) return;
+    spin.moved=true; rv.classList.add('spinning'); rvBook.style.transformOrigin=midOrigin();   // 책 가운데를 축으로
+    try{ rvBook.setPointerCapture(e.pointerId) }catch(x){}
+  }
+  spin.ry=d.ry+dx*.55; spin.rx=Math.max(-35,Math.min(35,d.rx-dy*.3));
+  rvBook.style.transform=spinTf(spin.rx,spin.ry);
+});
+const spinEnd=e=>{ const d=spin.drag; if(!d||e.pointerId!==d.id) return; spin.drag=null; rv.classList.remove('spinning') };
+rvBook.addEventListener('pointerup',spinEnd); rvBook.addEventListener('pointercancel',spinEnd); rvBook.addEventListener('lostpointercapture',spinEnd);
+/* 펼치거나 닫기 전에 앞표지가 보이게 되돌려요 */
+function unspin(then){
+  const ry=((spin.ry%360)+540)%360-180, rx=spin.rx;
+  S.busy=true; spin.drag=null; rv.classList.remove('spinning');
+  const a=rvBook.animate([{transform:spinTf(rx,ry)},{transform:spinTf(0,0)}],{duration:reduced?1:380+Math.abs(ry)*1.4,easing:'cubic-bezier(.4,0,.2,1)'});
+  rvBook.style.transform=spinTf(0,0);
+  a.onfinish=()=>{ spin.rx=spin.ry=0; rvBook.style.transformOrigin=axisOrigin(); rvBook.style.transform=tf(geo.tx,geo.ty,0,1,0,0,0); S.busy=false; then() };
+}
+
 function fill(b,mode){
   const c=b.sh;
   rvBook.style.setProperty('--bg',c.bg); rvBook.style.setProperty('--fg',c.fg);
-  rvSpine.className='rv-spine shelf';
+  const st=b.shared&&b.cover&&b.strip, rvBack=rvBook.querySelector('.rv-back');
+  rvBook.classList.toggle('strip',!!st);
+  /* 한 장짜리 겉표지에서 면 하나만 보이게: 너비 wid 인 면을 왼쪽에서 x 만큼 떨어진 자리에서 잘라요 */
+  const cut=(el,x,wid)=>{el.style.backgroundImage=`url("${b.cover}")`;el.style.backgroundSize=`${(st.W/wid*100).toFixed(4)}% 100%`;el.style.backgroundPosition=`${(st.W>wid?x/(st.W-wid)*100:0).toFixed(4)}% 0`};
+  rvBack.style.backgroundImage=rvBack.style.backgroundSize=rvBack.style.backgroundPosition='';
+  rvSpine.className='rv-spine shelf'+(st?' img':'');
   rvSpine.innerHTML=`<span class="sp-no mono"></span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
-  $('#rvFront').innerHTML=b.shared&&b.cover
+  if(st){ rvSpine.innerHTML='<i class="sp-img" aria-hidden="true"></i>'; cut(rvSpine.firstChild,st.F,st.S); cut(rvBack,0,st.F) }
+  $('#rvFront').innerHTML=st
+    ?`<i class="cv-img cv-strip" role="img" aria-label="${esc(b.title)} 표지"></i>`
+    :b.shared&&b.cover
     ?`<img class="cv-img" src="${b.cover}" alt="${esc(b.title)} 표지">`
     :b.shared
     ?`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
+  if(st) cut($('#rvFront .cv-strip'),st.F+st.S,st.F);
   $('#rvPage').innerHTML='';
   $('#rvMeta').textContent=b.shared?`모두가 쓴 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
@@ -494,7 +541,9 @@ function openBook(b,mode){
   const g=layout();
   const r=face.getBoundingClientRect();
   const s=mode==='intro'?r.height*.8/g.H:r.height/g.H;
-  const T=mode==='intro'?40:clamp((mode==='shelf'?r.width:r.height)/s,22,90);
+  let T=mode==='intro'?40:clamp((mode==='shelf'?r.width:r.height)/s,22,90);
+  if(b.shared&&b.cover&&b.strip) T=Math.max(18,g.C*b.strip.S/b.strip.F);   // 꾸민 책과 같은 두께 비율
+  spin.rx=spin.ry=0; spin.drag=null;
   const fsBase=mode==='shelf'?parseFloat(src.style.getPropertyValue('--fs'))*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')||1)
     :16*s;
   rvBook.style.setProperty('--H',g.H); rvBook.style.setProperty('--C',g.C); rvBook.style.setProperty('--t',T.toFixed(1));
@@ -524,7 +573,9 @@ function openBook(b,mode){
   };
 }
 function closeBook(){
-  if(!S.open||S.busy) return; S.busy=true;
+  if(!S.open||S.busy) return;
+  if(spin.rx||spin.ry){ unspin(closeBook); return }
+  S.busy=true;
   rv.classList.remove('card-on');
   const b=S.open, mode=S.mode, src=S.src;
   const st0=startTransform(mode,faceOf(src,mode),geo.H,geo.T);
@@ -538,6 +589,7 @@ function closeBook(){
 function readBook(){
   const b=S.open; if(!b||S.busy) return;
   if(!canRead(b)){ rvRead.classList.remove('nope'); void rvRead.offsetWidth; rvRead.classList.add('nope'); return }
+  if(spin.rx||spin.ry){ unspin(readBook); return }
   S.busy=true; rv.classList.remove('card-on');
   const {H,C,tx,ty}=geo, vw=innerWidth, vh=innerHeight;
   const sc=Math.min(1.12,(vw*.9)/(2*C),(vh*.84)/H);
@@ -594,13 +646,14 @@ addEventListener('message',async e=>{
   }
 });
 function resetReveal(){
+  spin.rx=spin.ry=0; spin.drag=null; rv.classList.remove('spinning');
   rvBook.getAnimations().forEach(a=>a.cancel()); rvCover.getAnimations().forEach(a=>a.cancel());
   rvCover.style.transform=''; rv.classList.remove('on','card-on'); rv.hidden=true; $('#paper').classList.remove('on');
   if(S.src) S.src.classList.remove('gone');
   S.open=null; S.src=null; S.busy=false;
 }
 rvRead.addEventListener('click',readBook);
-rvBook.addEventListener('click',readBook);
+rvBook.addEventListener('click',()=>{ if(spin.moved){ spin.moved=false; return } readBook() });
 $('#rvX').addEventListener('click',closeBook);
 $('#rvAlt').addEventListener('click',closeBook);
 $('#veil').addEventListener('click',closeBook);
@@ -638,10 +691,13 @@ function sharedBook(d){
   const r=seeded(hashOf(d.id)), ink=inkOf(d.color), base=REAL[d.story], t=new Date(d.created);
   const when=isNaN(t)?'':` · ${t.getMonth()+1}월 ${t.getDate()}일`;
   const cover=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.cover||'')?d.cover:'';
-  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,cover,
+  const bk={id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,cover,
     desc:`‘${base.title}’${when}`,
     i:BOOKS.length,sh:{bg:d.color,fg:ink},
     w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length)};
+  /* 뒤표지|책등|앞표지 한 장이면(가로가 세로의 두 배보다 길면) 면마다 잘라 붙여요 */
+  if(cover){ const im=new Image(); im.onload=()=>{ const W=im.naturalWidth, F=im.naturalHeight; if(W>F*2&&W<F*2.6) bk.strip={W,F,S:W-2*F} }; im.src=cover }
+  return bk;
 }
 async function loadShared(force){
   if(!window.ModuShelf||!ModuShelf.on){ if(!shelfReady){ shelfReady=true; buildShelf() } return }
