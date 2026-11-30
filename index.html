@@ -136,6 +136,8 @@ svg{display:block}
 .rv-spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.1) 14%,rgba(255,255,255,0) 40%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.22))}
 .rv-spine>*{position:relative}
 .rv-spine{box-shadow:inset 0 calc(var(--k) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--k) * -2px) 0 rgba(0,0,0,.22)}
+.rv-book.flying .rv-spine{box-shadow:inset 0 calc(var(--k) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--k) * -2px) 0 rgba(0,0,0,.22),
+  0 calc(var(--k) * var(--u) * -3px) 0 calc(var(--k) * -2px) #e6ddc8,calc(var(--k) * 2px) 0 0 rgba(0,0,0,.18),calc(var(--k) * 4px) calc(var(--k) * 1px) calc(var(--k) * 7px) calc(var(--k) * -1px) rgba(0,0,0,.28)}   /* 날아가는 동안은 책장 책등과 똑같이(종이 윗면·옆 그림자) */
 .rv-spine:not(.img)::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,transparent 7%,rgba(0,0,0,.2) 7%,rgba(0,0,0,.2) 8.5%,rgba(255,255,255,.16) 8.5%,rgba(255,255,255,.16) 10%,transparent 10%,transparent 90%,rgba(0,0,0,.2) 90%,rgba(0,0,0,.2) 91.5%,rgba(255,255,255,.12) 91.5%,rgba(255,255,255,.12) 93%,transparent 93%),
     linear-gradient(180deg,rgba(255,255,255,.14),transparent 3%,transparent 97%,rgba(0,0,0,.18))}
@@ -521,7 +523,8 @@ function startTransform(mode,faceEl,H,T){
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
   const s=mode==='intro'?r.height*.8/H:r.height/H;
   const rx=0, rz=0;
-  return {s,cx,cy,rx,rz,t:`translate3d(${cx}px,${cy-H/2}px,0) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(90deg)`};
+  // 책등이 화면 바로 그 깊이(z=0)에 오게 T/2 만큼 앞으로: 원근 때문에 책장 책보다 작아 보이지 않게
+  return {s,cx,cy,rx,rz,t:`translate3d(${cx}px,${cy-H/2}px,${(T/2).toFixed(2)}px) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(90deg)`};
 }
 const tf=(x,y,z,s,rx,rz,ry)=>`translate3d(${x}px,${y}px,${z}px) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(${ry}deg)`;
 
@@ -613,7 +616,7 @@ function openBook(b,mode){
   const g=layout();
   const r=face.getBoundingClientRect();
   const s=mode==='intro'?r.height*.8/g.H:r.height/g.H;
-  const T=mode==='intro'?40:clamp((mode==='shelf'?r.width:r.height)/s,22,90);   // 책장에 꽂힌 책과 같은 두께로 날아가요
+  const T=mode==='intro'?40:Math.max(22,(mode==='shelf'?r.width:r.height)/s);   // 책장에 꽂힌 책과 똑같은 두께로 날아가요 (위쪽 제한 없이)
   const Ts=(b.shared&&b.cover&&b.strip)?Math.max(18,g.C*b.strip.S/b.strip.F):T;   // 꺼내 놓은 뒤: 꾸민 책과 같은 두께 비율
   spin.rx=spin.ry=0; spin.drag=null;
   rvBook.style.transition='none';
@@ -632,14 +635,14 @@ function openBook(b,mode){
   else{ const total=g.C+48+cardW; tx=innerWidth/2-total/2; ty=innerHeight/2-g.H/2+12 }
   geo={...g,T,T0:T,Ts,tx,ty,cardW,cardH};
   const st0=startTransform(mode,face,g.H,T);
-  stageFrom(st0,reduced?1:1150,true);
+  stageFrom(st0,reduced?1:1150,true); rvBook.classList.add('flying');
   const end=tf(tx,ty,0,1,0,0,0);
   const mid=tf((st0.cx+tx)/2,Math.min(st0.cy-g.H/2,ty)-40,90,(st0.s+1)/2,st0.rx/2,st0.rz/2,50);
   src.classList.add('gone'); S.src=src;
   requestAnimationFrame(()=>rv.classList.add('on'));
   const a=rvBook.animate([{transform:st0.t},{transform:mid,offset:.5},{transform:end}],{duration:reduced?1:1150,easing:'cubic-bezier(.3,.1,.2,1)',fill:'forwards'});
   a.onfinish=()=>{
-    rvBook.style.transform=end; a.cancel();
+    rvBook.style.transform=end; a.cancel(); rvBook.classList.remove('flying');
     if(geo.Ts!==geo.T0){ rvBook.style.transition='--t .45s ease'; rvBook.style.setProperty('--t',geo.Ts.toFixed(1)); geo.T=geo.Ts; rvBook.style.transformOrigin=axisOrigin() }
     stripSpine(true);   // 앞을 보고 있을 때 바꿔요: 책등은 안 보이는 쪽이라 바뀌는 게 보이지 않아요
     if(g.narrow){ rvCard.style.left=''; rvCard.style.top='' }
@@ -658,12 +661,12 @@ function closeBook(){
   stripSpine(false);
   if(geo.T!==geo.T0){ rvBook.style.transition='--t .3s ease'; rvBook.style.setProperty('--t',geo.T0.toFixed(1)); geo.T=geo.T0; rvBook.style.transformOrigin=axisOrigin() }
   const st0=startTransform(mode,faceOf(src,mode),geo.H,geo.T);
-  stageFrom(st0,reduced?1:900,false);
+  stageFrom(st0,reduced?1:900,false); rvBook.classList.add('flying');
   const end=tf(geo.tx,geo.ty,0,1,0,0,0);
   const mid=tf((st0.cx+geo.tx)/2,Math.min(st0.cy-geo.H/2,geo.ty)-40,90,(st0.s+1)/2,st0.rx/2,st0.rz/2,50);
   rv.classList.remove('on');
   const a=rvBook.animate([{transform:end},{transform:mid,offset:.5},{transform:st0.t}],{duration:reduced?1:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  a.onfinish=()=>{ src.classList.remove('gone'); rv.hidden=true; a.cancel(); S.open=null; S.src=null; S.busy=false; stageReset();
+  a.onfinish=()=>{ src.classList.remove('gone'); rv.hidden=true; a.cancel(); S.open=null; S.src=null; S.busy=false; stageReset(); rvBook.classList.remove('flying');
     if(mode==='intro') resetIntro(); else src.focus({preventScroll:true}) };
 }
 function readBook(){
