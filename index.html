@@ -177,7 +177,7 @@ svg{display:block}
 .rv-card{position:absolute;left:0;top:0;width:min(340px,32vw);background:#fff;color:var(--ink);border-radius:10px;padding:22px 22px 16px;border:1px solid rgba(21,24,58,.07);box-shadow:0 28px 60px -24px rgba(20,20,60,.28),0 1px 3px rgba(20,20,60,.05);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
 .reveal.card-on .rv-card{opacity:1;transform:none;pointer-events:auto}
 .rv-meta{font-size:10px;font-weight:500;color:#6a6e96;letter-spacing:.14em}
-.rv-title{margin-top:10px;font-size:21px;font-weight:700;line-height:1.3;padding-right:20px}
+.rv-title{margin-top:0;font-size:21px;font-weight:700;line-height:1.3;padding-right:20px}
 .rv-desc{margin-top:10px;font-size:14px;font-weight:500;line-height:1.7;color:#3f4370;word-break:keep-all}
 .rv-btns{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .rv-alt{display:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;opacity:.6;transition:opacity .2s}
@@ -319,7 +319,6 @@ html[data-theme=dark] .pick-msg{color:var(--ink)}
   </div>
   <aside class="rv-card" id="rvCard" aria-live="polite">
     <button type="button" class="rv-x" id="rvX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <p class="rv-meta mono" id="rvMeta"></p>
     <h2 class="rv-title" id="rvTitle"></h2>
     <p class="rv-desc" id="rvDesc"></p>
     <div class="rv-btns"><button type="button" class="rv-read" id="rvRead"></button><button type="button" class="rv-alt" id="rvAlt">다른 숫자 고르기</button></div>
@@ -637,7 +636,6 @@ function fill(b,mode){
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
   if(st) cut($('#rvFront .cv-strip'),st.F+st.S,st.F);
   $('#rvPage').innerHTML='';
-  $('#rvMeta').textContent=b.shared?`만든 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${b.origin}`:`${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
   rvRead.disabled=!canRead(b);

@@ -4788,6 +4788,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-panel button{font-family:var(--font);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mb-kick{margin:0;font-family:var(--mbm);font-size:.66em;letter-spacing:.14em;color:#7a7ea3}
 .mb-ph{margin:-.35em 0 0;font-size:1.32em;font-weight:700;color:var(--ink);line-height:1.3;word-break:keep-all}
+.mb-panel>.mb-ph:first-child{margin-top:0}
 .mb-pd{margin:-.4em 0 0;font-size:.84em;line-height:1.65;color:#4c5077;word-break:keep-all}
 .mb-lab{margin:0;font-family:var(--mbm);font-size:.64em;letter-spacing:.16em;color:#7c80a8}
 .mb-normal,.mb-drawtools,.mb-grp{display:flex;flex-direction:column;gap:.85em}
@@ -5128,7 +5129,7 @@ function buildCoverUI(sp){
   const ground=document.createElement('div');ground.className='mb-ground';
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   panel.innerHTML=shared
-   ?`<p class="mb-kick">만든 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${SPIN_HINT}</p>
+   ?`<h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${SPIN_HINT}</p>
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
