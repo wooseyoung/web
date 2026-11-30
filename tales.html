@@ -1902,7 +1902,7 @@ const state={story:null,page:0,choice:{},busy:false};
 
 /* ---------- bookshelf: books reorder among themselves; the shelf row decides the story ---------- */
 // 아기 돼지 삼형제 몸·귀 그림 (pgPig 에서 써요)
-const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/9d56a64cd284.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/1e5707bfefb4.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
+const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/9d56a64cd284.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/96fe660ce618.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
 const duo=()=>'';
 const tw=(x,y,s,dl,t)=>`<span class="tw" style="left:${x}%;top:${y}%;width:${s}em;--dl:${dl}s;--t:${t||2.4}s">${ICON.star}</span>`;
 function leaves(n){let h='';const cols=['#8fa35c','#d98a4a','#b9c46a','#c66b3d','#7c9150'];for(let i=0;i<n;i++){h+=`<span class="leaf fx" style="left:${(i*97)%92+2}%;--t:${8+(i*37)%7}s;--dl:${-(i*1.9)}s;--dx:${(i%2?1:-1)*(2+i%4)}em;width:${1+(i%3)*.3}em">${ICON.leafFall(cols[i%cols.length])}</span>`}return h}
@@ -3770,7 +3770,7 @@ document.addEventListener('pointercancel',()=>{if(cwDrag){cwDrag.a.style.transfo
 </style>
 <style>
 /* cloud path: same conventions as the rest of the book */
-.cw-cloud-choice{left:60%!important;top:64%!important;width:13%!important;animation:none!important;transition:translate .18s ease-out,scale .18s ease-out,filter .18s;transform-origin:50% 100%}
+.cw-cloud-choice{left:5%!important;top:51%!important;width:12.5%!important;animation:none!important;transition:translate .18s ease-out,scale .18s ease-out,filter .18s;transform-origin:50% 100%}
 .cw-cloud-choice:hover,.cw-cloud-choice:focus-visible{translate:0 -1.6cqh;scale:1.07;filter:drop-shadow(0 1.3cqh .8cqh rgba(70,45,20,.35))}
 .cw-bird{animation:none!important}
 .cw-layer .cw-bridge .cw-walk,.cw-bridge .cw-walk{position:absolute;opacity:0;transition:left 1.9s linear}
@@ -3823,7 +3823,7 @@ IMG.pgSoupTable="img/93e4163f7a77.webp";
 IMG.pgStrawUnfinished="img/f9984848f459.webp";
 IMG.pgStrawBundle="img/19c6605dcc2c.webp";
 IMG.pgPigNeutral1="img/c47ec9c0948b.webp";
-IMG.pgPigNeutral2="img/c62c81dae4f3.webp";
+IMG.pgPigNeutral2="img/f705944636ba.webp";
 IMG.pgPigNeutral3="img/6cfd26b97c7c.webp";
 </script>
 <script>
@@ -3878,7 +3878,7 @@ function pagePigs(){const C=state.choice,inside=C.pgHide==='inside';return [
 const pgOriginalPagesFor=pagesFor;
 pagesFor=function(id){return id==='pigs'?pagePigs():pgOriginalPagesFor(id);};
 const pgOriginalRender=render;
-render=function(i){const sp=pgOriginalRender(i);if(state.story==='pigs'){sp.dataset.pgScene=String(i);if(pagePigs()[i].kind==='fin'){const soup=state.choice.pgEnd==='soup';const sub=sp.querySelector('.crsub');if(sub)sub.textContent=soup?'늑대와 친구가 된 벽돌집':'함께 지킨 튼튼한 벽돌집';const pic=sp.querySelector('.finpic');if(pic)pic.style.backgroundImage=`url(${IMG.pgBrickYard})`;const art=sp.querySelector('.finart');if(art)art.insertAdjacentHTML('beforeend',`<div class="pg-fin-art">${pgHome(2,'left:26%;bottom:22%;width:55%')}${soup?pgRestWolf('left:2%;bottom:9%;height:26%',''):''}${[0,1,2].map(n=>pgPig(n,`left:${(soup?24:18)+n*(soup?18:23)}%;bottom:8%;width:${soup?15:18}%`)).join('')}</div>`);}}return sp;};
+render=function(i){const sp=pgOriginalRender(i);if(state.story==='pigs'){sp.dataset.pgScene=String(i);if(pagePigs()[i].kind==='fin'){const soup=state.choice.pgEnd==='soup';const sub=sp.querySelector('.crsub');if(sub)sub.textContent=soup?'늑대와 친구가 된 벽돌집':'함께 지킨 튼튼한 벽돌집';const pic=sp.querySelector('.finpic');if(pic)pic.style.backgroundImage=`url(${IMG.pgBrickYard})`;const art=sp.querySelector('.finart');if(art)art.insertAdjacentHTML('beforeend',`<div class="pg-fin-art">${pgHome(2,'left:21%;bottom:18%;width:62%')}</div>`);}}return sp;};
 const pgOldCover=coverHTML;
 coverHTML=function(id){return id!=='pigs'?pgOldCover(id):`<div class="cover"><small>나만의 동화</small><div class="oval pg-cover-art">${pgHome(2,'left:19%;bottom:16%;width:65%')}${pgPig(2,'left:38%;bottom:0;width:32%')}</div><h2>아기 돼지 삼형제</h2></div>`;};
 function pgLater(ill,fn,ms){setTimeout(()=>{if(ill.isConnected&&state.story==='pigs')fn();},reduced?0:ms);}
@@ -4917,7 +4917,7 @@ const FACES=['f','s','b'];
 const FACE_NAME={f:'앞표지',s:'책등',b:'뒤표지'};
 const FACE_ANGLE={f:0,s:88,b:180};   // 책등은 88°: 딱 90°면 브라우저가 그 면을 누를 수 없게 처리해서 살짝 덜 돌려요
 function normStrokes(v){if(Array.isArray(v)) return {f:v,s:[],b:[]};const o={f:[],s:[],b:[]};if(v&&typeof v==='object') FACES.forEach(k=>{if(Array.isArray(v[k])) o[k]=v[k]});return o}
-const STICKERS=[["hansel", "hansel", "헨젤", "img/stk-hansel.webp"], ["gretel", "hansel", "그레텔", "img/stk-gretel.webp"], ["witch", "hansel", "마녀", "img/stk-witch.webp"], ["lolli", "hansel", "막대사탕", "img/stk-lolli.webp"], ["cookie", "hansel", "하트 쿠키", "img/stk-cookie.webp"], ["bread", "hansel", "빵", "img/stk-bread.webp"], ["bluebird", "hansel", "파랑새", "img/stk-bluebird.webp"], ["key", "hansel", "열쇠", "img/stk-key.webp"], ["jack", "jack", "잭", "img/stk-jack.webp"], ["hen", "jack", "암탉", "img/stk-hen.webp"], ["egg", "jack", "황금알", "img/stk-egg.webp"], ["harp", "jack", "하프", "img/stk-harp.webp"], ["bean", "jack", "콩", "img/stk-bean.webp"], ["cow", "jack", "소", "img/stk-cow.webp"], ["giant", "jack", "거인", "img/stk-giant.webp"], ["sprout", "jack", "새싹", "img/stk-sprout.webp"], ["pig1", "pigs", "첫째 돼지", "img/stk-pig1.webp"], ["pig2", "pigs", "둘째 돼지", "img/stk-pig2.webp"], ["pig3", "pigs", "셋째 돼지", "img/stk-pig3.webp"], ["wolf", "pigs", "늑대", "img/stk-wolf.webp"], ["brickhouse", "pigs", "벽돌집", "img/stk-brickhouse.webp"], ["pot", "pigs", "냄비", "img/stk-pot.webp"], ["straw", "pigs", "짚단", "img/stk-straw.webp"], ["brick", "pigs", "벽돌", "img/stk-brick.webp"], ["sparkle", "all", "반짝", "img/stk-sparkle.webp"], ["sun", "all", "해", "img/stk-sun.webp"], ["flower", "all", "꽃", "img/stk-flower.webp"], ["heart", "all", "하트", "img/stk-heart.webp"]];
+const STICKERS=[["hansel", "hansel", "헨젤", "img/stk-hansel.webp"], ["gretel", "hansel", "그레텔", "img/stk-gretel.webp"], ["witch", "hansel", "마녀", "img/stk-witch.webp"], ["lolli", "hansel", "막대사탕", "img/stk-lolli.webp"], ["cookie", "hansel", "하트 쿠키", "img/stk-cookie.webp"], ["bread", "hansel", "빵", "img/stk-bread.webp"], ["bluebird", "hansel", "파랑새", "img/stk-bluebird.webp"], ["key", "hansel", "열쇠", "img/stk-key.webp"], ["jack", "jack", "잭", "img/stk-jack.webp"], ["hen", "jack", "암탉", "img/stk-hen.webp"], ["egg", "jack", "황금알", "img/stk-egg.webp"], ["harp", "jack", "하프", "img/stk-harp.webp"], ["bean", "jack", "콩", "img/stk-bean.webp"], ["cow", "jack", "소", "img/stk-cow.webp"], ["giant", "jack", "거인", "img/stk-giant.webp"], ["sprout", "jack", "새싹", "img/stk-sprout.webp"], ["pig1", "pigs", "첫째 돼지", "img/stk-pig1.webp"], ["pig2", "pigs", "둘째 돼지", "img/stk-pig2b.webp"], ["pig3", "pigs", "셋째 돼지", "img/stk-pig3.webp"], ["wolf", "pigs", "늑대", "img/stk-wolf.webp"], ["brickhouse", "pigs", "벽돌집", "img/stk-brickhouse.webp"], ["pot", "pigs", "냄비", "img/stk-pot.webp"], ["straw", "pigs", "짚단", "img/stk-straw.webp"], ["brick", "pigs", "벽돌", "img/stk-brick.webp"], ["sparkle", "all", "반짝", "img/stk-sparkle.webp"], ["sun", "all", "해", "img/stk-sun.webp"], ["flower", "all", "꽃", "img/stk-flower.webp"], ["heart", "all", "하트", "img/stk-heart.webp"]];
 const STICK_BY={};STICKERS.forEach(([i,st,l,src])=>STICK_BY[i]={st,l,src});
 const STK_MAX=40;
 let stkUid=0;
@@ -4927,7 +4927,7 @@ const clampN=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.roun
 function normStk(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STICK_BY[o.i]&&FACES.includes(o.f)).slice(0,STK_MAX)
   .map(o=>stkTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0)}))}
 function stkOf(str){try{const v=JSON.parse(str||'{}');return normStk(v&&v.k)}catch(e){return []}}
-const STAMPS=[["h-hansel","hansel","헨젤","img/stp3-h-hansel.webp",1.0],["h-gretel","hansel","그레텔","img/stp3-h-gretel.webp",1.0],["h-witch","hansel","마녀","img/stp3-h-witch.webp",1.2381],["h-bird","hansel","파랑새","img/stp3-h-bird.webp",1.2381],["h-lolli","hansel","막대사탕","img/stp3-h-lolli.webp",1.0764],["h-key","hansel","열쇠","img/stp3-h-key.webp",0.3977],["j-jack","jack","잭","img/stp3-j-jack.webp",1.0],["j-giant","jack","거인","img/stp3-j-giant.webp",1.0],["j-hen","jack","암탉","img/stp3-j-hen.webp",1.2381],["j-harp","jack","하프","img/stp3-j-harp.webp",1.2381],["j-egg","jack","황금알","img/stp3-j-egg.webp",1.2941],["j-bean","jack","콩","img/stp3-j-bean.webp",0.8727],["p-pig1","pigs","첫째","img/stp3-p-pig1.webp",1.0],["p-pig2","pigs","둘째","img/stp3-p-pig2.webp",1.0],["p-pig3","pigs","셋째","img/stp3-p-pig3.webp",1.0],["p-wolf","pigs","늑대","img/stp3-p-wolf.webp",1.2381],["p-house","pigs","벽돌집","img/stp3-p-house.webp",1.2381],["p-pot","pigs","냄비","img/stp3-p-pot.webp",0.4955],["c-good","all","별","img/stp3-c-good.webp",1.0],["c-heart","all","하트","img/stp3-c-heart.webp",0.9045]];
+const STAMPS=[["h-hansel","hansel","헨젤","img/stp3-h-hansel.webp",1.0],["h-gretel","hansel","그레텔","img/stp3-h-gretel.webp",1.0],["h-witch","hansel","마녀","img/stp3-h-witch.webp",1.2381],["h-bird","hansel","파랑새","img/stp3-h-bird.webp",1.2381],["h-lolli","hansel","막대사탕","img/stp3-h-lolli.webp",1.0764],["h-key","hansel","열쇠","img/stp3-h-key.webp",0.3977],["j-jack","jack","잭","img/stp3-j-jack.webp",1.0],["j-giant","jack","거인","img/stp3-j-giant.webp",1.0],["j-hen","jack","암탉","img/stp3-j-hen.webp",1.2381],["j-harp","jack","하프","img/stp3-j-harp.webp",1.2381],["j-egg","jack","황금알","img/stp3-j-egg.webp",1.2941],["j-bean","jack","콩","img/stp3-j-bean.webp",0.8727],["p-pig1","pigs","첫째","img/stp3-p-pig1.webp",1.0],["p-pig2","pigs","둘째","img/stp3-p-pig2b.webp",1.0],["p-pig3","pigs","셋째","img/stp3-p-pig3.webp",1.0],["p-wolf","pigs","늑대","img/stp3-p-wolf.webp",1.2381],["p-house","pigs","벽돌집","img/stp3-p-house.webp",1.2381],["p-pot","pigs","냄비","img/stp3-p-pot.webp",0.4955],["c-good","all","별","img/stp3-c-good.webp",1.0],["c-heart","all","하트","img/stp3-c-heart.webp",0.9045]];
 const STAMP_BY={};STAMPS.forEach(([i,st,l,src,ar])=>STAMP_BY[i]={st,l,src,ar});
 const INKS=[['#2f5fbf','파랑'],['#c9403a','빨강'],['#2f7d4f','초록'],['#6a4bb0','보라'],['#3a2a22','검정'],['#fbf6ea','흰색']];
 const STP_MAX=40;
@@ -4975,13 +4975,14 @@ function decorate(sp){
   const d=shared?{t:shared.title,a:shared.author,c:shared.color,m:markOf(shared.drawing),s:unpackDrawing(shared.drawing)}:load(id);
   const c=okColor(d.c)?d.c:(TALE_COL[id]||MB_COLORS[0]);
   const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),p:shared?stpOf(shared.drawing):normStp(d.p),hist:[],posted:null,ui:null,closed:false};
-  const label=shared?'책을 덮고 표지 보기':'책을 덮고 표지 꾸미기';
-  R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
+  const label='책을 덮고 표지 꾸미기';
+  /* 다른 사람의 책은 읽기만 해요: 끝난 뒤 표지(앞표지·책등·뒤표지)를 넘겨 보는 단계는 없어요 */
+  if(!shared) R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
   const crt=crin.querySelector('.crt');
   if(crt){crt.dataset.orig=crt.textContent;crt.insertAdjacentHTML('afterend','<p class="mb-byline"></p>')}
   syncCredits(sp);
   const go=()=>closeToCover(sp);
-  sp.querySelector('.mb-cta').addEventListener('click',go);
+  const cta=sp.querySelector('.mb-cta'); if(cta) cta.addEventListener('click',go);
   const link=crin.querySelector('.mb-link'); if(link) link.addEventListener('click',go);
 }
 function syncCredits(sp){
@@ -5775,7 +5776,7 @@ if(typeof pageShown==='function'){
   const mbPrevShown=pageShown;
   pageShown=function(){
     const out=mbPrevShown.apply(this,arguments);
-    try{ribbon();const sp=book.querySelector(':scope > .spread.fin');if(sp&&sp._mb&&sp._mb.shared&&!sp._mb.closed&&!sp._mb.auto){sp._mb.auto=1;setTimeout(()=>{if(sp.isConnected&&!state.busy) closeToCover(sp)},2600)}}catch(e){}
+    try{ribbon()}catch(e){}   /* 다른 사람 책은 끝나도 표지 보기로 저절로 넘어가지 않아요 */
     return out;
   };
 }
