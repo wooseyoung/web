@@ -335,7 +335,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
 <style>
 img{max-width:none}
 :root{
@@ -4639,7 +4639,7 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-static .mb-cta{display:none}
 
 /* --- 덮은 책: 메인(1·2·3, 모두가 쓴 책)의 책과 같은 모습 — 색·제목·그림을 내가 골라요 --- */
-.mb-flip{--D:3.4em;--mbm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;z-index:7}
+.mb-flip{--D:3.4em;--mbm:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;z-index:7}
 .mb-face{position:absolute;inset:0}
 .mb-draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;touch-action:none}
 .mb-flip.mb-drawing[data-face="f"] .mb-draw[data-face="f"],.mb-flip.mb-drawing[data-face="s"] .mb-draw[data-face="s"],.mb-flip.mb-drawing[data-face="b"] .mb-draw[data-face="b"]{pointer-events:auto;cursor:crosshair}
@@ -4709,7 +4709,7 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!important;border-color:#15183a!important;box-shadow:0 .5em 1.4em rgba(20,20,60,.25)!important}
 
 /* --- 덮인 책 옆의 꾸미기 판: 메인의 하얀 카드와 같은 모습 --- */
-.mb-panel{--ink:#15183a;--mbm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;position:absolute;z-index:8;width:18em;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+.mb-panel{--ink:#15183a;--mbm:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;position:absolute;z-index:8;width:18em;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
   padding:1.35em 1.35em 1.05em;border-radius:10px;background:#fff;color:var(--ink);font-family:var(--font);border:1px solid rgba(21,24,58,.07);
   box-shadow:0 28px 60px -24px rgba(20,20,60,.28),0 1px 3px rgba(20,20,60,.05);
   display:flex;flex-direction:column;gap:.85em;opacity:0;translate:0 .6em;pointer-events:none;transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1)}
@@ -4799,7 +4799,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-ribbon{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:60;display:flex;align-items:baseline;gap:.7em;
   max-width:calc(100vw - 140px);padding:.6em 1.25em;border-radius:999px;background:#fff;color:#15183a;font:700 14px/1.2 var(--font);border:1px solid rgba(21,24,58,.1);
   box-shadow:0 .4em 1.4em rgba(20,20,60,.22);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mb-ribbon i{font-style:normal;font-weight:400;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78em;letter-spacing:.1em;color:#7a7ea3}
+.mb-ribbon i{font-style:normal;font-weight:400;font-family:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,monospace;font-size:.78em;letter-spacing:.1em;color:#7a7ea3}
 .mb-ribbon[hidden]{display:none}
 .credits .mb-byline{margin:.55em 0 -.2em;font-size:.95em;letter-spacing:.12em;color:#8a6a4a}
 .credits .mb-byline:empty{display:none}
@@ -5624,7 +5624,7 @@ async function faceCanvas(ui,k,M,S){
 /* 표지 한 면을 그림(캔버스)으로: 화면에 책이 없어도 크기를 정해서 그려요 */
 async function coverCanvas(k,M,S,W,H,em){
   const box=document.createElement('div');
-  box.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;font-size:${em}px;opacity:0;pointer-events:none;z-index:-1;--bg:${M.c};--fg:${inkFor(M.c)};--mbm:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--font)`;
+  box.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;font-size:${em}px;opacity:0;pointer-events:none;z-index:-1;--bg:${M.c};--fg:${inkFor(M.c)};--mbm:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,monospace;font-family:var(--font)`;
   box.innerHTML=k==='f'?frontHTML(M):k==='b'?backHTML(M):`<div class="mb-spine-r"><div class="mb-spinein">${spineHTML(M)}</div></div>`;
   box.className='mb-raster mb-flip';document.body.appendChild(box);
   await Promise.all([...box.querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):null));
@@ -6108,7 +6108,7 @@ html.read-only .cw-status,html.read-only .gh-status{display:none!important}
 <style id="end-ui-css">
 /* 끝 장: '책을 덮고 표지 꾸미기'는 바로 보이고, 투명한 바탕에 둥근 남색 테두리 */
 .fin .mb-cta{animation:none!important;opacity:1!important;background:transparent!important;color:#15183a!important;border:1px solid #15183a!important;border-radius:999px!important;
-  font:500 .82em/1 "IBM Plex Mono","Gowun Batang",ui-monospace,monospace!important;letter-spacing:.06em;padding:.9em 1.35em!important;box-shadow:none!important}
+  font:500 .82em/1 "IBM Plex Mono","IBM Plex Sans KR","Gowun Batang",ui-monospace,monospace!important;letter-spacing:.06em;padding:.9em 1.35em!important;box-shadow:none!important}
 .fin .mb-cta:hover,.fin .mb-cta:focus-visible{background:#15183a!important;color:#fff!important;transform:none!important}
 /* 다시 읽기 · 메인으로 는 왼쪽 페이지 그림 밑 */
 .fin .page.L .crbtns{position:absolute;top:81%;left:12%;right:7%;z-index:3}
@@ -6123,7 +6123,7 @@ html.read-only .cw-status,html.read-only .gh-status{display:none!important}
 .mb-ask-t{margin:0;font-size:18px;font-weight:700}
 .mb-ask-d{margin:8px 0 18px;font-size:14px;color:#4c5077}
 .mb-ask-b{display:flex;gap:8px;justify-content:center}
-.mb-ask-b button{flex:1;padding:10px 12px;border-radius:4px;border:1px solid #15183a;background:#15183a;color:#fff;font:500 12.5px/1 "IBM Plex Mono","Gowun Batang",monospace;letter-spacing:.06em;cursor:pointer}
+.mb-ask-b button{flex:1;padding:10px 12px;border-radius:4px;border:1px solid #15183a;background:#15183a;color:#fff;font:500 12.5px/1 "IBM Plex Mono","IBM Plex Sans KR","Gowun Batang",monospace;letter-spacing:.06em;cursor:pointer}
 .mb-ask-b button.sub{background:#fff;color:#15183a}
 .mb-ask-b button:hover{opacity:.85}
 @keyframes askIn{from{opacity:0}}

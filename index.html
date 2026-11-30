@@ -8,11 +8,11 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --serif:"Gowun Batang","Noto Serif KR","AppleMyungjo","Batang",serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --u:1;
   --ink:#15183a;
   --cobalt:#2b3ee6;
@@ -165,20 +165,20 @@ svg{display:block}
 .rv-inside{transform:rotateY(180deg);background-color:color-mix(in srgb,var(--bg) 30%,#f4efe4);background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px);background-size:14px 14px}
 .rv-card{position:absolute;left:0;top:0;width:min(340px,32vw);background:#fff;color:var(--ink);border-radius:10px;padding:22px 22px 16px;border:1px solid rgba(21,24,58,.07);box-shadow:0 28px 60px -24px rgba(20,20,60,.28),0 1px 3px rgba(20,20,60,.05);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
 .reveal.card-on .rv-card{opacity:1;transform:none;pointer-events:auto}
-.rv-meta{font-size:10px;color:#7a7ea3;letter-spacing:.14em}
+.rv-meta{font-size:10px;font-weight:500;color:#6a6e96;letter-spacing:.14em}
 .rv-title{margin-top:10px;font-size:21px;font-weight:700;line-height:1.3;padding-right:20px}
-.rv-desc{margin-top:10px;font-size:14px;line-height:1.7;color:#4c5077;word-break:keep-all}
+.rv-desc{margin-top:10px;font-size:14px;line-height:1.7;color:#3f4370;word-break:keep-all;-webkit-text-stroke:.3px currentColor}
 .rv-btns{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.rv-alt{display:none;font-size:12.5px;opacity:.6;transition:opacity .2s}
+.rv-alt{display:none;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;opacity:.6;transition:opacity .2s}
 .rv-alt:hover{opacity:1}
 .reveal[data-theme=intro] .rv-alt{display:inline-block}
-.rv-read{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:10px 13px;border:1px solid currentColor;border-radius:4px;transition:background .2s,color .2s,border-color .2s}
+.rv-read{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;padding:10px 13px;border:1px solid currentColor;border-radius:4px;transition:background .2s,color .2s,border-color .2s}
 .rv-read svg{width:14px;height:14px}
 .rv-read:not([disabled]):hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rv-read[disabled]{opacity:.45;cursor:not-allowed}
 .rv-read.nope{animation:nope .4s}
 @keyframes nope{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
-.rv-foot{margin-top:16px;display:flex;justify-content:flex-end;font-size:9.5px;letter-spacing:.12em;opacity:.5;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
+.rv-foot{margin-top:16px;display:flex;justify-content:flex-end;font-size:9.5px;font-weight:500;letter-spacing:.12em;opacity:.6;border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
 .rv-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;opacity:.5;transition:opacity .2s,background .2s}
 .rv-x:hover{opacity:1;background:rgba(0,0,0,.05)}
 .rv-x svg{width:16px;height:16px}
