@@ -250,7 +250,7 @@ svg{display:block}
   <div class="intro-copy">
     <p class="kicker mono">STORY NO. ?</p>
     <h1>숫자 하나를 골라 주세요</h1>
-    <p class="sub">끌리는 숫자를 골라 보세요. 숫자에 담긴 동화는 매번 바뀌어요.</p>
+    <p class="sub">숫자마다 다른 동화가 숨어 있어요.</p>
     <p class="pick-msg" id="pickMsg"></p>
   </div>
   <div class="nums" role="group" aria-label="1, 2, 3 중 하나 고르기">
@@ -258,14 +258,14 @@ svg{display:block}
     <button type="button" class="num" data-n="2" style="--k:1" aria-label="2번"><span class="digit">2</span><span class="cap mono">둘</span></button>
     <button type="button" class="num" data-n="3" style="--k:2" aria-label="3번"><span class="digit">3</span><span class="cap mono">셋</span></button>
   </div>
-  <p class="intro-foot">읽고 싶은 책은 <button type="button" data-go="shelf">책장</button>에서 직접 고르고, 다른 사람들이 만든 동화는 <button type="button" data-go="stack">책 더미</button>에서 꺼내 보세요</p>
+  <p class="intro-foot"><button type="button" data-go="shelf">책장</button>에서 고르기 · <button type="button" data-go="stack">책 더미</button>에서 모두의 책 보기</p>
 </section>
 
 <!-- 디자인 1 : 책장 -->
 <section class="view shelf" id="shelf" aria-label="동화 책장">
   <div class="shelf-head">
     <h2>동화 책장</h2>
-    <p class="hint">읽고 싶은 책을 눌러서 꺼내 보세요. 옆으로 넘기면 더 있어요.</p>
+    <p class="hint">책을 눌러 꺼내 보세요.</p>
   </div>
   <div class="shelf-scroll" id="shelfScroll" tabindex="-1"><div class="shelf-row" id="shelfRow"></div></div>
   <div class="shelf-progress" aria-hidden="true"><i id="shelfBar"></i></div>
@@ -275,7 +275,7 @@ svg{display:block}
 <section class="view stack" id="stack" aria-label="이야기 더미">
   <div class="stack-cam"><div class="stack-world" id="stackWorld"></div></div>
   <nav class="ruler" id="ruler" aria-label="책 위치"></nav>
-  <p class="stack-empty" id="stackEmpty" hidden><b>아직 쌓인 책이 없어요</b>동화를 끝까지 읽고 마지막 장에서 '내 동화책'을 만들어<br>책 더미에 올려 보세요. 첫 번째 책이 될 거예요.</p>
+  <p class="stack-empty" id="stackEmpty" hidden><b>아직 쌓인 책이 없어요</b>동화를 다 읽고 첫 책을 올려 보세요.</p>
   <div class="stack-foot"><p class="hint"></p><small>SCROLL ↕</small></div>
 </section>
 
@@ -323,11 +323,11 @@ const canRead=b=>!!b.shared||(b.real&&CONFIG.ready.includes(b.id));
    desc = 숫자를 눌렀을 때, 책장에서 책을 꺼냈을 때 카드에 나오는 짧은 소개 */
 const REAL={
   hansel:{title:'헨젤과 그레텔',origin:'그림 형제',icon:'candy',
-    desc:'숲속에서 길을 잃은 남매가 과자로 지은 집을 만나는 이야기예요. 달콤한 집 안에서는 무슨 일이 기다리고 있을까요?'},
+    desc:'숲에서 길을 잃은 남매가 과자로 지은 집을 만나요.'},
   jack:{title:'잭과 콩나무',origin:'영국 옛이야기',icon:'bean',
-    desc:'콩 몇 알이 하룻밤 사이 구름 위까지 자라나는 이야기예요. 콩나무 꼭대기에는 무엇이 있을까요?'},
+    desc:'콩 몇 알이 하룻밤 새 구름 위까지 자라나요.'},
   pigs:{title:'아기 돼지 삼형제',origin:'영국 옛이야기',icon:'houses',
-    desc:'세 형제가 짚, 나무, 벽돌로 저마다 집을 짓는 이야기예요. 늑대가 찾아오면 어느 집이 끝까지 버틸까요?'},
+    desc:'짚·나무·벽돌로 집을 지은 세 형제에게 늑대가 찾아와요.'},
 };
 /* 책장을 채우는 '준비 중' 책들 — 빼거나 바꿔도 돼요 */
 const SOON=['빨간 모자','신데렐라','백설 공주','피노키오','인어 공주','미운 오리 새끼','성냥팔이 소녀','브레멘 음악대',
@@ -396,7 +396,7 @@ const BOOKS=[];
   for(let i=0;i<total;i++){
     const id=REAL_AT[i];
     const base=id?{id,real:true,...REAL[id]}:{id:'soon-'+i,real:false,title:SOON[si++],origin:'',
-      desc:'아직 쓰고 있는 이야기예요. 곧 이 책장에서 펼쳐 볼 수 있어요.'};
+      desc:'아직 쓰고 있는 이야기예요.'};
     let sc=wpick(SHELF_WT); if(sc===lastS&&rnd()<.55) sc=wpick(SHELF_WT); lastS=sc;
     let tc=Math.floor(rnd()*STACK_PAL.length); if(tc===lastT) tc=(tc+1)%STACK_PAL.length; lastT=tc;
     BOOKS.push({...base,i,no:String(i+1).padStart(2,'0'),sh:TALE_PAL[id]?TALE_PAL[id].sh:SHELF_PAL[sc],st:TALE_PAL[id]?TALE_PAL[id].st:STACK_PAL[tc],
@@ -543,7 +543,7 @@ function buildStack(){
   st.min=st.items.length?st.items[0].y:0; st.max=st.items.length?st.items[st.items.length-1].y:0;
   const empty=$('#stackEmpty'); if(empty) empty.hidden=st.items.length>0;
   const sm=$('#stack .stack-foot small'); if(sm) sm.hidden=!st.items.length;
-  const sh=$('#stack .stack-foot .hint'); if(sh) sh.textContent=st.items.length?`방문자들이 만든 책 ${st.items.length}권이 쌓여 있어요. 눌러서 꺼내 보세요.`:'';
+  const sh=$('#stack .stack-foot .hint'); if(sh) sh.textContent=st.items.length?`모두가 만든 책 ${st.items.length}권`:'';
   st.target=clamp(st.target,st.min,st.max); st.S=clamp(st.S,st.min-400,st.max);
   ruler.innerHTML=LIST.map((b,k)=>`<button type="button" data-i="${b.i}" aria-label="${k+1}번째 책으로"></button>`).join('');
   st.active=-1;
@@ -776,9 +776,9 @@ const inkOf=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,bl=n&
 const hashOf=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 function sharedBook(d){
   const r=seeded(hashOf(d.id)), ink=inkOf(d.color), base=REAL[d.story], t=new Date(d.created);
-  const when=isNaN(t)?'':` ${t.getMonth()+1}월 ${t.getDate()}일에 꽂힌 책이에요.`;
+  const when=isNaN(t)?'':` · ${t.getMonth()+1}월 ${t.getDate()}일`;
   return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,
-    desc:`‘${base.title}’${eul(base.title)} 다시 만든 이야기예요. 이 사람이 고른 길을 따라 펼쳐 보세요.${when}`,
+    desc:`‘${base.title}’${eul(base.title)} 다시 쓴 이야기${when}`,
     i:BOOKS.length,no:'★',sh:{bg:d.color,fg:ink},st:{bg:d.color,fg:ink,art:ink},
     w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length),
     W:Math.round(420+r()*140),T:Math.round(44+r()*22),ox:Math.round((r()-.5)*40),ry:+((r()-.5)*5).toFixed(2),art:Math.floor(r()*3)};

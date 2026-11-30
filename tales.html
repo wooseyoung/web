@@ -1896,7 +1896,7 @@ const state={story:null,page:0,choice:{},busy:false};
 
 /* ---------- bookshelf: books reorder among themselves; the shelf row decides the story ---------- */
 // 아기 돼지 삼형제 몸·귀 그림 (pgPig 에서 써요)
-const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/5597fea85554.webp", "parts": [{"n": "ear", "x": 33.474, "y": 21.005, "w": 16.896551724137932, "ox": 50, "oy": 88, "src": "img/5b5398b55e8d.webp"}, {"n": "ear2", "x": 55.993, "y": 16.911, "w": 15.862068965517242, "ox": 50, "oy": 88, "src": "img/c1846b4fd81c.webp"}]}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/0b3f39a099b7.webp", "parts": [{"n": "ear", "x": 19.474, "y": 19.964, "w": 15.234375, "ox": 50, "oy": 88, "src": "img/ed2391a25d52.webp"}, {"n": "ear2", "x": 56.24, "y": 19.883, "w": 16.796875, "ox": 50, "oy": 88, "src": "img/2a89241a08e1.webp"}]}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/080fab53c54e.webp", "parts": [{"n": "ear", "x": 20.235, "y": 19.865, "w": 22.51082251082251, "ox": 50, "oy": 88, "src": "img/70bdaaec5559.webp"}, {"n": "ear2", "x": 60.305, "y": 18.599, "w": 21.21212121212121, "ox": 50, "oy": 88, "src": "img/6767aab804da.webp"}]}};
+const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/9d56a64cd284.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/f69e654b6b55.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
 const duo=()=>'';
 const tw=(x,y,s,dl,t)=>`<span class="tw" style="left:${x}%;top:${y}%;width:${s}em;--dl:${dl}s;--t:${t||2.4}s">${ICON.star}</span>`;
 function leaves(n){let h='';const cols=['#8fa35c','#d98a4a','#b9c46a','#c66b3d','#7c9150'];for(let i=0;i<n;i++){h+=`<span class="leaf fx" style="left:${(i*97)%92+2}%;--t:${8+(i*37)%7}s;--dl:${-(i*1.9)}s;--dx:${(i%2?1:-1)*(2+i%4)}em;width:${1+(i%3)*.3}em">${ICON.leafFall(cols[i%cols.length])}</span>`}return h}
@@ -5030,11 +5030,11 @@ function buildCoverUI(sp){
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   const views=`<div class="mb-views" role="group" aria-label="책 돌려 보기">${FACES.map(k=>`<button type="button" data-view="${k}">${FACE_NAME[k]}</button>`).join('')}</div>`;
   panel.innerHTML=shared
-   ?`<p class="mb-kick">모두가 만든 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}책을 끌어서 돌려 보세요.</p>${views}
+   ?`<p class="mb-kick">모두가 만든 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}끌면 돌아가요.</p>${views}
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
-   :`<p class="mb-kick">나만의 동화 · 표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
-     <p class="mb-pd">색부터 골라 보세요. 책을 끌면 360도로 돌아가고, 앞표지·책등·뒤표지 어디든 그리거나 스티커를 붙일 수 있어요.</p>
+   :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
+     <p class="mb-pd">책을 끌면 돌아가요.</p>
      ${views}
      <div class="mb-normal">
        <div class="mb-grp"><p class="mb-lab">표지 색</p><div class="mb-colors" role="group" aria-label="표지 색">${MB_COLORS.map((c,k)=>`<button type="button" style="--sw:${c}" data-c="${c}" aria-label="표지 색 ${k+1}" aria-pressed="false"></button>`).join('')}<label class="mb-custom" title="다른 색 고르기"><input type="color" aria-label="다른 색 고르기" value="${M.c}"></label></div></div>
@@ -5056,8 +5056,8 @@ function buildCoverUI(sp){
      <div class="mb-stktools">
        <p class="mb-lab">스티커</p>
        <div class="mb-stks" role="group" aria-label="스티커">${STICKERS.filter(([,st])=>st===id||st==='all').map(([i,,l,src])=>`<button type="button" data-stk="${i}" aria-label="${l} 스티커 붙이기" title="${l}"><img src="${src}" alt="" draggable="false"></button>`).join('')}</div>
-       <p class="mb-tip">눌러서 붙이고, 끌어서 옮겨요. 파란 점을 끌면 크기와 방향이 바뀌고, ×를 누르면 떼어져요.</p>
-       <div class="mb-dtools"><button type="button" class="mb-stk-clear">이 면 스티커 모두 떼기</button></div>
+       <p class="mb-tip">끌어서 옮기기 · 파란 점: 크기·방향 · ×: 떼기</p>
+       <div class="mb-dtools"><button type="button" class="mb-stk-clear">이 면 다 떼기</button></div>
        <button class="mb-done mb-stk-done" type="button">다 붙였어요</button>
      </div>
      <div class="mb-stptools" style="--stink:${INKS[0][0]}">
@@ -5067,8 +5067,8 @@ function buildCoverUI(sp){
        <div class="mb-inks" role="group" aria-label="잉크 색">${INKS.map(([c,l],k)=>`<button type="button" data-ink="${c}" aria-pressed="${k?'false':'true'}" aria-label="${l} 잉크" title="${l}" style="--sw:${c}"></button>`).join('')}</div>
        <p class="mb-lab">크기</p>
        <input class="mb-stp-size" type="range" min="140" max="620" value="320" aria-label="도장 크기">
-       <p class="mb-tip">도장과 잉크를 고른 뒤 책 표지를 눌러 쿵! 찍어요.</p>
-       <div class="mb-dtools"><button type="button" class="mb-stp-undo">되돌리기</button><button type="button" class="mb-stp-clear">이 면 도장 지우기</button></div>
+       <p class="mb-tip">표지를 누르면 쿵! 찍혀요.</p>
+       <div class="mb-dtools"><button type="button" class="mb-stp-undo">되돌리기</button><button type="button" class="mb-stp-clear">이 면 다 지우기</button></div>
        <button class="mb-done mb-stp-done" type="button">다 찍었어요</button>
      </div>`;
   const tIn=panel.querySelector('.mb-title'),aIn=panel.querySelector('.mb-author');
@@ -5746,14 +5746,14 @@ async function saveBook(sp,btn){
     say(`《${o.title}》 이미지를 저장했어요`);
   }catch(e){
     console.warn('mybook save',e);
-    say(location.protocol==='file:'?'이미지 저장은 GitHub Pages 주소로 열었을 때 돼요':'저장하지 못했어요. 한 번 더 눌러 주세요');
+    say(location.protocol==='file:'?'이미지 저장은 GitHub Pages 주소로 열었을 때 돼요':'저장하지 못했어요. 다시 눌러 주세요');
   }
   btn.disabled=false;
 }
 /* ---------- 책 더미에 올리기 (모두가 만든 책) ---------- */
 async function postBook(sp,btn){
   const shelf=SH(),M=sp._mb,ui=M&&M.ui;if(!shelf||!ui||btn.disabled) return;
-  if(!M.t){say('책 더미에 올리려면 책 제목을 먼저 지어 주세요');ui.tIn.classList.remove('mb-shake');void ui.tIn.offsetWidth;ui.tIn.classList.add('mb-shake');ui.tIn.focus();return}
+  if(!M.t){say('먼저 책 제목을 지어 주세요');ui.tIn.classList.remove('mb-shake');void ui.tIn.offsetWidth;ui.tIn.classList.add('mb-shake');ui.tIn.focus();return}
   if(!shelf.clean(M.t)||!shelf.clean(M.a)){say('제목이나 이름에 올릴 수 없는 말이 있어요');return}
   const color=okColor(M.c)?M.c.toLowerCase():MB_COLORS[0];
   let path=JSON.stringify(state.choice||{}); if(path.length>3000) path='{}';
@@ -5762,10 +5762,10 @@ async function postBook(sp,btn){
   try{
     await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:packDrawing(M)});
     M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책 더미에 올렸어요';
-    say('책 더미에 올렸어요! 메인의 ‘책 더미’에서 다른 사람들도 볼 수 있어요');
+    say('책 더미에 올렸어요!');
   }catch(e){
     console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책 더미에 올리기';
-    say('책 더미에 올리지 못했어요. 잠시 뒤 다시 눌러 주세요');
+    say('올리지 못했어요. 다시 눌러 주세요');
   }
 }
 /* 남의 책을 읽는 동안 위에 '누구의 책'인지 보여 줘요 */
