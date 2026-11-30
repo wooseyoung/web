@@ -12,6 +12,7 @@ try{addEventListener('storage',function(e){if(e.key===K)set()});mq.addEventListe
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
   --serif:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;   /* 본문 글꼴: 각지지 않은 고딕(프리텐다드) */
@@ -25,6 +26,8 @@ try{addEventListener('storage',function(e){if(e.key===K)set()});mq.addEventListe
   --cream:#efe6d2;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
+/* 1·2·3 숫자만 페이퍼로지(Paperlogy, OFL) 굵게: 숫자 글자만 이 글꼴을 써요 */
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0030-0039}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;transition:background-color .6s}
@@ -61,7 +64,7 @@ svg{display:block}
 .num[data-tale="hansel"]{--tc:#c27f3c}
 .num[data-tale="jack"]{--tc:#2f9a46}
 .num[data-tale="pigs"]{--tc:#ec6f94}
-.digit{display:block;font-size:clamp(116px,24vw,330px);line-height:.95;font-weight:700;color:var(--tc);transition:transform .55s var(--ease),color .3s,opacity .35s;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--k) * -2s)}
+.digit{display:block;font-family:'Paperlogy',var(--serif);font-size:clamp(116px,24vw,330px);line-height:.95;font-weight:700;color:var(--tc);transition:transform .55s var(--ease),color .3s,opacity .35s;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--k) * -2s)}
 .cap{margin-top:30px;font-size:12px;color:#8a8eb3;letter-spacing:.3em;transition:color .3s}
 .num::before{content:none}
 .num:hover .digit,.num:focus-visible .digit{transform:translateY(-16px)}
