@@ -518,7 +518,6 @@ function render(i){
       <div class="page R"><div class="credits" tabindex="0" aria-label="지금까지의 이야기"><div class="crin">
         <p class="crt">${s.title}</p><p class="crsub">내가 고른 이야기</p>
         ${story.map(t=>`<p class="crp">${t}</p>`).join('')}
-        <p class="crend">끝</p>
       </div></div></div>
       <button class="pnav prev" data-act="prev" aria-label="이전 장">${ICON.arrowL}</button>`;
   } else if(p.kind==='end'){

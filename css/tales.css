@@ -569,7 +569,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .credits .crt{margin:0;font-size:1.9em;font-weight:700;color:#6b4122}
 .credits .crsub{margin:.4em 0 2.6em;font-size:.85em;letter-spacing:.3em;opacity:.7}
 .credits .crp{margin:0 auto 1.9em;max-width:26em;font-size:1.05em;line-height:1.85;word-break:keep-all}
-.credits .crend{margin:2.6em 0 .6em;font-size:3.4em;font-weight:700;color:#6b4122}
 .fin .crbtns{position:absolute;top:3.6%;left:7%;right:9%;z-index:3;margin:0;display:flex;justify-content:center;gap:.7em;flex-wrap:wrap;font-size:.92em;color:#8a6a4a}
 .fin .crbtns button{background:none;border:0;padding:.2em 0;font:inherit;color:inherit;cursor:pointer;border-bottom:.06em solid transparent}
 .fin .crbtns button:hover,.fin .crbtns button:focus-visible{color:#5a3d26;border-bottom-color:#c9a46a;outline:none}
