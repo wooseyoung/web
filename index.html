@@ -47,6 +47,10 @@ svg{display:block}
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,56px);padding:80px 16px 56px;background:var(--paper)}
 .intro-copy{text-align:center;position:relative}
 .kicker{font-size:11px;color:#7c80a8;letter-spacing:.26em}
+.about{display:inline-flex;align-items:center;gap:.7em;flex-wrap:wrap;justify-content:center;padding:.5em 1.1em;border:1px solid rgba(21,24,58,.14);border-radius:999px;font-size:clamp(12.5px,1.1vw,14px);color:#5d6187;transition:opacity .4s}
+.about b{color:var(--ink);font-weight:700}
+.about span::before{content:"";display:inline-block;width:1px;height:.9em;background:rgba(21,24,58,.2);margin-right:.7em;vertical-align:-.1em}
+.intro.picking .about{opacity:0}
 .intro h1{margin-top:14px;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em;transition:opacity .4s}
 .intro .sub{margin-top:10px;font-size:clamp(14px,1.4vw,16px);color:#5d6187;transition:opacity .4s}
 .pick-msg{position:absolute;left:50%;bottom:0;transform:translate(-50%,8px);white-space:nowrap;font-size:clamp(16px,1.8vw,20px);color:var(--cobalt);opacity:0;transition:opacity .2s,transform .2s}
@@ -76,7 +80,7 @@ svg{display:block}
 .intro.picking .num.chosen::before{width:60%}
 @keyframes chosen{0%{transform:translateY(-16px) scale(1)}30%{transform:translateY(-26px) scale(1.14)}100%{transform:translateY(-12px) scale(1.06)}}
 
-@media (max-width:720px){.digit{font-size:clamp(120px,36vw,220px)}.nums{gap:clamp(12px,6vw,32px)}.num{padding:0}}
+@media (max-width:720px){.about{flex-direction:column;gap:.25em;border:0;padding:0}.about b{font-size:1.15em}.about span::before{display:none}.digit{font-size:clamp(120px,36vw,220px)}.nums{gap:clamp(12px,6vw,32px)}.num{padding:0}}
 
 /* ---------- 디자인 1 : 책장 ---------- */
 .shelf{background:#fff}
@@ -248,7 +252,7 @@ svg{display:block}
 <!-- 처음 화면 : 1 · 2 · 3 -->
 <section class="view intro on" id="intro" aria-label="숫자 고르기">
   <div class="intro-copy">
-    <p class="kicker mono">STORY NO. ?</p>
+    <p class="about"><b>나만의 동화</b><span>길을 골라 읽고, 다 읽으면 내 책으로 꾸미는 동화책</span></p>
     <h1>숫자 하나를 골라 주세요</h1>
     <p class="sub">숫자마다 다른 동화가 숨어 있어요.</p>
     <p class="pick-msg" id="pickMsg"></p>
