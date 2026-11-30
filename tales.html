@@ -5753,9 +5753,15 @@ async function postBook(sp,btn){
   const lab=btn.querySelector('span');
   btn.disabled=true;btn.classList.add('busy');lab.textContent='꽂는 중…';
   try{
-    await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:packDrawing(M)});
+    const drawing=packDrawing(M);let lite=false;
+    try{await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing})}
+    catch(e1){
+      /* 저장소 규칙이 꾸민 그림(drawing)을 아직 받지 않으면: 그림은 빼고 책만이라도 꽂아요 */
+      if(!drawing) throw e1;console.warn('shelf add (그림 포함) 실패, 그림 없이 다시',e1);
+      await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:''});lite=true;
+    }
     M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책장에 꽂았어요';
-    say('‘모두가 쓴 책’에 꽂았어요!');
+    say(lite?'책장에 꽂았어요! (꾸민 그림은 빠졌어요)':'‘모두가 쓴 책’에 꽂았어요!');
   }catch(e){
     console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책장에 꽂기';
     say('꽂지 못했어요. 다시 눌러 주세요');
