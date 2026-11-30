@@ -1896,7 +1896,7 @@ const state={story:null,page:0,choice:{},busy:false};
 
 /* ---------- bookshelf: books reorder among themselves; the shelf row decides the story ---------- */
 // 아기 돼지 삼형제 몸·귀 그림 (pgPig 에서 써요)
-const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/9d56a64cd284.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/f69e654b6b55.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
+const CHARS={"pig1": {"x": 292.5, "y": 434, "w": 218.7, "body": "img/9d56a64cd284.webp", "parts": []}, "pig2": {"x": 771.7, "y": 470, "w": 194.8, "body": "img/453d8da53f8c.webp", "parts": []}, "pig3": {"x": 1279.3, "y": 435, "w": 174.2, "body": "img/c40f9c7d3a8a.webp", "parts": []}};
 const duo=()=>'';
 const tw=(x,y,s,dl,t)=>`<span class="tw" style="left:${x}%;top:${y}%;width:${s}em;--dl:${dl}s;--t:${t||2.4}s">${ICON.star}</span>`;
 function leaves(n){let h='';const cols=['#8fa35c','#d98a4a','#b9c46a','#c66b3d','#7c9150'];for(let i=0;i<n;i++){h+=`<span class="leaf fx" style="left:${(i*97)%92+2}%;--t:${8+(i*37)%7}s;--dl:${-(i*1.9)}s;--dx:${(i%2?1:-1)*(2+i%4)}em;width:${1+(i%3)*.3}em">${ICON.leafFall(cols[i%cols.length])}</span>`}return h}
@@ -3123,7 +3123,7 @@ book.addEventListener('click',e=>{
   if(JACT[act]){ JACT[act](a,ill,e); return }
   if(act==='next') go(state.page+1);
   if(act==='prev') go(state.page-1);
-  if(act==='restart'){state.choice={};go(0)}
+  if(act==='restart'){state.choice={};window.MB_RUN=Date.now().toString(36)+Math.random().toString(36).slice(2,7);go(0)}
   if(act==='close') closeBook();
   if(act==='closebook') closeToBack();
   if(act==='girl'){a.classList.remove('swish');void a.offsetWidth;a.classList.add('swish')}
@@ -4673,6 +4673,13 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .book.mb-studio::before{opacity:0;transition:opacity .35s}
 .mb-ground{position:absolute;left:53%;width:44%;bottom:-7%;height:9%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(20,20,60,.24),rgba(20,20,60,0));opacity:0;transition:opacity .6s}
 .book.mb-studio .mb-ground{opacity:1}
+.mb-turns{position:absolute;left:50%;top:90%;translate:-50% 0;display:flex;align-items:center;gap:.5em;padding:.3em;border-radius:999px;background:#fff;border:1px solid rgba(21,24,58,.12);box-shadow:0 .4em 1em -.4em rgba(20,20,60,.25);pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;font-family:var(--mbm,inherit);color:var(--ink,#15183a)}
+.book.mb-studio .mb-turns{pointer-events:auto;opacity:1}
+.mb-turn{display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;border:0;background:#f3f0e8;color:inherit;cursor:pointer;transition:background .2s,transform .15s}
+.mb-turn svg{width:1.25em;height:1.25em}
+.mb-turn:hover{background:#e7e2d6}
+.mb-turn:active{transform:scale(.92)}
+.mb-turn-lab{min-width:4.2em;text-align:center;font-size:.95em;letter-spacing:.04em}
 .reader.mb-covermode .book{cursor:grab}
 .reader.mb-grabbing,.reader.mb-grabbing *{cursor:grabbing!important}
 .mb-raster .mb-draw{display:none}
@@ -4704,7 +4711,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-colors button,.mb-custom{position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(21,24,58,.14);transition:transform .15s,box-shadow .15s}
 .mb-colors button:hover,.mb-custom:hover{transform:scale(1.1)}
 .mb-colors [aria-pressed="true"],.mb-custom.on{box-shadow:inset 0 0 0 1px rgba(21,24,58,.14),0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
-.mb-colors button:focus-visible,.mb-custom:focus-within{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #2b3ee6}
+.mb-colors button:focus-visible,.mb-custom:focus-within{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
 .mb-custom{display:block;cursor:pointer;background:conic-gradient(from 200deg,#e5484d,#f2b632,#3d8b4f,#2b9fd6,#2b3ee6,#8e4ec6,#e5484d)}
 .mb-custom.on{background:var(--sw)}
 .mb-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
@@ -4716,7 +4723,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-field{display:flex;flex-direction:column;gap:.3em}
 .mb-field input{font:700 1em/1.3 var(--font);padding:.35em .05em .45em;border:0;border-bottom:1px solid rgba(21,24,58,.2);border-radius:0;background:transparent;color:var(--ink);outline:none;width:100%;user-select:text;-webkit-user-select:text;transition:border-color .2s}
 .mb-field input::placeholder{color:#a9acc8;font-weight:400}
-.mb-field input:focus{border-bottom-color:#2b3ee6}
+.mb-field input:focus{border-bottom-color:var(--ink)}
 .mb-drawtools{display:none}
 .mb-panel.mb-drawing .mb-normal{display:none}
 .mb-panel.mb-drawing .mb-drawtools{display:flex}
@@ -4724,7 +4731,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-pens button{width:1.5em;height:1.5em;border-radius:50%;border:0;padding:0;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(21,24,58,.18);transition:transform .15s,box-shadow .15s}
 .mb-pens button:hover{transform:scale(1.12)}
 .mb-pens button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(21,24,58,.18),0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
-.mb-pens button:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #2b3ee6}
+.mb-pens button:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
 .mb-size{width:100%;accent-color:var(--ink);cursor:pointer;margin:0}
 .mb-line,.mb-dtools button{display:flex;align-items:center;justify-content:center;gap:.5em;border:1px solid currentColor;border-radius:4px;background:#fff;font-family:var(--mbm);letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
 .mb-line{padding:.78em 1em;font-size:.76em}
@@ -4734,16 +4741,16 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-dtools button{flex:1;padding:.65em .2em;font-size:.7em;border-color:rgba(21,24,58,.25)}
 .mb-dtools button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mb-done{padding:.85em 1em;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:#fff!important;font-family:var(--mbm);font-size:.76em;letter-spacing:.06em}
-.mb-done:hover{background:#2b3ee6;border-color:#2b3ee6}
+.mb-done:hover{background:#3a3e66;border-color:#3a3e66}
 .mb-acts{display:flex;flex-direction:column;gap:.45em;margin-top:.15em}
 .mb-post,.mb-save{display:flex;align-items:center;justify-content:center;gap:.55em;padding:.85em 1em;border-radius:4px;font-family:var(--mbm);font-size:.76em;letter-spacing:.06em;
   border:1px solid var(--ink);background:var(--ink);color:#fff!important;transition:background .2s,color .2s,border-color .2s}
-.mb-post:hover,.mb-save:hover{background:#2b3ee6;border-color:#2b3ee6}
-.mb-post:focus-visible,.mb-save:focus-visible,.mb-line:focus-visible,.mb-done:focus-visible{outline:2px solid #2b3ee6;outline-offset:2px}
+.mb-post:hover,.mb-save:hover{background:#3a3e66;border-color:#3a3e66}
+.mb-post:focus-visible,.mb-save:focus-visible,.mb-line:focus-visible,.mb-done:focus-visible{outline:2px solid #8a7550;outline-offset:2px}
 .mb-post[disabled],.mb-save[disabled]{cursor:default}
 .mb-post.busy,.mb-save[disabled]{opacity:.6}
-.mb-post.done{background:#eef1ff;border-color:#eef1ff;color:#2b3ee6!important}
-.mb-post.done:hover{background:#eef1ff;border-color:#eef1ff}
+.mb-post.done{background:#efece4;border-color:#efece4;color:var(--ink)!important}
+.mb-post.done:hover{background:#efece4;border-color:#efece4}
 .mb-save.sub{background:#fff;color:var(--ink)!important}
 .mb-save.sub:hover{background:var(--ink);color:#fff!important;border-color:var(--ink)}
 .mb-reopen{align-self:flex-start;margin-top:.1em;padding:.2em 0;border:0;border-bottom:1px solid currentColor;background:none;font-size:.8em;opacity:.6;transition:opacity .2s}
@@ -4794,7 +4801,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-tool{display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.75em .2em .65em;border:1px solid rgba(21,24,58,.25);border-radius:6px;background:#fff;color:var(--ink);font-family:var(--mbm);font-size:.72em;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .mb-tool svg{width:1.6em;height:1.6em}
 .mb-tool:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.mb-tool:focus-visible{outline:2px solid #2b3ee6;outline-offset:2px}
+.mb-tool:focus-visible{outline:2px solid #8a7550;outline-offset:2px}
 .mb-stptools{display:none;flex-direction:column;gap:.85em}
 .mb-panel.mb-stamping .mb-normal{display:none}
 .mb-panel.mb-stamping .mb-stptools{display:flex}
@@ -4817,10 +4824,10 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-flip.mb-sticking[data-face="f"] .mb-stk[data-face="f"] .mb-sk,.mb-flip.mb-sticking[data-face="s"] .mb-stk[data-face="s"] .mb-sk,.mb-flip.mb-sticking[data-face="b"] .mb-stk[data-face="b"] .mb-sk{pointer-events:auto;cursor:grab}
 .mb-flip.mb-sticking .mb-sk.held{cursor:grabbing;filter:drop-shadow(0 .3em .4em rgba(40,25,10,.35))}
 .mb-sk-x,.mb-sk-h{display:none;position:absolute;width:1.5em;height:1.5em;border-radius:50%;place-items:center;font:700 .95em/1 system-ui,sans-serif}
-.mb-flip.mb-sticking .mb-sk.sel{outline:1.5px dashed #2b3ee6;outline-offset:-.75em}
+.mb-flip.mb-sticking .mb-sk.sel{outline:1.5px dashed #a08860;outline-offset:-.75em}
 .mb-flip.mb-sticking .mb-sk.sel .mb-sk-x,.mb-flip.mb-sticking .mb-sk.sel .mb-sk-h{display:grid}
 .mb-sk-x{right:0;top:0;background:#fff;color:#15183a;box-shadow:0 0 0 1px rgba(21,24,58,.28),0 .1em .3em rgba(0,0,0,.18);cursor:pointer}
-.mb-sk-h{right:0;bottom:0;background:#2b3ee6;box-shadow:0 0 0 .2em #fff,0 .1em .3em rgba(0,0,0,.2);cursor:nwse-resize}
+.mb-sk-h{right:0;bottom:0;background:#3a3e66;box-shadow:0 0 0 .2em #fff,0 .1em .3em rgba(0,0,0,.2);cursor:nwse-resize}
 .mb-raster .mb-stk{display:none}
 .mb-flip.mb-sticking .mb-stk[data-face="s"] .mb-sk{--stp:.45em}.mb-stk[data-face="s"] .mb-sk-x,.mb-stk[data-face="s"] .mb-sk-h{width:1.05em;height:1.05em;font-size:.7em}
 .mb-two{display:flex;gap:.45em}.mb-two .mb-line{flex:1;padding-left:.4em;padding-right:.4em}
@@ -4831,7 +4838,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .mb-stks button{position:relative;min-width:0;aspect-ratio:1;display:block;padding:0;overflow:hidden;border:1px solid rgba(21,24,58,.14);border-radius:6px;background:#fff;cursor:pointer;transition:border-color .15s,transform .15s}
 .mb-stks button:hover{border-color:var(--ink);transform:translateY(-1px)}
 .mb-stks button:active{transform:scale(.94)}
-.mb-stks button:focus-visible{outline:2px solid #2b3ee6;outline-offset:2px}
+.mb-stks button:focus-visible{outline:2px solid #8a7550;outline-offset:2px}
 .mb-stks img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain;pointer-events:none}
 .mb-tip{margin:0;font-size:.72em;line-height:1.55;color:#5d6084}
 </style>
@@ -4856,7 +4863,9 @@ const FONT='"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif';
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1L18.6 8.6a2.1 2.1 0 0 0-3-3L5.2 16 4 20z"/><path d="M13.9 7.3l2.9 2.9"/></svg>';
 const SAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const load=id=>{try{return JSON.parse(localStorage.getItem('mybook:'+id)||'{}')||{}}catch(e){return {}}};
+/* 한 번 읽을 때마다 새 책: 이번에 읽는 동안 꾸민 것만 이어서 보여 줘요 (예전에 꾸민 책은 불러오지 않아요) */
+window.MB_RUN=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const load=id=>{try{const d=JSON.parse(localStorage.getItem('mybook:'+id)||'{}')||{};return d.run===window.MB_RUN?d:{}}catch(e){return {}}};
 const store=(id,d)=>{try{localStorage.setItem('mybook:'+id,JSON.stringify(d))}catch(e){}};
 const SH=()=>(window.ModuShelf&&window.ModuShelf.on)?window.ModuShelf:null;
 const SHELFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="16" width="17" height="4.2" rx="1"/><rect x="5.5" y="10.6" width="13" height="4.2" rx="1"/><rect x="4.5" y="5.2" width="12" height="4.2" rx="1"/></svg>';
@@ -4976,7 +4985,7 @@ function syncCredits(sp){
   const M=sp._mb,crt=sp.querySelector('.credits .crt'),by=sp.querySelector('.credits .mb-byline');
   if(crt) crt.textContent=M.t||crt.dataset.orig; if(by) by.textContent=M.a?`지은이 ${M.a}`:'';
 }
-const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes,k:M.k,p:M.p})};
+const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{run:window.MB_RUN,t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes,k:M.k,p:M.p})};
 const mbSig=M=>[M.t,M.a,M.c,M.m,JSON.stringify(M.k||[]),JSON.stringify(M.p||[]),...FACES.map(k=>M.strokes[k].length+':'+M.strokes[k].reduce((n,s)=>n+s.p.length,0))].join('|');
 
 /* ---------- 표지 세 면 (메인의 책과 같은 짜임) ---------- */
@@ -4998,14 +5007,17 @@ function buildCoverUI(sp){
     <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas><div class="mb-stp" data-face="s"></div><div class="mb-stk" data-face="s"></div></div></div>
     <div class="mb-side mb-edge-r"></div><div class="mb-side mb-edge-t"></div><div class="mb-side mb-edge-b"></div>`;
   const ground=document.createElement('div');ground.className='mb-ground';
+  /* 책 아래 ‹ 앞표지 › : 꾸미는 중에도 누르면 바로 옆 면으로 돌아가요 */
+  ground.innerHTML='<div class="mb-turns" role="group" aria-label="책 돌리기"><button type="button" class="mb-turn" data-d="-1" aria-label="왼쪽으로 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mb-turn-lab">앞표지</span><button type="button" class="mb-turn" data-d="1" aria-label="오른쪽으로 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+  ['pointerdown','touchstart','mousedown'].forEach(ev=>ground.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   const views=`<div class="mb-views" role="group" aria-label="책 돌려 보기">${FACES.map(k=>`<button type="button" data-view="${k}">${FACE_NAME[k]}</button>`).join('')}</div>`;
   panel.innerHTML=shared
-   ?`<p class="mb-kick">모두가 만든 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}끌면 돌아가요.</p>${views}
+   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}끌거나 아래 ‹ ›를 누르면 돌아가요.</p>${views}
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
-     <p class="mb-pd">책을 끌면 돌아가요.</p>
+     <p class="mb-pd">책을 끌거나 아래 ‹ ›를 누르면 돌아가요.</p>
      ${views}
      <div class="mb-normal">
        <div class="mb-grp"><p class="mb-lab">표지 색</p><div class="mb-colors" role="group" aria-label="표지 색">${MB_COLORS.map((c,k)=>`<button type="button" style="--sw:${c}" data-c="${c}" aria-label="표지 색 ${k+1}" aria-pressed="false"></button>`).join('')}<label class="mb-custom" title="다른 색 고르기"><input type="color" aria-label="다른 색 고르기" value="${M.c}"></label></div></div>
@@ -5071,6 +5083,11 @@ function buildCoverUI(sp){
     markColor();markMark();
   }
   panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing||ui.sticking||ui.stamping) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
+  ground.querySelectorAll('.mb-turn').forEach(b=>b.addEventListener('click',()=>{
+    const d=+b.dataset.d,nx=FACES[(FACES.indexOf(ui.face)+d+FACES.length)%FACES.length];
+    let t=FACE_ANGLE[nx];while(d>0&&t<=ui.ry+1) t+=360;while(d>0&&t>ui.ry+361) t-=360;while(d<0&&t>=ui.ry-1) t-=360;while(d<0&&t<ui.ry-361) t+=360;
+    ui.face=nx;markFace();ui.anim=0;turnTo(ui,0,t,reduced?0:450);try{footstep(.12)}catch(e){}
+  }));
   panel.querySelector('.mb-save').addEventListener('click',e=>saveBook(sp,e.currentTarget));
   if(ui.postBtn) ui.postBtn.addEventListener('click',()=>postBook(sp,ui.postBtn));
   panel.querySelectorAll('.mb-reopen').forEach(b=>b.addEventListener('click',()=>reopenBook(sp)));
@@ -5081,7 +5098,7 @@ function buildCoverUI(sp){
   const fit=()=>FACES.forEach(k=>{const c=ui.cv[k],w=c.clientWidth,h=c.clientHeight;if(!w||!h) return;const r=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}redraw(k)});
   ui.fit=fit;
   try{const ro=new ResizeObserver(fit);FACES.forEach(k=>ro.observe(ui.cv[k]))}catch(e){}
-  const markFace=()=>{fc.dataset.face=ui.face;panel.querySelectorAll('.mb-views button').forEach(b=>b.classList.toggle('on',b.dataset.view===ui.face))};
+  const markFace=()=>{fc.dataset.face=ui.face;panel.querySelectorAll('.mb-views button').forEach(b=>b.classList.toggle('on',b.dataset.view===ui.face));const tl=ground.querySelector('.mb-turn-lab');if(tl) tl.textContent=FACE_NAME[ui.face]};
   const setFace=k=>{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],420)};
   ui.markFace=markFace;
   if(!shared){
@@ -5305,11 +5322,15 @@ function placePanel(ui){
 function studioShift(ui){
   if(mbNarrow()){
     // 폰: 책은 위쪽 빈자리 가운데에 조금 크게, 꾸미기 판은 아래
-    const fe=ui.fc.querySelector('.face.front'),fw=fe.offsetWidth||1,fh=fe.offsetHeight||1,h=mbSheetH(),top=64,avail=innerHeight-h-8-top-10;
+    const fe=ui.fc.querySelector('.face.front'),fw=fe.offsetWidth||1,fh=fe.offsetHeight||1,h=mbSheetH(),top=58,avail=innerHeight-h-8-top-10-46;
     const sc=Math.max(1,Math.min(1.8,avail*.84/fh,(innerWidth-48)/fw));
     book.style.setProperty('--mbShift','0px');book.style.setProperty('--mbScale',sc.toFixed(3));
     book.style.setProperty('--mbShiftY',Math.round(innerHeight/2-(top+avail/2))+'px');return}
-  book.style.removeProperty('--mbShiftY');book.style.removeProperty('--mbScale');
+  /* 책 아래 ‹ › 단추가 화면 안에 들어오게: 책과 단추를 한 덩어리로 세로 가운데에 (모자라면 살짝 줄여요) */
+  {const bk=book.getBoundingClientRect();let ty=0;try{ty=new DOMMatrixReadOnly(getComputedStyle(book).transform).m42}catch(e){}const c0=bk.top+bk.height/2-ty,H=book.offsetHeight||1;
+   const T=ui.ground&&ui.ground.querySelector('.mb-turns'),pb=T?Math.max(0,ui.ground.offsetTop+T.offsetTop+T.offsetHeight-H):0;
+   const sc=Math.min(1,(innerHeight-28)/(H*1.04+pb)),c=(innerHeight-sc*(H+pb))/2+sc*H/2;
+   book.style.setProperty('--mbScale',sc.toFixed(3));book.style.setProperty('--mbShiftY',Math.round(c0-c)+'px');}
   const fe=ui.fc.querySelector('.face.front'),w=fe.offsetWidth,h=fe.offsetHeight;
   const left0=(innerWidth-w)/2,pw=ui.panel.offsetWidth||280,gap=Math.max(16,w*.06)+Math.max(w,h)*.54-w/2;
   const G=w+gap+pw,ideal=(innerWidth-G)/2;
