@@ -1595,8 +1595,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mom17{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .6s ease}
 .mom17.on{opacity:1}
 .ill:has(.mom17.on) .arrive17{opacity:0;transition:opacity .5s ease}
-.mom17 .hg{position:absolute;left:36%;bottom:8%;height:48.9%}
-.mom17 .mk{position:absolute;left:58.5%;bottom:4.6%;height:54%;aspect-ratio:527/436}
+.mom17 .hg{position:absolute;left:39%;bottom:8%;height:39%}   /* 아이들 크기 줄이기 (오두막에 맞게) */
+.mom17 .mk{position:absolute;left:61%;bottom:5.5%;height:45%;aspect-ratio:527/436}
 .mom17 .mk img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease}
 .mom17.f1 .m1,.mom17.f2 .m2,.mom17.f3 .m3{opacity:1}
 .k8giant{position:absolute;left:4%;bottom:3%;height:84%;pointer-events:none;z-index:2;animation:k8in 2s ease-out both}
@@ -1990,7 +1990,7 @@ function pageHansel(i){
   const ARRIVE17=()=>({ kind:'scene', img:'bg17', ar:2, need:'enter', tx:[3,3,40], sound:'arrive',
           text:()=>(C.clue==='bell'?'요정의 빛을 따라 숲을 빠져나오자 날이 밝아 왔어요. 보라색 조끼를 입은 아이가 앞장서서 걸었어요.':'강을 건너자 보라색 조끼를 입은 아이가 앞장서서 걸었어요.')+' "저기가 우리 집이야!" 아침 햇살 아래 작은 오두막이 보였어요.'+
             (C.enter?' <span class="res">문이 열리고 아이의 엄마가 두 팔을 벌리며 나왔어요. "엄마!" 아이는 달려가 엄마 품에 와락 안겼어요.</span>':''),
-          fx:()=>(`<div class="pair arrive17${C.enter?' still':''}">${sprHTML('hwalk',4,'runner','left:4%;bottom:9%;height:46%',1)}${sprHTML('gwalk4',4,'runner g','left:17%;bottom:8.5%;height:41%',1)}${(state.choice.cross||state.choice.clue==='bell')?sprHTML('kwalk',4,'runner','left:31%;bottom:9.5%;height:34%',.95):''}</div>`+
+          fx:()=>(`<div class="pair arrive17${C.enter?' still':''}">${sprHTML('hwalk',4,'runner','left:4%;bottom:9%;height:37%',1)}${sprHTML('gwalk4',4,'runner g','left:14.4%;bottom:8.5%;height:33%',1)}${(state.choice.cross||state.choice.clue==='bell')?sprHTML('kwalk',4,'runner','left:25.6%;bottom:9.5%;height:27.2%',.95):''}</div>`+
             `<div class="mom17${C.enter?' on f3':''}"><img class="hg" src="${IMG.mkhg}" alt="" draggable="false"><span class="mk">${[1,2,3].map(n=>`<img class="m${n}" src="${IMG['mk'+n]}" alt="" draggable="false">`).join('')}</span></div>`+
             (C.enter?'':`<button class="doorbtn17 door17" data-act="enter17" aria-label="오두막 문 두드리기" style="left:84.6%;top:31%;width:9.4%;height:44%"></button>`)) });
   const DAWN=C.act==='bread';
