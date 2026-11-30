@@ -636,9 +636,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .credits .crsub{margin:.4em 0 2.6em;font-size:.85em;letter-spacing:.3em;opacity:.7}
 .credits .crp{margin:0 auto 1.9em;max-width:26em;font-size:1.05em;line-height:1.85;word-break:keep-all}
 .credits .crend{margin:2.6em 0 .6em;font-size:3.4em;font-weight:700;color:#6b4122}
-.credits .crbtns{display:flex;justify-content:center;gap:.7em;flex-wrap:wrap;font-size:.92em;color:#8a6a4a}
-.credits .crbtns button{background:none;border:0;padding:.2em 0;font:inherit;color:inherit;cursor:pointer;border-bottom:.06em solid transparent}
-.credits .crbtns button:hover,.credits .crbtns button:focus-visible{color:#5a3d26;border-bottom-color:#c9a46a;outline:none}
+.fin .crbtns{position:absolute;top:3.6%;left:7%;right:9%;z-index:3;margin:0;display:flex;justify-content:center;gap:.7em;flex-wrap:wrap;font-size:.92em;color:#8a6a4a}
+.fin .crbtns button{background:none;border:0;padding:.2em 0;font:inherit;color:inherit;cursor:pointer;border-bottom:.06em solid transparent}
+.fin .crbtns button:hover,.fin .crbtns button:focus-visible{color:#5a3d26;border-bottom-color:#c9a46a;outline:none}
+.fin .credits{top:10%!important}
 .fin .finart{position:absolute;inset:0;display:grid;place-items:center}
 .fin .finpic{display:block;width:64%;aspect-ratio:1.18;background-size:225% auto;background-position:4% 46%;background-repeat:no-repeat;
   filter:grayscale(1) sepia(.45) contrast(1.08) brightness(1.04);opacity:0;animation:finin 1.6s ease .3s forwards;
@@ -2378,8 +2379,7 @@ function render(i){
         <p class="crt">${s.title}</p><p class="crsub">내가 고른 이야기</p>
         ${story.map(t=>`<p class="crp">${t}</p>`).join('')}
         <p class="crend">끝</p>
-        <p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">책장으로</button><span aria-hidden="true">·</span><button data-act="closebook">책 덮기</button></p>
-      </div></div></div>
+      </div></div><p class="crbtns"><button data-act="restart">처음부터 다시 읽기</button><span aria-hidden="true">·</span><button data-act="close">책장으로</button><span aria-hidden="true">·</span><button data-act="closebook">책 덮기</button></p></div>
       <button class="pnav prev" data-act="prev" aria-label="이전 장">${ICON.arrowL}</button>`;
   } else if(p.kind==='end'){
     const C=state.choice;
@@ -2432,7 +2432,7 @@ function closeToBack(){
   if(state.busy||reader.hidden) return; state.busy=true;
   const sp=book.querySelector(':scope > .spread'); if(!sp){ state.busy=false; return }
   const fl=document.createElement('div'); fl.className='flip-cover backflip';
-  fl.innerHTML=`<div class="face front"></div><div class="face back"><div class="cover art backcov"><span class="bcmark">나만의 동화</span></div><div class="shade"></div></div>`;
+  fl.innerHTML=`<div class="face front"></div><div class="face back"><div class="cover art backcov"></div><div class="shade"></div></div>`;
   const fr=fl.querySelector('.front'); fr.appendChild(half(sp.cloneNode(true),'R')); const sh=document.createElement('div'); sh.className='shade'; fr.appendChild(sh);
   sp.style.clipPath='inset(0 50% 0 0)';
   book.appendChild(fl);
@@ -3831,7 +3831,7 @@ function pgHouse(i,style='',cls=''){return `<img class="pg-house ${cls}" src="${
 function pgWolf(style='',cls=''){return `<img class="pg-wolf ${cls}" src="${IMG.pgWolf}" style="${style}" alt="늑대" draggable="false">`;}
 /* Objects are touched where they belong in the story. No separate task boards. */
 const PG_HOUSES=['pgStrawHouse','pgWoodHouse','pgBrickHouse'];
-function pgHome(i,style='',cls='',open=false){const [x,y,w,h]=PG_DOORS[i];return `<span class="pg-home ${cls}" data-home="${i}" style="${style};--reveal:${['#c9a24f','#c08f58','#c76a50'][i]}">${pgHouse(i)}<span class="pg-door-space ${open?'open':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--leaf:url(${IMG[PG_HOUSES[i]]});--bs:${10000/w}% ${10000/h}%;--bp:${x/(100-w)*100}% ${y/(100-h)*100}%"><span class="pg-door-leaf"></span></span></span>`;}
+function pgHome(i,style='',cls='',open=false){const [x,y,w,h]=PG_DOORS[i];return `<span class="pg-home ${cls}" data-home="${i}" style="${style};--reveal:${['#c9a24f','#c08f58','#c76a50'][i]}">${pgHouse(i)}<span class="pg-door-space ${open?'open':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--leaf:url(${IMG[PG_HOUSES[i]]});--bs:${10000/w}% ${10000/h}%;--bp:${x/(100-w)*100}% ${y/(100-h)*100}%"><span class="pg-door-leaf">${[1,2,3,4,5,6].map(z=>`<i class="pg-dth" style="--z:${z}"></i>`).join('')}</span></span></span>`;}
 function pgHint(t){return `<span class="pg-whisper" role="status" aria-live="polite">${t}</span>`;}
 function pgDoors(i,style='',action='pg-enter'){return `<button class="pg-door-hit" data-act="${action}" data-home="${i}" style="${style}" aria-label="${PG_LABELS[i]}집 문 열기"></button>`;}
 /* ===== 아기돼지 삼형제: 선택에 따라 이야기가 달라지는 루트 ===== */
@@ -3944,7 +3944,15 @@ function pgNeutral(i,style="",cls=""){return `<span class="pg-pig pg-neutral ${c
 /* 2. open doors: the leaf swings in and a warm room shows behind it */
 .pg-door-space{perspective:28cqw!important}
 .pg-door-space.open{background:radial-gradient(ellipse at 62% 75%,#e2b06e,#a8723f 45%,#5a3b22 85%)!important}
-.pg-door-space.open .pg-door-leaf{transform:rotateY(-58deg)!important;filter:brightness(.82)}
+.pg-door-space.open .pg-door-leaf{transform:rotateY(-58deg)!important}
+/* 열린 문에 두께: filter 를 쓰면 입체가 납작해져서, 어둡게 하는 건 덧칠로 해요 */
+.pg-door-leaf::before{content:'';position:absolute;inset:0;border-radius:inherit;background:rgba(40,25,10,.2);opacity:0;transition:opacity .4s}
+.pg-door-space.open .pg-door-leaf::before{opacity:1}
+.pg-door-leaf::after{display:none!important}
+/* 문 두께: 같은 모양 판을 뒤로 여러 장 겹쳐요 (아치 모양까지 두께가 보여요) */
+.pg-dth{position:absolute;inset:0;border-radius:inherit;background:#6a4626;transform:translateZ(calc(var(--z) * -.13cqw));pointer-events:none}
+.pg-dth[style*="--z:6"]{background:#4a3018}
+.pg-door-leaf::before{z-index:1}
 .pg-build-door{background:radial-gradient(ellipse at 62% 75%,#e2b06e,#a8723f 45%,#5a3b22 85%)!important;box-shadow:inset 0 0 0 .35cqw #6b4a24,inset .9cqw 0 .9cqw -.2cqw #0006}
 .pg-build-door::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:48% 30% 1% 1%;background:repeating-linear-gradient(90deg,#8a5a30 0 30%,#6d4523 30% 33%);box-shadow:.3cqw 0 .5cqw #0005}
 /* 3. pigs indoors at a size that matches the room */
@@ -4673,13 +4681,6 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .book.mb-studio::before{opacity:0;transition:opacity .35s}
 .mb-ground{position:absolute;left:53%;width:44%;bottom:-7%;height:9%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(20,20,60,.24),rgba(20,20,60,0));opacity:0;transition:opacity .6s}
 .book.mb-studio .mb-ground{opacity:1}
-.mb-turns{position:absolute;left:50%;top:90%;translate:-50% 0;display:flex;align-items:center;gap:.5em;padding:.3em;border-radius:999px;background:#fff;border:1px solid rgba(21,24,58,.12);box-shadow:0 .4em 1em -.4em rgba(20,20,60,.25);pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;font-family:var(--mbm,inherit);color:var(--ink,#15183a)}
-.book.mb-studio .mb-turns{pointer-events:auto;opacity:1}
-.mb-turn{display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;border:0;background:#f3f0e8;color:inherit;cursor:pointer;transition:background .2s,transform .15s}
-.mb-turn svg{width:1.25em;height:1.25em}
-.mb-turn:hover{background:#e7e2d6}
-.mb-turn:active{transform:scale(.92)}
-.mb-turn-lab{min-width:4.2em;text-align:center;font-size:.95em;letter-spacing:.04em}
 .reader.mb-covermode .book{cursor:grab}
 .reader.mb-grabbing,.reader.mb-grabbing *{cursor:grabbing!important}
 .mb-raster .mb-draw{display:none}
@@ -4972,8 +4973,6 @@ function decorate(sp){
   const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),p:shared?stpOf(shared.drawing):normStp(d.p),hist:[],posted:null,ui:null,closed:false};
   const label=shared?'책을 덮고 표지 보기':'책을 덮고 표지 꾸미기';
   R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
-  const btns=crin.querySelector('.crbtns');
-  if(btns) btns.insertAdjacentHTML('afterbegin',`<button type="button" class="mb-link">${label}</button><span aria-hidden="true">·</span>`);
   const crt=crin.querySelector('.crt');
   if(crt){crt.dataset.orig=crt.textContent;crt.insertAdjacentHTML('afterend','<p class="mb-byline"></p>')}
   syncCredits(sp);
@@ -4993,7 +4992,7 @@ const bookTitle=M=>M.t||STORIES[M.id].title;
 function frontHTML(M){const s=STORIES[M.id];
   return `<div class="mb-cv"><h3 class="mb-cv-title">${esc(bookTitle(M))}</h3><i class="mb-cv-rule"></i><div class="mb-cv-icon">${markSVG(M.m,M.id)}</div><p class="mb-cv-by mb-mono">${M.a?'지은이 '+esc(M.a):''}</p></div>`}
 function backHTML(M){
-  return `<div class="mb-bk"><p class="mb-bk-no mb-mono">나만의 동화</p><b class="mb-bt">${esc(bookTitle(M))}</b><span class="mb-ba mb-mono">${M.a?'지은이 '+esc(M.a):''}</span><div class="mb-bk-icon">${markSVG(M.m,M.id)}</div></div>`}
+  return `<div class="mb-bk"><b class="mb-bt">${esc(bookTitle(M))}</b><span class="mb-ba mb-mono">${M.a?'지은이 '+esc(M.a):''}</span><div class="mb-bk-icon">${markSVG(M.m,M.id)}</div></div>`}
 function spineHTML(M){return `<b class="mb-st">${esc(bookTitle(M))}</b><span class="mb-sa mb-mono">${esc(M.a||'')}</span><i class="mb-sg">${markSVG(M.m,M.id)}</i>`}
 
 /* ---------- 덮인 책(입체) + 옆 꾸미기 판 ---------- */
@@ -5007,17 +5006,14 @@ function buildCoverUI(sp){
     <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas><div class="mb-stp" data-face="s"></div><div class="mb-stk" data-face="s"></div></div></div>
     <div class="mb-side mb-edge-r"></div><div class="mb-side mb-edge-t"></div><div class="mb-side mb-edge-b"></div>`;
   const ground=document.createElement('div');ground.className='mb-ground';
-  /* 책 아래 ‹ 앞표지 › : 꾸미는 중에도 누르면 바로 옆 면으로 돌아가요 */
-  ground.innerHTML='<div class="mb-turns" role="group" aria-label="책 돌리기"><button type="button" class="mb-turn" data-d="-1" aria-label="왼쪽으로 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mb-turn-lab">앞표지</span><button type="button" class="mb-turn" data-d="1" aria-label="오른쪽으로 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';
-  ['pointerdown','touchstart','mousedown'].forEach(ev=>ground.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   const views=`<div class="mb-views" role="group" aria-label="책 돌려 보기">${FACES.map(k=>`<button type="button" data-view="${k}">${FACE_NAME[k]}</button>`).join('')}</div>`;
   panel.innerHTML=shared
-   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}끌거나 아래 ‹ ›를 누르면 돌아가요.</p>${views}
+   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${TURN_HINT}</p>${views}
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
-     <p class="mb-pd">책을 끌거나 아래 ‹ ›를 누르면 돌아가요.</p>
+     <p class="mb-pd">${TURN_HINT}</p>
      ${views}
      <div class="mb-normal">
        <div class="mb-grp"><p class="mb-lab">표지 색</p><div class="mb-colors" role="group" aria-label="표지 색">${MB_COLORS.map((c,k)=>`<button type="button" style="--sw:${c}" data-c="${c}" aria-label="표지 색 ${k+1}" aria-pressed="false"></button>`).join('')}<label class="mb-custom" title="다른 색 고르기"><input type="color" aria-label="다른 색 고르기" value="${M.c}"></label></div></div>
@@ -5083,11 +5079,6 @@ function buildCoverUI(sp){
     markColor();markMark();
   }
   panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing||ui.sticking||ui.stamping) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
-  ground.querySelectorAll('.mb-turn').forEach(b=>b.addEventListener('click',()=>{
-    const d=+b.dataset.d,nx=FACES[(FACES.indexOf(ui.face)+d+FACES.length)%FACES.length];
-    let t=FACE_ANGLE[nx];while(d>0&&t<=ui.ry+1) t+=360;while(d>0&&t>ui.ry+361) t-=360;while(d<0&&t>=ui.ry-1) t-=360;while(d<0&&t<ui.ry-361) t+=360;
-    ui.face=nx;markFace();ui.anim=0;turnTo(ui,0,t,reduced?0:450);try{footstep(.12)}catch(e){}
-  }));
   panel.querySelector('.mb-save').addEventListener('click',e=>saveBook(sp,e.currentTarget));
   if(ui.postBtn) ui.postBtn.addEventListener('click',()=>postBook(sp,ui.postBtn));
   panel.querySelectorAll('.mb-reopen').forEach(b=>b.addEventListener('click',()=>reopenBook(sp)));
@@ -5098,7 +5089,7 @@ function buildCoverUI(sp){
   const fit=()=>FACES.forEach(k=>{const c=ui.cv[k],w=c.clientWidth,h=c.clientHeight;if(!w||!h) return;const r=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}redraw(k)});
   ui.fit=fit;
   try{const ro=new ResizeObserver(fit);FACES.forEach(k=>ro.observe(ui.cv[k]))}catch(e){}
-  const markFace=()=>{fc.dataset.face=ui.face;panel.querySelectorAll('.mb-views button').forEach(b=>b.classList.toggle('on',b.dataset.view===ui.face));const tl=ground.querySelector('.mb-turn-lab');if(tl) tl.textContent=FACE_NAME[ui.face]};
+  const markFace=()=>{fc.dataset.face=ui.face;panel.querySelectorAll('.mb-views button').forEach(b=>b.classList.toggle('on',b.dataset.view===ui.face))};
   const setFace=k=>{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],420)};
   ui.markFace=markFace;
   if(!shared){
@@ -5269,6 +5260,7 @@ function buildCoverUI(sp){
   sync();markFace();
   return ui;
 }
+const TURN_HINT=matchMedia('(pointer:coarse)').matches?'책 바깥쪽을 끌면 돌아가요.':'마우스 오른쪽 버튼으로 끌면 책이 돌아가요.';
 const nearestFace=ry=>{const a=((ry%360)+360)%360;return a<45||a>=300?'f':a<135?'s':'b'};
 
 /* 책 돌리기 */
@@ -5283,10 +5275,13 @@ function turnTo(ui,rx,ry,dur){
 let mbDrag=null;
 function studioUI(){const sp=book.querySelector(':scope > .spread.fin');const M=sp&&sp._mb;return M&&M.studio?M.ui:null}
 reader.addEventListener('pointerdown',e=>{
-  const ui=studioUI();if(!ui||e.button>0) return;
-  if(e.target.closest('.mb-panel,.close,button,input,a,label')) return;
-  if(ui.drawing&&e.target.classList.contains('mb-draw')&&e.target.dataset.face===ui.face) return;
-  if(ui.stamping&&e.target.closest('.mb-stp')&&e.target.closest('.mb-stp').dataset.face===ui.face) return;
+  const ui=studioUI();if(!ui||(e.button!==0&&e.button!==2)) return;
+  if(e.target.closest('.mb-panel,.close,input,a,label')) return;
+  const right=e.button===2;
+  /* 왼쪽 버튼: 그리기·도장·스티커 / 오른쪽 버튼: 어디서든 책 돌리기 */
+  if(!right&&e.target.closest('button')) return;
+  if(!right&&ui.drawing&&e.target.classList.contains('mb-draw')&&e.target.dataset.face===ui.face) return;
+  if(!right&&ui.stamping&&e.target.closest('.mb-stp')&&e.target.closest('.mb-stp').dataset.face===ui.face) return;
   e.stopPropagation();e.preventDefault();ui.anim=0;
   mbDrag={ui,x:e.clientX,y:e.clientY,rx:ui.rx,ry:ui.ry,id:e.pointerId};reader.classList.add('mb-grabbing');
 },true);
@@ -5297,6 +5292,8 @@ addEventListener('pointermove',e=>{
 });
 const mbDragEnd=()=>{if(!mbDrag) return;const ui=mbDrag.ui;mbDrag=null;reader.classList.remove('mb-grabbing');if(ui.drawing||ui.sticking||ui.stamping) turnTo(ui,0,FACE_ANGLE[ui.face],380)};
 addEventListener('pointerup',mbDragEnd);addEventListener('pointercancel',mbDragEnd);
+/* 꾸미는 동안 오른쪽 버튼 메뉴는 뜨지 않게 */
+reader.addEventListener('contextmenu',e=>{if(studioUI()&&!e.target.closest('input,textarea')) e.preventDefault()});
 
 /* 꾸미기 판은 덮인 책 옆(오른쪽, 자리가 없으면 왼쪽)에 놓아요 */
 const mbNarrow=()=>innerWidth<720&&innerHeight>innerWidth*1.15;
@@ -5322,15 +5319,11 @@ function placePanel(ui){
 function studioShift(ui){
   if(mbNarrow()){
     // 폰: 책은 위쪽 빈자리 가운데에 조금 크게, 꾸미기 판은 아래
-    const fe=ui.fc.querySelector('.face.front'),fw=fe.offsetWidth||1,fh=fe.offsetHeight||1,h=mbSheetH(),top=58,avail=innerHeight-h-8-top-10-46;
+    const fe=ui.fc.querySelector('.face.front'),fw=fe.offsetWidth||1,fh=fe.offsetHeight||1,h=mbSheetH(),top=64,avail=innerHeight-h-8-top-10;
     const sc=Math.max(1,Math.min(1.8,avail*.84/fh,(innerWidth-48)/fw));
     book.style.setProperty('--mbShift','0px');book.style.setProperty('--mbScale',sc.toFixed(3));
     book.style.setProperty('--mbShiftY',Math.round(innerHeight/2-(top+avail/2))+'px');return}
-  /* 책 아래 ‹ › 단추가 화면 안에 들어오게: 책과 단추를 한 덩어리로 세로 가운데에 (모자라면 살짝 줄여요) */
-  {const bk=book.getBoundingClientRect();let ty=0;try{ty=new DOMMatrixReadOnly(getComputedStyle(book).transform).m42}catch(e){}const c0=bk.top+bk.height/2-ty,H=book.offsetHeight||1;
-   const T=ui.ground&&ui.ground.querySelector('.mb-turns'),pb=T?Math.max(0,ui.ground.offsetTop+T.offsetTop+T.offsetHeight-H):0;
-   const sc=Math.min(1,(innerHeight-28)/(H*1.04+pb)),c=(innerHeight-sc*(H+pb))/2+sc*H/2;
-   book.style.setProperty('--mbScale',sc.toFixed(3));book.style.setProperty('--mbShiftY',Math.round(c0-c)+'px');}
+  book.style.removeProperty('--mbShiftY');book.style.removeProperty('--mbScale');
   const fe=ui.fc.querySelector('.face.front'),w=fe.offsetWidth,h=fe.offsetHeight;
   const left0=(innerWidth-w)/2,pw=ui.panel.offsetWidth||280,gap=Math.max(16,w*.06)+Math.max(w,h)*.54-w/2;
   const G=w+gap+pw,ideal=(innerWidth-G)/2;
@@ -5706,7 +5699,7 @@ async function drawBook(sp,o){
     let y=Y+PH*.72;x.fillStyle=ink;x.font=`700 34px ${FONT}`;x.fillText(`《${o.title}》`,cx,y);
     x.fillStyle=soft;x.font=`400 24px ${FONT}`;
     if(o.author){y+=50;x.fillText(`지은이 ${o.author}`,cx,y)}
-    y+=44;x.fillText(`${date}, 나만의 동화 책장에서 만든 책`,cx,y);
+    y+=44;x.fillText(`${date}, 동화 만들기에서 만든 책`,cx,y);
   }
   for(let s=0;s<spreads;s++){
     const oy=s*SH;spreadBase(oy);
@@ -5850,7 +5843,7 @@ scan(document.body);
   new MutationObserver(()=>{ const ill=book.querySelector(':scope > .spread .ill'); if(ill&&ill.querySelector('.k8hen')) autoEgg(ill) }).observe(book,{childList:true});
   /* 도끼질: 잭을 한 번 누를 때마다 두 번씩 쿵! (세 번 누르면 쓰러져요) */
   const P0=k12Press;
-  k12Press=function(ill,key){ if(key) return; const k=ill&&ill.querySelector('.k12'); if(k&&!k._busy&&!state.choice.chop){ const h=+k.dataset.hits||0; if(h<5) k.dataset.hits=h+1 } return P0(ill,null) };
+  k12Press=function(ill,key){ if(key) return; const k=ill&&ill.querySelector('.k12'); if(k&&!k._busy&&!state.choice.chop){ const h=+k.dataset.hits||0; if(h<4) k.dataset.hits=h+2 } return P0(ill,null) };   /* 두 번 치면 넘어가요 */
   book.addEventListener('click',e=>{ const ill=e.target.closest('.ill'); if(!ill||!ill.querySelector('.k12')||state.choice.chop) return;
     if(e.target.closest('.k12st,.k12chips,.kf')){ e.stopPropagation(); k12Press(ill,null) } },true);
 })();
