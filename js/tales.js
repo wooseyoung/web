@@ -1639,11 +1639,14 @@ function cwSeedFx(){const found=state.choice.cwFound||[];return `<div class="cw-
  [0,1,2].map(i=>`<button class="cw-seed${found.includes(i)?' freed':''}" style="left:${22+i*9}%;top:${34+(i%2)*10}%" data-act="cw-seed" data-seed="${i}" aria-label="바람에 걸린 씨앗 ${i+1} 풀어주기" ${found.includes(i)?'disabled':''}><span class="cw-wind"></span>${cwImg(IMG.jbean,'')}</button>`).join('')+cwHint(state.choice.cwSeeds?'씨앗 세 알을 구했어요. 구름새가 집까지 태워 주겠대요!':'빙글빙글 도는 씨앗 세 알을 눌러 바람에서 풀어 주세요.')+'</div>';}
 function cwRideFx(){const done=!!state.choice.cwRide;return `<div class="cw-layer cw-sky${done?' flying':''}">`+cwImg(IMG.k11bg,'cw-flight-sky')+`<button class="cw-flight" data-act="cw-fly" aria-label="구름새를 타고 집으로 날아가기">${cwImg(IMG.cwRide,'cw-rider')}</button>`+
  cwHint(done?'잭은 씨앗을 꼭 쥐고, 구름새와 함께 집으로 내려갔어요.':'구름새를 누르면 잭이 집으로 날아가요.')+'</div>';}
-/* 꽃 위로 작은 비구름이 모이고, 비스듬한 빗줄기가 땅에 닿아 작게 튀어요 */
+/* 싹 바로 위에 작은 비구름 하나가 내려앉고, 그 아래로만 빗줄기가 내려 꽃과 땅을 적셔요 */
 function cwRainHTML(){let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
-  const drops=Array.from({length:38},()=>{const x=30+rnd()*20,l=3+rnd()*3,d=.5+rnd()*.3,dl=rnd()*1.2,o=.55+rnd()*.35;return `<i style="left:${x.toFixed(1)}%;--l:${l.toFixed(1)}cqh;--d:${d.toFixed(2)}s;--dl:${dl.toFixed(2)}s;--o:${o.toFixed(2)}"></i>`}).join('');
-  const splash=Array.from({length:7},()=>{const x=31+rnd()*17,y=86+rnd()*7,dl=rnd()*1.4;return `<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--dl:${dl.toFixed(2)}s"></b>`}).join('');
-  return `<div class="cw-rain2" aria-hidden="true"><img class="cw-rcloud a" src="${IMG.puff1}" alt=""><img class="cw-rcloud b" src="${IMG.puff2}" alt=""><span class="cw-drops">${drops}</span>${splash}</div>`}
+  const drops=Array.from({length:42},()=>{const x=35.2+rnd()*10.6,l=2.2+rnd()*1.6,d=.5+rnd()*.25,dl=rnd()*.9,o=.6+rnd()*.35;return `<i style="left:${x.toFixed(1)}%;--l:${l.toFixed(1)}cqh;--d:${d.toFixed(2)}s;--dl:${dl.toFixed(2)}s;--o:${o.toFixed(2)}"></i>`}).join('');
+  const splash=Array.from({length:9},()=>{const x=35.5+rnd()*10,y=89+rnd()*4,dl=rnd()*1.1;return `<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--dl:${dl.toFixed(2)}s"></b>`}).join('');
+  const cloud=`<svg class="cw-rc" viewBox="0 0 220 104" aria-hidden="true"><defs><linearGradient id="cwRcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".6" stop-color="#d9e2ec"/><stop offset="1" stop-color="#bccad8"/></linearGradient></defs>`+
+    `<path d="M30 92C12 92 6 74 18 64C10 46 30 32 48 40C54 18 84 10 100 26C112 6 150 8 158 32C180 26 200 42 194 60C212 66 210 92 188 92Z" fill="url(#cwRcG)" stroke="#8d9bb0" stroke-width="2.6" stroke-linejoin="round"/>`+
+    `<path d="M52 52C56 44 66 42 72 46M108 36C114 28 126 28 132 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>`;
+  return `<div class="cw-rain2" aria-hidden="true">${cloud}<span class="cw-drops">${drops}</span>${splash}</div>`}
 function cwPlantFx(){const done=!!state.choice.cwPlant;return `<div class="cw-layer cw-garden${done?' watered':''}">`+cwJack('jack_garden_happy','left:50%;bottom:7%;height:42%')+cwImg(NIMG.mother_happy,'cw-mother','left:67%;bottom:7%;height:48%')+
  `<button class="cw-plant" data-act="cw-plant" aria-label="구름새에게 받은 씨앗 심기" ${done?'disabled':''}>${cwImg(done?IMG.cwFlower:IMG.jbean,'')}</button>`+
  (done?cwRainHTML():'')+
