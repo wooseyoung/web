@@ -3865,7 +3865,7 @@ function pagePigs(){const C=state.choice,inside=C.pgHide==='inside';return [
  {kind:'scene',img:'pgWoodGrove',ar:2,need:'pgEscapeWood',tx:[5,3,39],text:()=>inside?'첫째가 숨을 돌리기도 전에 늑대가 나무집 앞에 도착했어요. 늑대가 바람을 불자 창틀과 나무판이 덜컹거렸어요. “여기도 오래 버티지 못하겠어. 셋째에게 가자!”'+(C.pgEscapeWood?' <span class="res">두 번째 입김에 나무판이 흩어졌어요. 두 형제는 언덕길을 따라 과수원으로 달렸어요.</span>':''):'늑대는 첫째를 따라 숲가까지 왔어요. 둘째가 문을 붙잡고 있는 동안, 첫째는 샛길로 언덕을 넘었지요. 나무집이 덜컹거리자 둘째도 빠져나갈 틈을 찾았어요.'+(C.pgEscapeWood?' <span class="res">나무집이 무너지는 순간 둘째는 옆길로 달려 나왔어요. 언덕 위에서는 첫째가 손을 흔들고 있었어요.</span>':''),fx:()=>pgEscape(1,!inside)},
  {kind:'scene',img:'pgBrickYard',ar:2,need:'pgBrickDoor',tx:[5,3,39],text:()=>(inside?'언덕을 오르자 과수원 옆에 셋째의 벽돌집이 보였어요. 두 형제의 목소리를 들은 셋째가 문을 열었어요.':'첫째가 셋째에게 도움을 청하고 있을 때, 둘째도 언덕 위에 도착했어요. 셋째가 서둘러 문을 열었어요.')+' “형들, 어서 들어와! 이번에는 셋이 함께 지키자.”'+(C.pgBrickDoor?' <span class="res">모두 들어온 것을 확인한 셋째가 문을 닫았어요. 뒤따라오던 늑대의 발소리가 가까워졌어요.</span>':''),fx:pgBrickHome},
  {kind:'scene',img:'pgInterior',ar:2,need:'pgBolt',tx:[5,3,38],text:()=>'문을 닫자 늑대가 밖에서 문고리를 덜컥거렸어요. “빗장도 걸어야 해!” 셋째가 문 안쪽의 나무 막대를 가리켰어요. 첫째와 둘째도 곁으로 달려와 힘을 보탰지요.'+(C.pgBolt?' <span class="res">덜컥! 빗장이 걸리자 문이 단단히 잠겼어요. 삼형제는 귀를 기울이며 바깥의 소리를 들었어요.</span>':''),fx:pgBolt},
- {kind:'scene',img:'pgBrickYard',ar:2,need:'pgWord',tx:[5,3,39],text:()=>'늑대는 언덕길에서 숨을 고른 뒤, 셋째의 <span class="pgw-slot'+(C.pgWord&&C.pgWord!=='text'?' gone':'')+'">튼튼한</span> 벽돌집을 향해 있는 힘껏 바람을 불었어요. 후우우—!'+(C.pgWord==='home'?' <span class="res">바람에 날아간 “튼튼한”을 벽돌집에 꼭 붙이자, 집은 더욱 든든해졌어요. “벽돌을 꼼꼼히 쌓길 잘했어!”</span>':C.pgWord==='wolf'?' <span class="res">“튼튼한”이 붙은 늑대의 숨이 한층 거세졌어요! 벽돌집은 버텼지만, 삼형제는 다른 방법을 찾아야 했어요.</span>':C.pgWord==='text'?' <span class="res">글자는 제자리로 돌아갔어요. 나뭇잎만 흔들렸을 뿐, 벽돌집은 끄떡없었지요.</span>':''),fx:pgBrickWind},
+ {kind:'scene',img:'pgBrickYard',ar:2,need:'pgWord',tx:[5,3,39],text:()=>'늑대는 언덕길에서 숨을 고른 뒤, 셋째의 <span class="pgw-slot'+(C.pgWord&&C.pgWord!=='text'?' gone':'')+'">튼튼한</span> 벽돌집을 향해 있는 힘껏 바람을 불었어요. 후우우—!'+(C.pgWord==='home'?' <span class="res">바람에 날아간 “튼튼한”을 벽돌집에 꼭 붙이자, 집은 더욱 든든해졌어요. “벽돌을 꼼꼼히 쌓길 잘했어!”</span>':C.pgWord==='wolf'?' <span class="res">“튼튼한”이 붙은 늑대의 숨이 한층 거세졌어요! 벽돌집은 버텼지만, 삼형제는 다른 방법을 찾아야 했어요.</span>':C.pgWord==='text'?' <span class="res">나뭇잎만 흔들렸을 뿐, 벽돌집은 꿈쩍도 하지 않았어요.</span>':''),fx:pgBrickWind},
  {kind:'scene',img:'pgHearth',ar:2,need:'pgStop',tx:[5,3,39],text:()=>(C.pgWord==='home'?'“튼튼한” 벽돌집은 아무리 불어도 끄떡없었어요. 벽으로는 들어갈 수 없다는 걸 안 늑대는 꾀를 냈어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 하나뿐인 빈틈, 굴뚝으로 들어오려는 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':C.pgWord==='wolf'?'거센 바람에 창문이 덜컹거렸지만 벽돌집은 버텼어요. 숨이 찬 늑대는 다른 길을 찾았어요. 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.':'잠잠해진 줄 알았는데, 이번에는 천장에서 쿵쿵 소리가 났어요. 늑대가 지붕에 올라간 거예요! 벽난로에서 검댕이 톡 떨어졌어요.')+' 삼형제는 물이 든 솥과 굴뚝 안쪽 덮개를 바라보았어요.'+(C.pgStop==='cap'?' <span class="res">삼형제가 덮개를 밀어 닫았어요. 굴뚝 길이 막히자 늑대는 더 들어오지 못하고 지붕에서 내려갔어요.</span>':C.pgStop==='pot'?' <span class="res">삼형제는 솥에 불을 지펴 물을 펄펄 끓였어요. 굴뚝으로 미끄러져 내려오던 늑대는 그만 끓는 솥에 풍덩! 빠지고 말았어요. 그 뒤로 늑대는 다시는 나타나지 않았답니다.</span>':''),fx:pgRoof},
  {kind:'scene',img:'pgBrickYard',ar:2,need:'pgEnd',tx:[5,3,39],text:()=>'마당이 조용해지자 셋째가 창문을 조금 열었어요. 늑대는 숲으로 이어지는 길가에 풀죽어 앉아 있었어요. “배가 고팠어. 그래도 집을 무너뜨린 건 내 잘못이야.” 삼형제는 서로를 바라보았어요.'+(C.pgEnd==='soup'?' <span class="res">“다시는 우리를 위협하지 않고, 망가뜨린 집을 고쳐 준다면 수프를 나눠 줄게.” 늑대는 고개를 끄덕였어요.</span>':C.pgEnd==='lock'?' <span class="res">“오늘은 돌아가 줘. 우리는 아직 무서워.” 삼형제는 창문을 닫았어요. 늑대는 사과하고 숲길로 돌아갔어요.</span>':''),fx:pgAfter},
  {kind:'scene',img:'pgBrickYard',ar:2,tx:[5,3,39],text:()=>C.pgEnd==='soup'?'며칠 뒤, 늑대는 약속대로 짚과 나무를 모아 두 형제의 집을 고쳐 주었어요. 일을 마친 뒤에는 벽돌집 마당에서 따뜻한 수프를 나누었지요. 삼형제는 서로 돕는 새 이웃을 얻게 되었답니다.':'늑대가 떠난 뒤 삼형제는 함께 무너진 집들을 고쳤어요. 첫째와 둘째는 셋째에게 튼튼하게 짓는 법을 배웠지요. 각자의 집이 완성될 때까지 세 형제는 벽돌집에서 서로를 돌보며 지냈답니다.',fx:pgEnding},
@@ -4160,7 +4160,7 @@ JACT['pgh-lift']=function(a,ill){
 };
 })();
 </script>
-<style id="pgw-css">.pgw-slot{display:inline-block;font-weight:800;color:#7b4f1d;transition:color .3s}
+<style id="pgw-css">.pgw-slot{display:inline;font-weight:inherit;color:inherit}
 .pgw-slot.gone{color:transparent;border-bottom:.2em dashed rgba(123,79,29,.45);line-height:1.05}
 .pgw-fly{position:fixed;z-index:95;font-weight:800;color:#7b4f1d;white-space:nowrap;pointer-events:none;transform-origin:30% 60%;text-shadow:0 1px 0 #fff8e8}
 .pgw-fly.landed{pointer-events:auto;cursor:grab;touch-action:none;transform:rotate(-3deg) scale(1.45);background:rgba(255,248,226,.92);padding:.05em .35em;border-radius:.3em;box-shadow:0 .25em .6em rgba(60,40,15,.28);margin:-.05em -.35em;animation:pgwCue 1.8s ease-in-out infinite}
@@ -4187,58 +4187,12 @@ JACT['pgh-lift']=function(a,ill){
 @media(prefers-reduced-motion:reduce){.pgw-card{animation:none}}
 </style>
 <script id="pgw-js">(function(){
-Object.assign(SKIPN,{ghEnter:'yes',ghWater:'yes',ghBloom:'yes',ghShare:'yes',pgBuild:'yes',pgWoodBuild:'yes',pgBrickBuild:'yes',pgEscapeStraw:'yes',pgHide:'inside',pgEscapeWood:'yes',pgBrickDoor:'yes',pgBolt:'yes',pgWord:'home',pgStop:'cap',pgEnd:'soup'});
+Object.assign(SKIPN,{ghEnter:'yes',ghWater:'yes',ghBloom:'yes',ghShare:'yes',pgBuild:'yes',pgWoodBuild:'yes',pgBrickBuild:'yes',pgEscapeStraw:'yes',pgHide:'inside',pgEscapeWood:'yes',pgBrickDoor:'yes',pgBolt:'yes',pgWord:'text',pgStop:'cap',pgEnd:'soup'});
+/* 벽돌집에 바람 불기: 늑대를 누르면 바람이 불고, 벽돌집은 끄떡없이 버텨요 (글자가 날아가지 않아요) */
 const blow0=JACT['pg-blow'];
-const sign=cls=>{const s=document.createElement('span');s.className='pgw-sign '+cls;s.textContent='튼튼한';return s};
-let card=null;
-function killCard(){ if(card){ card.remove(); card=null } }
-new MutationObserver(()=>{ if(card&&!card._ill.isConnected) killCard() }).observe(book,{childList:true});
-new MutationObserver(()=>{ if(reader.hidden) killCard() }).observe(reader,{attributes:true,attributeFilter:['hidden']});
-function stick(ill,sc,v){
-  if(v==='home'){ const home=sc.querySelector('.pg-focus-home'); (home?home.parentElement:sc).appendChild(sign('pgw-sign-home')); sc.classList.add('pgw-glow'); try{miniDing(.25)}catch(e){}
-    pgSetHint(ill,'“튼튼한” 글자를 붙이자 벽돌집이 더 든든해졌어요!') }
-  else { const w=sc.querySelector('.pg-wolf-blow'); w.appendChild(sign('pgw-sign-wolf')); sc.classList.add('pgw-wolf');
-    pgSetHint(ill,'앗! 늑대의 숨이 더 거세졌어요!');
-    [0,900].forEach(d=>pgLater(ill,()=>{sc.classList.remove('gust');void sc.offsetWidth;sc.classList.add('gust');try{windPuff()}catch(e){}},d+300)) }
-  pgDone('pgWord',v,ill,v==='home'?2200:3000);
-}
-function rest(ill){const r=ill.getBoundingClientRect();return [r.left+r.width*.40,r.top+r.height*.80]}
-function spawn(ill){
-  const sc=ill.querySelector('.pg-strong-house'); const slot=book.querySelector(':scope > .spread .storytext .pgw-slot');
-  if(!sc||!slot||ill._pgw||state.choice.pgWord) return; ill._pgw=1;
-  const sr=slot.getBoundingClientRect(), cs=getComputedStyle(slot);
-  const c=document.createElement('div'); c.className='pgw-fly'; c.textContent='튼튼한'; c.setAttribute('role','button'); c.setAttribute('aria-label','글자 “튼튼한” (끌어서 붙이기)'); c._ill=ill;
-  c.style.cssText=`left:${sr.left}px;top:${sr.top}px;font-family:${cs.fontFamily};font-size:${cs.fontSize};line-height:${sr.height}px`;
-  document.body.appendChild(c); card=c; slot.classList.add('gone');
-  const [rx,ry]=rest(ill); const dx=rx-sr.left, dy=ry-sr.top;
-  const an=c.animate([
-    {transform:'translate(0,0) rotate(0) scale(1)'},
-    {transform:`translate(${dx*.15}px,${dy*.18}px) rotate(-18deg) scale(1.15)`,offset:.2},
-    {transform:`translate(${dx*.45}px,${dy*.45}px) rotate(14deg) scale(1.3)`,offset:.5},
-    {transform:`translate(${dx*.8}px,${dy*.8}px) rotate(-8deg) scale(1.4)`,offset:.78},
-    {transform:`translate(${dx}px,${dy}px) rotate(-3deg) scale(1.45)`}
-  ],{duration:reduced?1:1700,easing:'ease-in-out',fill:'forwards'});
-  an.onfinish=()=>{ an.cancel(); c.style.left=(rx)+'px'; c.style.top=(ry)+'px'; c.classList.add('landed'); pgSetHint(ill,'바람에 날아간 글자예요. 집, 늑대, 원래 자리 중 어디에 붙여 줄까요?') };
-  c.addEventListener('pointerdown',ev=>{
-    if(!c.classList.contains('landed')||ill._pgwDone) return; ev.preventDefault(); ev.stopPropagation();
-    const r=c.getBoundingClientRect(), ox=ev.clientX-r.left, oy=ev.clientY-r.top, L0=c.style.left, T0=c.style.top; c.classList.add('held');
-    const mv=e=>{ c.style.left=(e.clientX-ox)+'px'; c.style.top=(e.clientY-oy)+'px' };
-    const up=e=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); c.classList.remove('held');
-      const gr=c.getBoundingClientRect(), x=gr.left+gr.width/2, y=gr.top+gr.height/2;
-      const inside=(el,pad)=>{ if(!el) return false; const q=el.getBoundingClientRect(); const px=q.width*pad, py=q.height*pad; return x>q.left-px&&x<q.right+px&&y>q.top-py&&y<q.bottom+py };
-      const txt=book.querySelector(':scope > .spread .storytext'), home=sc.querySelector('.pg-focus-home'), wolf=sc.querySelector('.pg-wolf-blow');
-      const v=inside(txt,.02)?'text':inside(home,.05)?'home':inside(wolf,.1)?'wolf':null;
-      if(!v){ c.style.transition='left .35s ease,top .35s ease'; c.style.left=L0; c.style.top=T0; setTimeout(()=>c.style.transition='',380); pgSetHint(ill,'집이나 늑대, 또는 글자가 있던 자리에 놓아 보세요.'); return }
-      ill._pgwDone=1;
-      if(v==='text'){ const s2=book.querySelector(':scope > .spread .storytext .pgw-slot'); const q=s2.getBoundingClientRect(); c.classList.add('home');
-        c.style.transition='left .45s ease,top .45s ease,transform .45s ease'; c.style.left=q.left+'px'; c.style.top=q.top+'px';
-        setTimeout(()=>{ killCard(); s2.classList.remove('gone'); try{miniDing(.12)}catch(e){} pgSetHint(ill,'글자가 제자리로 돌아갔어요.'); pgDone('pgWord','text',ill,700) },470); return }
-      killCard(); stick(ill,sc,v) };
-    addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up);
-  });
-}
 JACT['pg-blow']=function(a,ill){ const sc=ill.querySelector('.pg-strong-house');
-  blow0.call(this,a,ill); if(sc&&!state.choice.pgWord&&!ill._pgw){ pgLater(ill,()=>spawn(ill),450) } };
+  blow0.call(this,a,ill);
+  if(sc&&!state.choice.pgWord&&!ill._pgw){ ill._pgw=1; pgDone('pgWord','text',ill,1500) } };
 })();
 </script>
 
@@ -5440,9 +5394,9 @@ if(typeof closeBook==='function'){
    둘 중(셋 중) 하나를 고르는 장에는 '랜덤으로 고르기'
    ========================================================= */
 const MB_OPTS={path:['candy','home'],act:['bread','side'],clue:['bell','map'],cross:['boat','bridge'],loot:['harp','hen'],cwPath:['cloud','castle'],jrPath:['greenhouse','treasure'],
-  pgHide:['back','inside'],pgWord:['home','text','wolf'],pgStop:['cap','pot'],pgEnd:['lock','soup']};
-const MB_ONE={win:'open'};   // 나머지 하나뿐인 일은 'yes'
-const MB_DIRECT={clue:1,pgWord:1};   // 끌거나 여러 번 눌러야 고르는 장: 고른 장면으로 바로 바꿔요
+  pgHide:['back','inside'],pgStop:['cap','pot'],pgEnd:['lock','soup']};
+const MB_ONE={win:'open',pgWord:'text'};   // 나머지 하나뿐인 일은 'yes'
+const MB_DIRECT={clue:1};   // 끌거나 여러 번 눌러야 고르는 장: 고른 장면으로 바로 바꿔요
 const DICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/></svg>';
 const SKIPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg>';
 function pageHelp(sp,p){
@@ -5841,7 +5795,7 @@ scan(document.body);
 <script id="read-only">
 /* 책 더미에서 꺼낸 남의 책: 그 사람이 고른 길 그대로, 넘기면서 읽기만 해요 (고르거나 바꿀 수 없어요) */
 (function(){
-  const OPTS={path:'candy',act:'bread',clue:'bell',cross:'boat',loot:'hen',cwPath:'castle',jrPath:'treasure',pgHide:'back',pgWord:'home',pgStop:'cap',pgEnd:'lock',win:'open'};
+  const OPTS={path:'candy',act:'bread',clue:'bell',cross:'boat',loot:'hen',cwPath:'castle',jrPath:'treasure',pgHide:'back',pgWord:'text',pgStop:'cap',pgEnd:'lock',win:'open'};
   const isRO=()=>document.documentElement.classList.contains('read-only');
   /* 올린 뒤에 새 장면이 생겼으면 그 장은 정해 둔 쪽으로 채워 끝까지 넘어가게 해요 */
   window.__readOnly=function(id,ch){
