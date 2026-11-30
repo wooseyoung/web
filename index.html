@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>나만의 동화 — 숫자를 골라 주세요</title>
+<title>동화 만들기 — 숫자를 골라 주세요</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -34,8 +34,9 @@ svg{display:block}
 /* ---------- top bar ---------- */
 .chrome{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) clamp(14px,3vw,32px) 14px;pointer-events:none;transition:color .6s}
 .chrome>*{pointer-events:auto}
-.brand{display:flex;flex-direction:column;gap:3px;line-height:1}
+.brand{display:flex;flex-direction:column;gap:6px;line-height:1}
 .brand b{font-size:15px;font-weight:700}
+.brand small{font-size:12.5px;color:#7a7ea3;line-height:1.45;word-break:keep-all}
 .tools{display:flex;align-items:center;gap:8px}
 .switch{display:flex;padding:3px;border-radius:999px;background:#fff;border:1px solid rgba(21,24,58,.12)}
 .switch button{font-size:12.5px;padding:6px 13px;border-radius:999px;transition:background .25s,color .25s}
@@ -45,11 +46,7 @@ svg{display:block}
 .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,56px);padding:80px 16px 56px;background:var(--paper)}
 .intro-copy{text-align:center;position:relative}
 .kicker{font-size:11px;color:#7c80a8;letter-spacing:.26em}
-.about{display:inline-flex;align-items:center;gap:.7em;flex-wrap:wrap;justify-content:center;padding:.5em 1.1em;border:1px solid rgba(21,24,58,.14);border-radius:999px;font-size:clamp(12.5px,1.1vw,14px);color:#5d6187;transition:opacity .4s}
-.about b{color:var(--ink);font-weight:700}
-.about span::before{content:"";display:inline-block;width:1px;height:.9em;background:rgba(21,24,58,.2);margin-right:.7em;vertical-align:-.1em}
-.intro.picking .about{opacity:0}
-.intro h1{margin-top:14px;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em;transition:opacity .4s}
+.intro h1{margin-top:0;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.01em;transition:opacity .4s}
 .intro .sub{margin-top:10px;font-size:clamp(14px,1.4vw,16px);color:#5d6187;transition:opacity .4s}
 .pick-msg{position:absolute;left:50%;bottom:0;transform:translate(-50%,8px);white-space:nowrap;font-size:clamp(16px,1.8vw,20px);color:var(--cobalt);opacity:0;transition:opacity .2s,transform .2s}
 .intro.picking h1,.intro.picking .sub{opacity:0}
@@ -78,7 +75,7 @@ svg{display:block}
 .intro.picking .num.chosen::before{width:60%}
 @keyframes chosen{0%{transform:translateY(-16px) scale(1)}30%{transform:translateY(-26px) scale(1.14)}100%{transform:translateY(-12px) scale(1.06)}}
 
-@media (max-width:720px){.about{flex-direction:column;gap:.25em;border:0;padding:0}.about b{font-size:1.15em}.about span::before{display:none}.digit{font-size:clamp(120px,36vw,220px)}.nums{gap:clamp(12px,6vw,32px)}.num{padding:0}}
+@media (max-width:720px){.brand small{font-size:11.5px;max-width:52vw}.digit{font-size:clamp(120px,36vw,220px)}.nums{gap:clamp(12px,6vw,32px)}.num{padding:0}}
 
 /* ---------- 디자인 1 : 책장 ---------- */
 .shelf{background:#fff}
@@ -197,7 +194,7 @@ svg{display:block}
 <body data-scene="intro">
 
 <header class="chrome">
-  <div class="brand"><b>나만의 동화</b></div>
+  <div class="brand"><b>동화 만들기</b><small>길을 골라 읽고, 다 읽으면 내 책으로 꾸미는 동화책</small></div>
   <div class="tools">
     <div class="switch" role="group" aria-label="책 고르는 방법">
       <button type="button" data-scene="intro">1·2·3</button><button type="button" data-scene="shelf">모두가 쓴 책</button>
@@ -208,7 +205,6 @@ svg{display:block}
 <!-- 처음 화면 : 1 · 2 · 3 -->
 <section class="view intro on" id="intro" aria-label="숫자 고르기">
   <div class="intro-copy">
-    <p class="about"><b>나만의 동화</b><span>길을 골라 읽고, 다 읽으면 내 책으로 꾸미는 동화책</span></p>
     <h1>숫자 하나를 골라 주세요</h1>
     <p class="sub">숫자마다 다른 동화가 숨어 있어요.</p>
     <p class="pick-msg" id="pickMsg"></p>
