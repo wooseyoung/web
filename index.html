@@ -10,15 +10,12 @@
 function set(){document.documentElement.setAttribute('data-theme',pick())}set();window.__theme={K:K,pick:pick,set:set};
 try{addEventListener('storage',function(e){if(e.key===K)set()});mq.addEventListener('change',set)}catch(e){}})();</script>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --serif:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;   /* 본문 글꼴: 각지지 않은 고딕(프리텐다드) */
-  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --u:1;
   --ink:#15183a;
   --cobalt:#2b3ee6;
@@ -34,7 +31,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-f
 body[data-scene=shelf]{background:var(--lav)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 svg{display:block}
-.mono{font-family:var(--mono);letter-spacing:.08em}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.08em}   /* 작은 글씨도 본문과 같은 프리텐다드, 중간 굵기 */
 .view{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
 .view.on{opacity:1;visibility:visible;transition:opacity .7s ease}
 
