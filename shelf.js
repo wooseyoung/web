@@ -21,16 +21,18 @@ window.ModuShelf = (() => {
 
   const STORIES = ['hansel', 'jack', 'pigs'];
   const COLOR = /^#[0-9a-fA-F]{6}$/;
+  const COVER = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;   /* 앞표지 작은 그림 */
   const valid = b => !!b && typeof b.title === 'string' && b.title.length > 0 && b.title.length <= 16
     && typeof b.author === 'string' && b.author.length <= 10
     && COLOR.test(b.color || '') && STORIES.includes(b.story) && clean(b.title) && clean(b.author)
-    && (!b.drawing || (typeof b.drawing === 'string' && b.drawing.length <= 60000));
+    && (!b.drawing || (typeof b.drawing === 'string' && b.drawing.length <= 60000))
+    && (!b.cover || (typeof b.cover === 'string' && b.cover.length <= 120000 && COVER.test(b.cover)));
 
   function fromDoc(doc) {
     const f = doc.fields || {};
     const v = k => f[k] ? (f[k].stringValue ?? f[k].timestampValue ?? '') : '';
     return { id: String(doc.name || '').split('/').pop(), title: v('title'), author: v('author'),
-      color: v('color'), story: v('story'), path: v('path') || '{}', drawing: v('drawing'), created: v('created') };
+      color: v('color'), story: v('story'), path: v('path') || '{}', drawing: v('drawing'), cover: v('cover'), created: v('created') };
   }
 
   /* 최근에 꽂힌 책부터 n권 */
@@ -58,6 +60,7 @@ window.ModuShelf = (() => {
     const body = { fields: { title: s(b.title), author: s(b.author || ''), color: s(b.color), story: s(b.story),
       path: s(b.path || '{}'), created: { timestampValue: new Date().toISOString() } } };
     if (b.drawing) body.fields.drawing = s(b.drawing);   /* 표지에 그린 그림 (없으면 안 보내요) */
+    if (b.cover && COVER.test(b.cover)) body.fields.cover = s(b.cover);   /* 꾸민 앞표지 작은 그림 */
     const r = await fetch(`${base()}/books?${key()}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error('shelf add ' + r.status);
     return fromDoc(await r.json());

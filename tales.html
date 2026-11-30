@@ -642,6 +642,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fin .crbtns button:hover,.fin .crbtns button:focus-visible{color:#5a3d26;border-bottom-color:#c9a46a;outline:none}
 .fin .credits{top:10%!important}
 .fin .finart{position:absolute;inset:0;display:grid;place-items:center}
+.fin.shared-cover .finart>:not(.fin-cover){display:none!important}
+.fin .fin-cover{width:58%;height:auto;border-radius:.2em .6em .6em .2em;box-shadow:0 1.4em 2.2em -1em rgba(60,40,20,.45),0 .2em .5em rgba(60,40,20,.18);animation:finin 1s ease .3s both}
 .fin .finpic{display:block;width:64%;aspect-ratio:1.18;background-size:225% auto;background-position:4% 46%;background-repeat:no-repeat;
   filter:grayscale(1) sepia(.45) contrast(1.08) brightness(1.04);opacity:0;animation:finin 1.6s ease .3s forwards;
   -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mix-blend-mode:multiply}
@@ -4983,6 +4985,10 @@ function decorate(sp){
   syncCredits(sp);
   const go=()=>closeToCover(sp);
   const cta=sp.querySelector('.mb-cta'); if(cta) cta.addEventListener('click',go);
+  if(shared){
+    sp.classList.add('shared-cover');
+    coverCanvas('f',M,2,400,400,400/36).then(cv=>{const art=sp.querySelector('.page.L .finart');if(!art) return;cv.className='fin-cover';cv.setAttribute('role','img');cv.setAttribute('aria-label',`${M.t} 표지`);art.appendChild(cv)}).catch(e=>console.warn('shared cover',e));
+  }
   const link=crin.querySelector('.mb-link'); if(link) link.addEventListener('click',go);
 }
 function syncCredits(sp){
@@ -5560,6 +5566,10 @@ async function paintStickers(cv,list){
 async function faceCanvas(ui,k,M,S){
   const src=ui.fc.querySelector(k==='f'?'.face.front':'.face.back'),W=src.offsetWidth,H=src.offsetHeight;
   const em=parseFloat(getComputedStyle(book).fontSize)||16;
+  return coverCanvas(k,M,S,W,H,em);
+}
+/* 표지 한 면을 그림(캔버스)으로: 화면에 책이 없어도 크기를 정해서 그려요 */
+async function coverCanvas(k,M,S,W,H,em){
   const box=document.createElement('div');
   box.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;font-size:${em}px;opacity:0;pointer-events:none;z-index:-1;--bg:${M.c};--fg:${inkFor(M.c)};--mbm:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--font)`;
   box.innerHTML=k==='f'?frontHTML(M):backHTML(M);
@@ -5751,12 +5761,13 @@ async function postBook(sp,btn){
   const lab=btn.querySelector('span');
   btn.disabled=true;btn.classList.add('busy');lab.textContent='꽂는 중…';
   try{
-    const drawing=packDrawing(M);let lite=false;
-    try{await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing})}
+    const drawing=packDrawing(M);let lite=false,cover='';
+    try{const cv=await coverCanvas('f',M,1,360,360,10),c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;const x=c2.getContext('2d');x.fillStyle=color;x.fillRect(0,0,c2.width,c2.height);x.drawImage(cv,0,0);cover=c2.toDataURL('image/jpeg',.82);if(cover.length>120000) cover=''}catch(e){cover=''}
+    try{await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing,cover})}
     catch(e1){
-      /* 저장소 규칙이 꾸민 그림(drawing)을 아직 받지 않으면: 그림은 빼고 책만이라도 꽂아요 */
-      if(!drawing) throw e1;console.warn('shelf add (그림 포함) 실패, 그림 없이 다시',e1);
-      await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:''});lite=true;
+      /* 저장소 규칙이 꾸민 그림을 아직 받지 않으면: 그림은 빼고 책만이라도 꽂아요 */
+      if(!drawing&&!cover) throw e1;console.warn('shelf add (그림 포함) 실패, 그림 없이 다시',e1);
+      await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:'',cover:''});lite=true;
     }
     M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책장에 꽂았어요';
     say(lite?'책장에 꽂았어요! (꾸민 그림은 빠졌어요)':'‘모두가 쓴 책’에 꽂았어요!');

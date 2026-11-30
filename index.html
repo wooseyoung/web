@@ -147,6 +147,8 @@ svg{display:block}
 .rv-front::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.1) 2.5%,rgba(0,0,0,0) 6%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.14));pointer-events:none}
 .rv-front>*{position:relative}
 .cv-no{font-size:calc(var(--H) * .028px);letter-spacing:.14em;opacity:.8}
+.cv-img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.rv-front:has(.cv-img)::before{z-index:1}
 .cv-title{margin-top:calc(var(--H) * .085px);font-size:calc(var(--H) * .08px);line-height:1.24;font-weight:700;word-break:keep-all}
 .cv-rule{display:block;width:calc(var(--H) * .09px);height:2px;background:currentColor;opacity:.6;margin-top:calc(var(--H) * .05px)}
 .cv-icon{margin-top:auto;align-self:flex-end;width:calc(var(--H) * .24px);height:calc(var(--H) * .24px);opacity:.92}
@@ -467,7 +469,9 @@ function fill(b,mode){
   rvBook.style.setProperty('--bg',c.bg); rvBook.style.setProperty('--fg',c.fg);
   rvSpine.className='rv-spine shelf';
   rvSpine.innerHTML=`<span class="sp-no mono"></span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
-  $('#rvFront').innerHTML=b.shared
+  $('#rvFront').innerHTML=b.shared&&b.cover
+    ?`<img class="cv-img" src="${b.cover}" alt="${esc(b.title)} 표지">`
+    :b.shared
     ?`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
   $('#rvPage').innerHTML=`<p class="pg-no mono"></p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
@@ -633,7 +637,8 @@ const hashOf=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.im
 function sharedBook(d){
   const r=seeded(hashOf(d.id)), ink=inkOf(d.color), base=REAL[d.story], t=new Date(d.created);
   const when=isNaN(t)?'':` · ${t.getMonth()+1}월 ${t.getDate()}일`;
-  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,
+  const cover=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.cover||'')?d.cover:'';
+  return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,cover,
     desc:`‘${base.title}’${when}`,
     i:BOOKS.length,sh:{bg:d.color,fg:ink},
     w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length)};
