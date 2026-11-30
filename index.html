@@ -67,7 +67,7 @@ svg{display:block}
 .nums:hover .num:not(:hover) .digit{opacity:.25}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
 .intro-foot{margin-top:clamp(24px,7vh,72px);font-size:13.5px;color:#8a8eb3;text-align:center;line-height:1.7;word-break:keep-all}
-.intro-foot button{color:var(--ink);font-weight:700;padding:0 1px;transition:opacity .2s}
+.intro-foot button{color:var(--ink);font-weight:500;padding:0 1px;transition:opacity .2s}
 .intro-foot button:hover{opacity:.6}
 .num.gone .digit{visibility:hidden}
 .intro.picking .num{pointer-events:none}
@@ -205,7 +205,7 @@ svg{display:block}
 <body data-scene="intro">
 
 <header class="chrome">
-  <div class="brand"><b>동화 만들기</b><small>골라 읽고, 내 책으로 꾸미는 동화</small></div>
+  <div class="brand"><b>동화 만들기</b><small>직접 동화를 만들어요</small></div>
   <div class="tools">
     <div class="switch" role="group" aria-label="책 고르는 방법">
       <button type="button" data-scene="intro">책 만들기</button><button type="button" data-scene="shelf">만든 책 읽기</button>
@@ -225,7 +225,7 @@ svg{display:block}
     <button type="button" class="num" data-n="2" style="--k:1" aria-label="2번"><span class="digit">2</span></button>
     <button type="button" class="num" data-n="3" style="--k:2" aria-label="3번"><span class="digit">3</span></button>
   </div>
-  <p class="intro-foot"><button type="button" data-go="shelf">모두가 쓴 책</button>에서 다른 사람들이 만든 동화 보기</p>
+  <p class="intro-foot"><button type="button" data-go="shelf">다른 사람들이 만든 동화 보기</button></p>
 </section>
 
 <!-- 디자인 1 : 책장 -->
