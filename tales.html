@@ -4696,7 +4696,7 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-edge-t{top:calc(.35em - var(--D) / 2);transform:rotateX(90deg)}
 .mb-edge-b{top:calc(100% - .35em - var(--D) / 2);transform:rotateX(-90deg)}
 .book.mb-studio{perspective:2200px;perspective-origin:75% 50%}
-.book.closed.mb-studio{transform:translateX(calc(-25% - var(--mbShift,0px)))}
+.book.closed.mb-studio{transform:translateY(calc(0px - var(--mbShiftY,0px))) scale(var(--mbScale,1)) translateX(calc(-25% - var(--mbShift,0px)))}
 .book.mb-studio::before{opacity:0;transition:opacity .35s}
 .mb-ground{position:absolute;left:53%;width:44%;bottom:-7%;height:9%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(20,20,60,.24),rgba(20,20,60,0));opacity:0;transition:opacity .6s}
 .book.mb-studio .mb-ground{opacity:1}
@@ -4809,6 +4809,35 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 .credits .crbtns .mb-link{font-weight:700;color:#6b4122}
 @media (prefers-reduced-motion:reduce){.fin .mb-cta{animation:none;opacity:1}}
 
+.mb-panel.mb-sheet{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* ---- 도장 ---- */
+.mb-stp{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.mb-flip.mb-stamping[data-face="f"] .mb-stp[data-face="f"],.mb-flip.mb-stamping[data-face="s"] .mb-stp[data-face="s"],.mb-flip.mb-stamping[data-face="b"] .mb-stp[data-face="b"]{pointer-events:auto;cursor:pointer}
+.mb-sp{position:absolute;translate:-50% -50%;height:auto;pointer-events:none;opacity:.94}
+.mb-sp.light{opacity:.92}
+.mb-stp-ghost{position:absolute;translate:-50% -50%;pointer-events:none;background:var(--stink,#2f5fbf);opacity:.28;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.mb-stamper{position:absolute;display:block;pointer-events:none;z-index:3;border-radius:12%;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(225,236,246,.35) 45%,rgba(255,255,255,.55));box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 -.5em 1em rgba(150,175,200,.35),0 .8em 1.4em rgba(20,30,50,.28);backdrop-filter:blur(1px)}
+.mb-stamper i{position:absolute;inset:9%;background:var(--stink,#2f5fbf);opacity:.5;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:scaleX(-1)}
+.mb-raster .mb-stp{display:none}
+.mb-tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em}
+.mb-tool{display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.75em .2em .65em;border:1px solid rgba(21,24,58,.25);border-radius:6px;background:#fff;color:var(--ink);font-family:var(--mbm);font-size:.72em;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mb-tool svg{width:1.6em;height:1.6em}
+.mb-tool:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mb-tool:focus-visible{outline:2px solid #2b3ee6;outline-offset:2px}
+.mb-stptools{display:none;flex-direction:column;gap:.85em}
+.mb-panel.mb-stamping .mb-normal{display:none}
+.mb-panel.mb-stamping .mb-stptools{display:flex}
+.mb-stps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em}
+.mb-stps button{position:relative;min-width:0;aspect-ratio:1;padding:0;border:1px solid rgba(21,24,58,.14);border-radius:6px;background:#fbf8f1;cursor:pointer;transition:border-color .15s,transform .15s}
+.mb-stps button i{position:absolute;inset:12%;background:var(--stink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.mb-stps button:hover{transform:translateY(-1px);border-color:rgba(21,24,58,.4)}
+.mb-stps button[aria-pressed="true"]{border-color:#15183a;box-shadow:0 0 0 1.5px #15183a}
+.mb-stptools[style*="#fbf6ea"] .mb-stps button{background:#6f6a62}
+.mb-inks{display:flex;flex-wrap:wrap;gap:.5em}
+.mb-inks button{width:1.5em;height:1.5em;border-radius:50%;border:0;padding:0;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(21,24,58,.22);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mb-inks button:hover{transform:scale(1.12)}
+.mb-inks button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(21,24,58,.22),0 0 0 2px #fff,0 0 0 3.5px #15183a}
+.mb-stp-size{width:100%}
 /* ---- 스티커 ---- */
 .mb-stk{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .mb-flip.mb-sticking .mb-sk{--stp:.9em}
@@ -4881,7 +4910,7 @@ function paintStrokes(x,strokes,W,H,wRef){
 /* 책 더미에 올릴 때: 너무 크면 점을 솎아서 줄여요 */
 function packDrawing(M){
   const S=M.strokes;let st={};FACES.forEach(k=>{const v=((S&&S[k])||[]).filter(s=>s.p&&s.p.length>=2);if(v.length) st[k]=v});
-  const extra={...(M.m&&M.m!=='story'?{m:M.m}:{}),...(M.k&&M.k.length?{k:M.k}:{})};
+  const extra={...(M.m&&M.m!=='story'?{m:M.m}:{}),...(M.k&&M.k.length?{k:M.k}:{}),...(M.p&&M.p.length?{p:M.p}:{})};
   const pack=()=>JSON.stringify({...st,...extra});
   let out=pack();
   for(let n=0;n<6&&out.length>DRAW_MAX;n++){for(const k in st) st[k]=st[k].map(s=>({c:s.c,w:s.w,p:s.p.filter((v,i)=>(i>>1)%2===0||i>=s.p.length-2)}));out=pack()}
@@ -4913,6 +4942,32 @@ const clampN=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.roun
 function normStk(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STICK_BY[o.i]&&FACES.includes(o.f)).slice(0,STK_MAX)
   .map(o=>stkTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0)}))}
 function stkOf(str){try{const v=JSON.parse(str||'{}');return normStk(v&&v.k)}catch(e){return []}}
+const STAMPS=[["h-hansel", "hansel", "헨젤", "img/stp-h-hansel.webp", 1.0], ["h-gretel", "hansel", "그레텔", "img/stp-h-gretel.webp", 1.0], ["h-witch", "hansel", "마녀", "img/stp-h-witch.webp", 1.2381], ["h-bird", "hansel", "파랑새", "img/stp-h-bird.webp", 1.2381], ["h-lolli", "hansel", "막대사탕", "img/stp-h-lolli.webp", 1.0764], ["h-key", "hansel", "열쇠", "img/stp-h-key.webp", 0.3977], ["j-jack", "jack", "잭", "img/stp-j-jack.webp", 1.0], ["j-giant", "jack", "거인", "img/stp-j-giant.webp", 1.0], ["j-hen", "jack", "암탉", "img/stp-j-hen.webp", 1.2381], ["j-harp", "jack", "하프", "img/stp-j-harp.webp", 1.2381], ["j-egg", "jack", "황금알", "img/stp-j-egg.webp", 1.2941], ["j-bean", "jack", "콩", "img/stp-j-bean.webp", 0.8727], ["p-pig1", "pigs", "첫째", "img/stp-p-pig1.webp", 1.0], ["p-pig2", "pigs", "둘째", "img/stp-p-pig2.webp", 1.0], ["p-pig3", "pigs", "셋째", "img/stp-p-pig3.webp", 1.0], ["p-wolf", "pigs", "늑대", "img/stp-p-wolf.webp", 1.2381], ["p-house", "pigs", "벽돌집", "img/stp-p-house.webp", 1.2381], ["p-pot", "pigs", "냄비", "img/stp-p-pot.webp", 0.4955], ["c-good", "all", "참 잘했어요", "img/stp-c-good.webp", 1.0], ["c-end", "all", "끝", "img/stp-c-end.webp", 1.0], ["c-mine", "all", "나만의 동화", "img/stp-c-mine.webp", 0.5264], ["c-heart", "all", "하트", "img/stp-c-heart.webp", 0.9045]];
+const STAMP_BY={};STAMPS.forEach(([i,st,l,src,ar])=>STAMP_BY[i]={st,l,src,ar});
+const INKS=[['#2f5fbf','파랑'],['#c9403a','빨강'],['#2f7d4f','초록'],['#6a4bb0','보라'],['#3a2a22','검정'],['#fbf6ea','흰색']];
+const STP_MAX=40;
+let stpUid=0;
+const stpTag=o=>{Object.defineProperty(o,'u',{value:++stpUid,enumerable:false,writable:true});return o};
+const okInk=c=>INKS.some(([h])=>h===c);
+/* 도장: {i:종류, f:면, x·y:가운데(0~1000), s:면 너비에 대한 크기(0~1000), r:기울기, c:잉크 색, n:잉크 얼룩 모양} */
+function normStp(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STAMP_BY[o.i]&&FACES.includes(o.f)).slice(0,STP_MAX)
+  .map(o=>stpTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0),c:okInk(o.c)?o.c:INKS[0][0],n:clampN(o.n,1,999999,7)}))}
+function stpOf(str){try{const v=JSON.parse(str||'{}');return normStp(v&&v.p)}catch(e){return []}}
+function seeded(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* 도장 모양에 잉크를 묻혀요: 한쪽은 조금 옅고, 잉크가 덜 묻은 자국이 군데군데 */
+function inkify(im,o,W){
+  W=Math.max(8,Math.round(W));const H=Math.max(8,Math.round(W*im.naturalHeight/im.naturalWidth));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.drawImage(im,0,0,W,H);x.globalCompositeOperation='source-in';x.fillStyle=o.c;x.fillRect(0,0,W,H);
+  const R=seeded(o.n*7919+13);x.globalCompositeOperation='destination-out';
+  const a=R()*Math.PI*2,cx=W/2,cy=H/2,L=Math.max(W,H)*.6;
+  const g=x.createLinearGradient(cx-Math.cos(a)*L,cy-Math.sin(a)*L,cx+Math.cos(a)*L,cy+Math.sin(a)*L);
+  g.addColorStop(0,`rgba(0,0,0,${.28+R()*.22})`);g.addColorStop(.5,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let k=0;k<6;k++){x.fillStyle=`rgba(0,0,0,${.1+R()*.16})`;x.beginPath();x.ellipse(R()*W,R()*H,W*(.05+R()*.1),H*(.03+R()*.07),R()*3,0,7);x.fill()}
+  const u=W/400,n=Math.round(W*H/(150*u*u));
+  for(let k=0;k<n;k++){x.fillStyle=`rgba(0,0,0,${.25+R()*.6})`;x.beginPath();x.arc(R()*W,R()*H,(.4+R()*1.3)*u,0,7);x.fill()}
+  return c;
+}
 const okStroke=s=>s&&Array.isArray(s.p)&&(s.c==='e'||/^#[0-9a-f]{6}$/i.test(s.c));
 function unpackDrawing(str){let v;try{v=JSON.parse(str||'[]')}catch(e){v=[]}const o=normStrokes(v);FACES.forEach(k=>o[k]=o[k].filter(okStroke));return o}
 const strokeCount=S=>FACES.reduce((n,k)=>n+S[k].length,0);
@@ -4934,7 +4989,7 @@ function decorate(sp){
   const shared=sharedNow();
   const d=shared?{t:shared.title,a:shared.author,c:shared.color,m:markOf(shared.drawing),s:unpackDrawing(shared.drawing)}:load(id);
   const c=okColor(d.c)?d.c:(TALE_COL[id]||MB_COLORS[0]);
-  const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),hist:[],posted:null,ui:null,closed:false};
+  const M=sp._mb={id,shared,t:d.t||'',a:d.a||'',c:c.toLowerCase(),m:MARKS.some(([k])=>k===d.m)?d.m:'story',strokes:normStrokes(d.s),k:shared?stkOf(shared.drawing):normStk(d.k),p:shared?stpOf(shared.drawing):normStp(d.p),hist:[],posted:null,ui:null,closed:false};
   const label=shared?'책을 덮고 표지 보기':'책을 덮고 표지 꾸미기';
   R.insertAdjacentHTML('beforeend',`<button class="mb-cta" type="button">${PEN}<span>${label}</span></button>`);
   const btns=crin.querySelector('.crbtns');
@@ -4950,8 +5005,8 @@ function syncCredits(sp){
   const M=sp._mb,crt=sp.querySelector('.credits .crt'),by=sp.querySelector('.credits .mb-byline');
   if(crt) crt.textContent=M.t||crt.dataset.orig; if(by) by.textContent=M.a?`지은이 ${M.a}`:'';
 }
-const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes,k:M.k})};
-const mbSig=M=>[M.t,M.a,M.c,M.m,JSON.stringify(M.k||[]),...FACES.map(k=>M.strokes[k].length+':'+M.strokes[k].reduce((n,s)=>n+s.p.length,0))].join('|');
+const mbSave=sp=>{const M=sp._mb;if(M&&!M.shared) store(M.id,{t:M.t,a:M.a,c:M.c,m:M.m,s:M.strokes,k:M.k,p:M.p})};
+const mbSig=M=>[M.t,M.a,M.c,M.m,JSON.stringify(M.k||[]),JSON.stringify(M.p||[]),...FACES.map(k=>M.strokes[k].length+':'+M.strokes[k].reduce((n,s)=>n+s.p.length,0))].join('|');
 
 /* ---------- 표지 세 면 (메인의 책과 같은 짜임) ---------- */
 const bookTitle=M=>M.t||STORIES[M.id].title;
@@ -4965,11 +5020,11 @@ function spineHTML(M){return `<b class="mb-st">${esc(bookTitle(M))}</b><span cla
 function buildCoverUI(sp){
   const M=sp._mb,id=M.id,shared=!!M.shared,canPost=!!SH()&&!shared;
   const fc=document.createElement('div');fc.className='flip-cover mb-flip';
-  fc.innerHTML=`<div class="face front"><div class="mb-face" data-face="f"><div class="mb-front"></div><canvas class="mb-draw" data-face="f"></canvas><div class="mb-stk" data-face="f"></div></div><div class="shade"></div></div>
+  fc.innerHTML=`<div class="face front"><div class="mb-face" data-face="f"><div class="mb-front"></div><canvas class="mb-draw" data-face="f"></canvas><div class="mb-stp" data-face="f"></div><div class="mb-stk" data-face="f"></div></div><div class="shade"></div></div>
     <div class="face back"><div class="mb-backpage"></div>
-      <div class="mb-face mb-backcover" data-face="b"><div class="mb-backin"></div><canvas class="mb-draw" data-face="b"></canvas><div class="mb-stk" data-face="b"></div></div>
+      <div class="mb-face mb-backcover" data-face="b"><div class="mb-backin"></div><canvas class="mb-draw" data-face="b"></canvas><div class="mb-stp" data-face="b"></div><div class="mb-stk" data-face="b"></div></div>
       <div class="shade"></div></div>
-    <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas><div class="mb-stk" data-face="s"></div></div></div>
+    <div class="mb-side mb-spine"><div class="mb-face" data-face="s"><div class="mb-spinein"></div><canvas class="mb-draw" data-face="s"></canvas><div class="mb-stp" data-face="s"></div><div class="mb-stk" data-face="s"></div></div></div>
     <div class="mb-side mb-edge-r"></div><div class="mb-side mb-edge-t"></div><div class="mb-side mb-edge-b"></div>`;
   const ground=document.createElement('div');ground.className='mb-ground';
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
@@ -4986,7 +5041,7 @@ function buildCoverUI(sp){
        <div class="mb-grp"><p class="mb-lab">표지 그림</p><div class="mb-marks" role="group" aria-label="표지 그림">${MARKS.map(([k,l])=>`<button type="button" data-m="${k}" aria-label="${l}" title="${l}" aria-pressed="false">${k==='story'?STORY_ICON[id]:MARK_SVG[k]}</button>`).join('')}</div></div>
        <label class="mb-field"><span class="mb-lab">책 제목</span><input class="mb-title" type="text" maxlength="16" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="${esc(STORIES[id].title)}" value="${esc(M.t)}"></label>
        <label class="mb-field"><span class="mb-lab">지은이</span><input class="mb-author" type="text" maxlength="10" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="이름" value="${esc(M.a)}"></label>
-       <div class="mb-two"><button class="mb-drawbtn mb-line" type="button">${BRUSH}<span>그려서 꾸미기</span></button><button class="mb-stkbtn mb-line" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><span>스티커 붙이기</span></button></div>
+       <div class="mb-tools3" role="group" aria-label="꾸미기 도구"><button class="mb-drawbtn mb-tool" type="button">${BRUSH}<span>그리기</span></button><button class="mb-stkbtn mb-tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><span>스티커</span></button><button class="mb-stpbtn mb-tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5v6.2c0 .8.5 1.5 1.2 1.8l2.3 1c.6.3 1 .9 1 1.6V16H5v-1.9c0-.7.4-1.3 1-1.6l2.3-1c.7-.3 1.2-1 1.2-1.8z"/><path d="M5 19.5h14"/></svg><span>도장</span></button></div>
        <div class="mb-acts">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책 더미에 올리기</span></button>`:''}<button class="mb-save${canPost?' sub':''}" type="button">${SAVE}<span>이미지로 저장</span></button></div>
        <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>
      </div>
@@ -5004,6 +5059,17 @@ function buildCoverUI(sp){
        <p class="mb-tip">눌러서 붙이고, 끌어서 옮겨요. 파란 점을 끌면 크기와 방향이 바뀌고, ×를 누르면 떼어져요.</p>
        <div class="mb-dtools"><button type="button" class="mb-stk-clear">이 면 스티커 모두 떼기</button></div>
        <button class="mb-done mb-stk-done" type="button">다 붙였어요</button>
+     </div>
+     <div class="mb-stptools" style="--stink:${INKS[0][0]}">
+       <p class="mb-lab">도장</p>
+       <div class="mb-stps" role="group" aria-label="도장 고르기">${STAMPS.filter(([,st])=>st===id||st==='all').map(([i,,l,src],k)=>`<button type="button" data-stp="${i}" aria-pressed="${k?'false':'true'}" aria-label="${l} 도장" title="${l}" style="--m:url(${src})"><i></i></button>`).join('')}</div>
+       <p class="mb-lab">잉크</p>
+       <div class="mb-inks" role="group" aria-label="잉크 색">${INKS.map(([c,l],k)=>`<button type="button" data-ink="${c}" aria-pressed="${k?'false':'true'}" aria-label="${l} 잉크" title="${l}" style="--sw:${c}"></button>`).join('')}</div>
+       <p class="mb-lab">크기</p>
+       <input class="mb-stp-size" type="range" min="140" max="620" value="320" aria-label="도장 크기">
+       <p class="mb-tip">도장과 잉크를 고른 뒤 책 표지를 눌러 쿵! 찍어요.</p>
+       <div class="mb-dtools"><button type="button" class="mb-stp-undo">되돌리기</button><button type="button" class="mb-stp-clear">이 면 도장 지우기</button></div>
+       <button class="mb-done mb-stp-done" type="button">다 찍었어요</button>
      </div>`;
   const tIn=panel.querySelector('.mb-title'),aIn=panel.querySelector('.mb-author');
   const ui={fc,ground,panel,tIn,aIn,postBtn:panel.querySelector('.mb-post'),rx:0,ry:0,face:'f',drawing:false,cv:{},cx:{}};
@@ -5033,7 +5099,7 @@ function buildCoverUI(sp){
     mBtns.forEach(b=>b.addEventListener('click',()=>{M.m=b.dataset.m;markMark();sync();changed()}));
     markColor();markMark();
   }
-  panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing||ui.sticking) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
+  panel.querySelectorAll('.mb-views button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.view;if(ui.drawing||ui.sticking||ui.stamping) setFace(k);else{ui.face=k;markFace();turnTo(ui,0,FACE_ANGLE[k],500)}}));
   panel.querySelector('.mb-save').addEventListener('click',e=>saveBook(sp,e.currentTarget));
   if(ui.postBtn) ui.postBtn.addEventListener('click',()=>postBook(sp,ui.postBtn));
   panel.querySelectorAll('.mb-reopen').forEach(b=>b.addEventListener('click',()=>reopenBook(sp)));
@@ -5062,6 +5128,7 @@ function buildCoverUI(sp){
     panel.querySelector('.mb-clear').addEventListener('click',()=>{const k=ui.face;if(!M.strokes[k].length) return;D.cleared={k,s:M.strokes[k]};M.strokes[k]=[];M.hist=M.hist.filter(h=>h!==k);redraw(k);changed()});
     const setDrawing=on=>{
       if(on&&ui.sticking) ui.setSticking(false);
+      if(on&&ui.stamping) ui.setStamping(false);
       ui.drawing=on;fc.classList.toggle('mb-drawing',on);panel.classList.toggle('mb-drawing',on);
       if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}
       requestAnimationFrame(()=>placePanel(ui));
@@ -5090,6 +5157,64 @@ function buildCoverUI(sp){
     });
   }
 
+
+  /* 도장 */
+  ui.pl={};fc.querySelectorAll('.mb-stp').forEach(L=>ui.pl[L.dataset.face]=L);
+  const stpEl=o=>{const S=STAMP_BY[o.i],c=document.createElement('canvas');c.className='mb-sp'+(o.c==='#fbf6ea'?' light':'');c.dataset.u=o.u;
+    c.style.cssText=`left:${o.x/10}%;top:${o.y/10}%;width:${o.s/10}%;rotate:${o.r}deg`;c.setAttribute('aria-hidden','true');
+    getImg(S.src).then(im=>{const k=inkify(im,o,420);c.width=k.width;c.height=k.height;c.getContext('2d').drawImage(k,0,0)}).catch(()=>{});return c};
+  const drawStp=()=>FACES.forEach(k=>{const L=ui.pl[k];L.querySelectorAll('.mb-sp').forEach(e=>e.remove());M.p.filter(o=>o.f===k).forEach(o=>L.appendChild(stpEl(o)))});
+  ui.drawStp=drawStp;
+  drawStp();
+  if(!shared){
+    const T=panel.querySelector('.mb-stptools'),P={sel:STAMPS.find(([,st])=>st===id||st==='all')[0],ink:INKS[0][0],size:320};
+    const stpBtns=[...T.querySelectorAll('[data-stp]')],inkBtns=[...T.querySelectorAll('[data-ink]')];
+    stpBtns.forEach(b=>b.addEventListener('click',()=>{P.sel=b.dataset.stp;stpBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ghostShape()}));
+    inkBtns.forEach(b=>b.addEventListener('click',()=>{P.ink=b.dataset.ink;T.style.setProperty('--stink',P.ink);fc.style.setProperty('--stink',P.ink);inkBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+    T.querySelector('.mb-stp-size').addEventListener('input',e=>{P.size=+e.target.value;ghostShape()});
+    fc.style.setProperty('--stink',P.ink);
+    const sizeFor=k=>k==='s'?Math.min(1000,Math.round(P.size*2.5)):P.size;
+    /* 마우스를 따라다니는 흐린 도장 (어디에 찍힐지 보여 줘요) */
+    const ghost=document.createElement('i');ghost.className='mb-stp-ghost';ghost.setAttribute('aria-hidden','true');
+    const ghostShape=()=>{const S=STAMP_BY[P.sel];ghost.style.setProperty('--m',`url(${S.src})`);ghost.style.width=sizeFor(ui.face)/10+'%';ghost.style.aspectRatio=String(1/S.ar)};
+    ghostShape();
+    const setStamping=on=>{
+      if(on&&ui.drawing) ui.setDrawing(false);
+      if(on&&ui.sticking) ui.setSticking(false);
+      ui.stamping=on;fc.classList.toggle('mb-stamping',on);panel.classList.toggle('mb-stamping',on);ghost.remove();
+      if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}
+      requestAnimationFrame(()=>placePanel(ui));
+    };
+    ui.setStamping=setStamping;
+    panel.querySelector('.mb-stpbtn').addEventListener('click',()=>setStamping(true));
+    T.querySelector('.mb-stp-done').addEventListener('click',()=>setStamping(false));
+    T.querySelector('.mb-stp-undo').addEventListener('click',()=>{const k=ui.face;for(let i=M.p.length-1;i>=0;i--){if(M.p[i].f===k){const u=M.p[i].u;M.p.splice(i,1);const e=ui.pl[k].querySelector(`.mb-sp[data-u="${u}"]`);if(e) e.remove();changed();return}}});
+    T.querySelector('.mb-stp-clear').addEventListener('click',()=>{const k=ui.face;if(!M.p.some(o=>o.f===k)) return;M.p=M.p.filter(o=>o.f!==k);drawStp();changed()});
+    const ptIn=(L,e)=>{const r=L.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*1000)]};
+    FACES.forEach(k=>{
+      const L=ui.pl[k];
+      L.addEventListener('pointermove',e=>{if(!ui.stamping||ui.face!==k||e.pointerType==='touch') return;if(ghost.parentNode!==L){ghostShape();L.appendChild(ghost)}const [x,y]=ptIn(L,e);ghost.style.left=x/10+'%';ghost.style.top=y/10+'%'});
+      L.addEventListener('pointerleave',()=>ghost.remove());
+      L.addEventListener('pointerdown',e=>{
+        if(!ui.stamping||ui.face!==k||ui.anim||e.button>0) return;
+        e.preventDefault();e.stopPropagation();
+        if(M.p.length>=STP_MAX){say(`도장은 ${STP_MAX}번까지 찍을 수 있어요`);return}
+        const [x,y]=ptIn(L,e),S=STAMP_BY[P.sel];
+        const o=stpTag({i:P.sel,f:k,x:Math.max(0,Math.min(1000,x)),y:Math.max(0,Math.min(1000,y)),s:sizeFor(k),r:Math.round(Math.random()*14-7),c:P.ink,n:1+Math.floor(Math.random()*99999)});
+        /* 투명한 도장이 내려와 쿵 찍고 올라가요 */
+        const sp=document.createElement('span');sp.className='mb-stamper';sp.setAttribute('aria-hidden','true');
+        sp.style.cssText=`left:${o.x/10}%;top:${o.y/10}%;width:${o.s/10*1.16}%;aspect-ratio:${(1/S.ar).toFixed(3)};--m:url(${S.src});rotate:${o.r}deg`;
+        sp.innerHTML='<i></i>';L.appendChild(sp);
+        const dur=reduced?1:640;
+        sp.animate([{transform:'translate(-50%,-50%) translateY(-70%) scale(1.25)',opacity:0},{transform:'translate(-50%,-50%) translateY(-6%) scale(1.04)',opacity:1,offset:.38},
+          {transform:'translate(-50%,-50%) scale(.96)',opacity:1,offset:.52},{transform:'translate(-50%,-50%) scale(.96)',opacity:1,offset:.64},
+          {transform:'translate(-50%,-50%) translateY(-60%) scale(1.18)',opacity:0}],{duration:dur,easing:'ease-in-out'}).onfinish=()=>sp.remove();
+        setTimeout(()=>{if(!L.isConnected) return;M.p.push(o);const el=stpEl(o);L.insertBefore(el,ghost.parentNode===L?ghost:sp.isConnected?sp:null);
+          if(!reduced) el.animate([{opacity:.25,scale:1.02},{opacity:1,scale:1}],{duration:220,easing:'ease-out'});
+          try{footstep(.35)}catch(err){}changed()},dur*.5);
+      });
+    });
+  }
   /* 스티커 */
   ui.sl={};fc.querySelectorAll('.mb-stk').forEach(L=>ui.sl[L.dataset.face]=L);ui.sel=0;
   const stkEl=o=>{const S=STICK_BY[o.i];return `<button type="button" class="mb-sk${o.u===ui.sel?' sel':''}" data-u="${o.u}" aria-label="${S.l} 스티커" style="left:${o.x/10}%;top:${o.y/10}%;width:${o.s/10}%;rotate:${o.r}deg"><img src="${S.src}" alt="" draggable="false"><span class="mb-sk-x" aria-hidden="true">×</span><span class="mb-sk-h" aria-hidden="true"></span></button>`};
@@ -5102,6 +5227,7 @@ function buildCoverUI(sp){
     const remove=u=>{M.k=M.k.filter(o=>o.u!==u);if(ui.sel===u) ui.sel=0;drawStk();changed()};
     const setSticking=on=>{
       if(on&&ui.drawing) ui.setDrawing(false);
+      if(on&&ui.stamping) ui.setStamping(false);
       ui.sticking=on;fc.classList.toggle('mb-sticking',on);panel.classList.toggle('mb-sticking',on);
       if(on){try{document.activeElement&&document.activeElement.blur()}catch(e){}setFace(nearestFace(ui.ry))}else select(0);
       requestAnimationFrame(()=>placePanel(ui));
@@ -5171,6 +5297,7 @@ reader.addEventListener('pointerdown',e=>{
   const ui=studioUI();if(!ui||e.button>0) return;
   if(e.target.closest('.mb-panel,.close,button,input,a,label')) return;
   if(ui.drawing&&e.target.classList.contains('mb-draw')&&e.target.dataset.face===ui.face) return;
+  if(ui.stamping&&e.target.closest('.mb-stp')&&e.target.closest('.mb-stp').dataset.face===ui.face) return;
   e.stopPropagation();e.preventDefault();ui.anim=0;
   mbDrag={ui,x:e.clientX,y:e.clientY,rx:ui.rx,ry:ui.ry,id:e.pointerId};reader.classList.add('mb-grabbing');
 },true);
@@ -5179,12 +5306,16 @@ addEventListener('pointermove',e=>{
   ui.ry=mbDrag.ry+(e.clientX-mbDrag.x)*.45;ui.rx=Math.max(-40,Math.min(40,mbDrag.rx-(e.clientY-mbDrag.y)*.3));applyTurn(ui);
   const k=nearestFace(ui.ry);if(k!==ui.face){ui.face=k;ui.markFace()}
 });
-const mbDragEnd=()=>{if(!mbDrag) return;const ui=mbDrag.ui;mbDrag=null;reader.classList.remove('mb-grabbing');if(ui.drawing||ui.sticking) turnTo(ui,0,FACE_ANGLE[ui.face],380)};
+const mbDragEnd=()=>{if(!mbDrag) return;const ui=mbDrag.ui;mbDrag=null;reader.classList.remove('mb-grabbing');if(ui.drawing||ui.sticking||ui.stamping) turnTo(ui,0,FACE_ANGLE[ui.face],380)};
 addEventListener('pointerup',mbDragEnd);addEventListener('pointercancel',mbDragEnd);
 
 /* 꾸미기 판은 덮인 책 옆(오른쪽, 자리가 없으면 왼쪽)에 놓아요 */
+const mbNarrow=()=>innerWidth<720&&innerHeight>innerWidth*1.15;
+const mbSheetH=()=>Math.round(innerHeight*.5);
 function placePanel(ui){
   if(!ui||!ui.panel.isConnected) return;
+  if(mbNarrow()){const p=ui.panel,h=mbSheetH();p.classList.add('mb-sheet');p.style.left='8px';p.style.width=(innerWidth-16)+'px';p.style.maxHeight=h+'px';p.style.height=h+'px';p.style.top=(innerHeight-h-8)+'px';return}
+  ui.panel.classList.remove('mb-sheet');ui.panel.style.width='';ui.panel.style.height='';
   const fe=ui.fc.querySelector('.face.front'),f=fe.getBoundingClientRect(),w=fe.offsetWidth,h=fe.offsetHeight;
   // 덮인 책은 화면 가운데에서 --mbShift 만큼 왼쪽에 있어요 (움직이는 중이어도 도착할 자리로 계산해요)
   const sh=parseFloat(book.style.getPropertyValue('--mbShift'))||0;
@@ -5200,6 +5331,13 @@ function placePanel(ui){
 }
 /* 꾸미기 판이 들어갈 자리만큼 책을 왼쪽으로 옮겨, 책과 판이 함께 가운데 오게 해요 */
 function studioShift(ui){
+  if(mbNarrow()){
+    // 폰: 책은 위쪽 빈자리 가운데에 조금 크게, 꾸미기 판은 아래
+    const fe=ui.fc.querySelector('.face.front'),fw=fe.offsetWidth||1,fh=fe.offsetHeight||1,h=mbSheetH(),top=64,avail=innerHeight-h-8-top-10;
+    const sc=Math.max(1,Math.min(1.8,avail*.84/fh,(innerWidth-48)/fw));
+    book.style.setProperty('--mbShift','0px');book.style.setProperty('--mbScale',sc.toFixed(3));
+    book.style.setProperty('--mbShiftY',Math.round(innerHeight/2-(top+avail/2))+'px');return}
+  book.style.removeProperty('--mbShiftY');book.style.removeProperty('--mbScale');
   const fe=ui.fc.querySelector('.face.front'),w=fe.offsetWidth,h=fe.offsetHeight;
   const left0=(innerWidth-w)/2,pw=ui.panel.offsetWidth||280,gap=Math.max(16,w*.06)+Math.max(w,h)*.54-w/2;
   const G=w+gap+pw,ideal=(innerWidth-G)/2;
@@ -5263,7 +5401,7 @@ function reopenBook(sp){
   ui.reopening=true;
   if(ui.setDrawing&&ui.drawing) ui.setDrawing(false);
   ui.panel.classList.remove('on');setTimeout(()=>ui.panel.remove(),300);
-  wash(false);book.style.removeProperty('--mbShift');
+  wash(false);['--mbShift','--mbShiftY','--mbScale'].forEach(v=>book.style.removeProperty(v));
   turnTo(ui,0,0,reduced?0:600).then(()=>{
     const fc=ui.fc;
     fc.classList.remove('mb-studio');book.classList.remove('mb-studio');M.studio=false;ui.rx=0;ui.ry=0;fc.style.transform='rotateY(0deg)';
@@ -5290,7 +5428,7 @@ addEventListener('keydown',e=>{
 if(typeof closeBook==='function'){
   const mbPrevClose=closeBook;
   closeBook=function(){
-    reader.classList.remove('mb-covermode','mb-grabbing','mb-white');book.classList.remove('mb-studio');book.style.removeProperty('--mbShift');mbDrag=null;
+    reader.classList.remove('mb-covermode','mb-grabbing','mb-white');book.classList.remove('mb-studio');['--mbShift','--mbShiftY','--mbScale'].forEach(v=>book.style.removeProperty(v));mbDrag=null;
     const p=reader.querySelector(':scope > .mb-panel');if(p) p.remove();
     const g=book.querySelector(':scope > .mb-ground');if(g) g.remove();
     return mbPrevClose.apply(this,arguments);
@@ -5414,6 +5552,13 @@ async function rasterize(root,W,H,S){
   return cv;
 }
 /* 앞표지·뒤표지를 반듯하게 다시 그려 그림(캔버스)으로 만들어요 */
+async function paintStamps(cv,list){
+  if(!list.length) return;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);
+  for(const o of list){let im;try{im=await getImg(STAMP_BY[o.i].src)}catch(e){continue}
+    const w=o.s/1000*cv.width,c=inkify(im,o,Math.min(1400,w*1.2)),h=w*c.height/c.width;
+    x.save();x.globalAlpha=o.c==='#fbf6ea'?.92:.94;
+    x.translate(o.x/1000*cv.width,o.y/1000*cv.height);x.rotate(o.r*Math.PI/180);x.drawImage(c,-w/2,-h/2,w,h);x.restore()}
+}
 async function paintStickers(cv,list){
   if(!list.length) return;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);
   for(const o of list){let im;try{im=await getImg(STICK_BY[o.i].src)}catch(e){continue}
@@ -5432,6 +5577,7 @@ async function faceCanvas(ui,k,M,S){
   try{
     const cv=await rasterize(box,W,H,S);
     const st=M.strokes[k];if(st&&st.length){const oc=document.createElement('canvas');oc.width=cv.width;oc.height=cv.height;paintStrokes(oc.getContext('2d'),st,oc.width,oc.height);const c2=cv.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.drawImage(oc,0,0)}
+    await paintStamps(cv,(M.p||[]).filter(o=>o.f===k));
     await paintStickers(cv,(M.k||[]).filter(o=>o.f===k));
     return cv;
   }finally{box.remove()}
