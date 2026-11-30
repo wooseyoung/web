@@ -25,7 +25,6 @@
 html,body{height:100%;overflow:hidden}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;transition:background-color .6s}
 body[data-scene=shelf]{background:var(--lav)}
-body[data-scene=stack]{background:#fff}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 svg{display:block}
 .mono{font-family:var(--mono);letter-spacing:.08em}
@@ -37,7 +36,6 @@ svg{display:block}
 .chrome>*{pointer-events:auto}
 .brand{display:flex;flex-direction:column;gap:3px;line-height:1}
 .brand b{font-size:15px;font-weight:700}
-.brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;opacity:.55}
 .tools{display:flex;align-items:center;gap:8px}
 .switch{display:flex;padding:3px;border-radius:999px;background:#fff;border:1px solid rgba(21,24,58,.12)}
 .switch button{font-size:12.5px;padding:6px 13px;border-radius:999px;transition:background .25s,color .25s}
@@ -91,7 +89,7 @@ svg{display:block}
 .shelf-scroll{position:absolute;left:0;right:0;bottom:clamp(54px,13vh,140px);height:calc(var(--u) * 300px + 130px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;outline:none}
 .shelf-scroll::-webkit-scrollbar{display:none}
 .shelf-scroll.dragging{cursor:grabbing}
-.shelf-row{display:flex;align-items:flex-end;height:100%;padding:0 max(24px,9vw) 16px;gap:calc(var(--u) * 3px);width:max-content;perspective:calc(var(--u) * 1500px);perspective-origin:var(--po,50%) 30%;transform-style:preserve-3d}
+.shelf-row{display:flex;align-items:flex-end;height:100%;margin:0 auto;padding:0 max(24px,9vw) 16px;gap:calc(var(--u) * 3px);width:max-content;perspective:calc(var(--u) * 1500px);perspective-origin:var(--po,50%) 30%;transform-style:preserve-3d}
 .slot{position:relative;flex:none;width:calc(var(--w) * var(--u) * 1px);height:calc(var(--h) * var(--u) * 1px);transform-style:preserve-3d;outline:none;cursor:pointer}
 .bk{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .slot:hover,.slot:focus-visible{z-index:3}
@@ -115,46 +113,10 @@ svg{display:block}
 .bookend b{writing-mode:vertical-rl;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.12em;white-space:nowrap}
 .slot.shared .sp-no svg{width:calc(var(--u) * 12px);height:calc(var(--u) * 12px)}
 .slot.shared .tip{background:#2a1f14;color:#fbf3e1}
+.shelf-empty{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(420px,86vw);text-align:center;font-size:14.5px;line-height:1.8;color:#5d6187;word-break:keep-all}
+.shelf-empty b{display:block;margin-bottom:8px;font-size:clamp(20px,2.4vw,26px);color:var(--ink)}
 .shelf-progress{position:absolute;left:50%;bottom:clamp(20px,5vh,52px);width:min(220px,40vw);height:2px;background:rgba(21,24,58,.12);transform:translateX(-50%);border-radius:2px;overflow:hidden}
 .shelf-progress i{position:absolute;top:0;bottom:0;left:0;width:30%;background:var(--ink);border-radius:2px}
-
-/* ---------- 디자인 2 : 책 더미 ---------- */
-.stack{background:#fff;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
-.stack-cam{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%;overflow:hidden}
-.stack-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.sbook{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:pointer;outline:none}
-.sbox{position:absolute;transform-style:preserve-3d;transition:transform .55s var(--ease)}
-.sbook:hover .sbox,.sbook:focus-visible .sbox{transform:translate3d(calc(var(--W) * -.07),0,50px) rotateY(-5deg)}
-.sbook.gone{visibility:hidden}
-.sf{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.sf.front{width:var(--W);height:var(--T);transform:translate(-50%,-50%) translateZ(calc(var(--D) / 2));background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 calc(var(--W) * .045);overflow:hidden;border-radius:2px;box-shadow:0 26px 34px -18px rgba(20,18,40,.38);transition:box-shadow .4s}
-.sf.front::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 32%,rgba(0,0,0,.2));pointer-events:none}
-.s-origin{position:relative;font-size:9.5px;letter-spacing:.12em;opacity:.75;white-space:nowrap;flex:1}
-.s-title{position:relative;font-weight:700;white-space:nowrap;letter-spacing:.02em}
-.s-logo{position:relative;flex:1;display:flex;justify-content:flex-end}
-.s-logo svg{width:16px;height:16px;opacity:.8}
-.sf.top{width:var(--W);height:var(--D);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--T) / 2));background:var(--bg);overflow:hidden;color:var(--art)}
-.sf.top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(255,255,255,.08))}
-.sf.top.art1::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.08) 22px 24px)}
-.sf.top.art2::after{content:"";position:absolute;inset:8%;border:1.5px solid var(--art);opacity:.6}
-.s-art{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.75}
-.s-art svg{width:100%;height:100%}
-.sf.bottom{width:var(--W);height:var(--D);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--T) / 2));background:#0b090e}
-.sf.right,.sf.left{width:var(--D);height:var(--T);background:linear-gradient(var(--bg) 0 3px,transparent 3px calc(100% - 3px),var(--bg) 0),repeating-linear-gradient(0deg,#efe6d3 0 1px,#d9ccb1 1px 2.5px)}
-.sf.right{transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--W) / 2));filter:brightness(.82)}
-.sf.left{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--W) / 2));filter:brightness(.6)}
-.s-label{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;transform:translate(calc(var(--W) / 2 + 26px),-50%) translateZ(calc(var(--D) / 2))}
-.s-label{font-size:10.5px;color:var(--ink);opacity:0;transition:opacity .3s}
-.sbook:hover .s-label,.sbook:focus-visible .s-label{opacity:.8}
-.stack::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 15%,rgba(255,255,255,0) 76%,rgba(255,255,255,.97) 100%)}
-.stack-foot{position:absolute;z-index:2;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#5d6187;padding:0 20px;pointer-events:none}
-.stack-foot small{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;opacity:.5}
-.stack-empty{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:14.5px;line-height:1.8;color:#5d6187;word-break:keep-all;width:min(420px,86vw)}
-.stack-empty b{display:block;margin-bottom:8px;font-size:clamp(20px,2.4vw,26px);color:var(--ink)}
-.ruler{position:absolute;z-index:2;left:clamp(14px,2.4vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
-.ruler button{display:block;width:26px;height:6px;position:relative}
-.ruler button::before{content:"";position:absolute;left:0;top:50%;width:10px;height:1px;background:rgba(21,24,58,.22);transition:width .3s,background .3s}
-.ruler button.on::before{width:24px;background:var(--ink)}
 
 /* ---------- 꺼낸 책 ---------- */
 .reveal{position:fixed;inset:0;z-index:40}
@@ -172,8 +134,6 @@ svg{display:block}
 .rv-spine .sp-no{font-size:calc(var(--k) * 9px)}
 .rv-spine .sp-title{font-size:calc(var(--sfs) * 1px);padding:calc(var(--k) * 8px) 0}
 .rv-spine .sp-glyph{width:calc(var(--k) * 14px);height:calc(var(--k) * 14px)}
-.rv-spine.stack .sp-title{text-orientation:sideways}
-.rv-spine.stack .sp-no,.rv-spine.stack .sp-origin{writing-mode:vertical-rl;text-orientation:sideways;font-size:calc(var(--k) * 9.5px)}
 .rv-edge{left:calc(var(--C) * 1px - 4px);top:4px;width:calc(var(--t) * 1px - 2px);height:calc(100% - 8px);transform-origin:left center;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f3eee2 0 1px,#dcd2bd 1px 2.5px)}
 .rv-top,.rv-bot{left:0;width:calc(var(--C) * 1px - 4px);height:calc(var(--t) * 1px - 2px);background:repeating-linear-gradient(0deg,#f3eee2 0 1px,#dcd2bd 1px 2.5px)}
 .rv-top{top:calc(4px - var(--t) * 1px + 2px);transform-origin:bottom center;transform:rotateX(90deg)}
@@ -222,13 +182,10 @@ svg{display:block}
 
 @media (max-width:720px){
   .chrome{padding-top:calc(10px + env(safe-area-inset-top))}
-  .brand small{display:none}
   .switch button{padding:6px 10px;font-size:12px}
   .nums::after{bottom:32px}
   .num::before{bottom:31px}
   .cap{margin-top:24px;font-size:11px}
-  .s-label{transform:translate(-50%,calc(var(--T) / -2 - 40px)) translateZ(calc(var(--D) / 2))}
-  .ruler{display:none}
   .rv-card{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}
   .rv-desc{font-size:13.5px}
 }
@@ -241,10 +198,10 @@ svg{display:block}
 <body data-scene="intro">
 
 <header class="chrome">
-  <div class="brand"><b>나만의 동화</b><small id="brandSub">PICK A NUMBER</small></div>
+  <div class="brand"><b>나만의 동화</b></div>
   <div class="tools">
     <div class="switch" role="group" aria-label="책 고르는 방법">
-      <button type="button" data-scene="intro">1·2·3</button><button type="button" data-scene="shelf">책장</button><button type="button" data-scene="stack">책 더미</button>
+      <button type="button" data-scene="intro">1·2·3</button><button type="button" data-scene="shelf">모두가 쓴 책</button>
     </div>
   </div>
 </header>
@@ -262,25 +219,18 @@ svg{display:block}
     <button type="button" class="num" data-n="2" style="--k:1" aria-label="2번"><span class="digit">2</span></button>
     <button type="button" class="num" data-n="3" style="--k:2" aria-label="3번"><span class="digit">3</span></button>
   </div>
-  <p class="intro-foot"><button type="button" data-go="shelf">책장</button>에서 고르기 · <button type="button" data-go="stack">책 더미</button>에서 모두의 책 보기</p>
+  <p class="intro-foot"><button type="button" data-go="shelf">모두가 쓴 책</button>에서 다른 사람들이 꾸민 동화 보기</p>
 </section>
 
 <!-- 디자인 1 : 책장 -->
-<section class="view shelf" id="shelf" aria-label="동화 책장">
+<section class="view shelf" id="shelf" aria-label="모두가 쓴 책">
   <div class="shelf-head">
-    <h2>동화 책장</h2>
-    <p class="hint">책을 눌러 꺼내 보세요.</p>
+    <h2>모두가 쓴 책</h2>
+    <p class="hint" id="shelfHint">책을 눌러 꺼내 보세요.</p>
   </div>
+  <p class="shelf-empty" id="shelfEmpty" hidden><b>아직 꽂힌 책이 없어요</b>동화를 다 읽고 내 책을 꽂아 보세요.</p>
   <div class="shelf-scroll" id="shelfScroll" tabindex="-1"><div class="shelf-row" id="shelfRow"></div></div>
   <div class="shelf-progress" aria-hidden="true"><i id="shelfBar"></i></div>
-</section>
-
-<!-- 디자인 2 : 책 더미 -->
-<section class="view stack" id="stack" aria-label="이야기 더미">
-  <div class="stack-cam"><div class="stack-world" id="stackWorld"></div></div>
-  <nav class="ruler" id="ruler" aria-label="책 위치"></nav>
-  <p class="stack-empty" id="stackEmpty" hidden><b>아직 쌓인 책이 없어요</b>동화를 다 읽고 첫 책을 올려 보세요.</p>
-  <div class="stack-foot"><p class="hint"></p><small>SCROLL ↕</small></div>
 </section>
 
 <!-- 꺼낸 책 + 카드 -->
@@ -333,13 +283,6 @@ const REAL={
   pigs:{title:'아기 돼지 삼형제',origin:'영국 옛이야기',icon:'houses',
     desc:'짚·나무·벽돌로 집을 지은 세 형제에게 늑대가 찾아와요.'},
 };
-/* 책장을 채우는 '준비 중' 책들 — 빼거나 바꿔도 돼요 */
-const SOON=['빨간 모자','신데렐라','백설 공주','피노키오','인어 공주','미운 오리 새끼','성냥팔이 소녀','브레멘 음악대',
-  '라푼젤','피터 팬','오즈의 마법사','이상한 나라의 앨리스','해님 달님','흥부와 놀부','금도끼 은도끼','콩쥐 팥쥐',
-  '선녀와 나무꾼','혹부리 영감','장화 신은 고양이','잠자는 숲속의 공주','개구리 왕자','눈의 여왕','벌거벗은 임금님','엄지 공주'];
-/* 진짜 동화가 꽂힐 자리 (0부터 셈) */
-const REAL_AT={4:'hansel',12:'jack',20:'pigs'};
-
 /* =========================================================
    그림 재료
    ========================================================= */
@@ -364,22 +307,11 @@ const ICONS={
 };
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-/* 영상 속 책장 색 (파랑 · 남색 · 검정 · 라벤더) */
-const SHELF_PAL=[
-  {bg:'#2b3ee6',fg:'#e8ebff'},{bg:'#1d2bb0',fg:'#dfe3ff'},{bg:'#111a55',fg:'#c9d0ff'},{bg:'#17171e',fg:'#e6e6f0'},
-  {bg:'#8a98f1',fg:'#f6f7ff'},{bg:'#b7bff7',fg:'#1b2370'},{bg:'#d7dcfb',fg:'#1b2370'}];
-const SHELF_WT=[24,13,13,17,12,12,9];
-/* 영상 속 책 더미 색 (겨자 · 크림 · 남색 · 분홍 …) */
-const STACK_PAL=[
-  {bg:'#e2b64c',fg:'#3b2a0e',art:'#8a5a12'},{bg:'#ead3a9',fg:'#4a3518',art:'#b07a2a'},{bg:'#2d3666',fg:'#ece3cc',art:'#e8d8b0'},
-  {bg:'#e8c5ce',fg:'#4d2b36',art:'#9c5466'},{bg:'#b8c39f',fg:'#2b3522',art:'#5c6b3c'},{bg:'#c8693f',fg:'#fbe8d6',art:'#f5cf9e'},
-  {bg:'#2a2532',fg:'#e9dcbf',art:'#c9a75e'},{bg:'#b9aedb',fg:'#2a2346',art:'#5b4d93'},{bg:'#2f5d61',fg:'#e5eee6',art:'#cfe0c9'}];
-
 /* 읽을 수 있는 세 동화는 숫자 색과 같은 색 표지 (헨젤 주황 · 잭 초록 · 돼지 분홍) */
 const TALE_PAL={
-  hansel:{sh:{bg:'#b95616',fg:'#fff4e6'},st:{bg:'#c9651c',fg:'#fff4e6',art:'#ffe3c2'}},
-  jack:{sh:{bg:'#247a37',fg:'#effaf1'},st:{bg:'#2a8a40',fg:'#effaf1',art:'#d3f2da'}},
-  pigs:{sh:{bg:'#cc4673',fg:'#fff0f5'},st:{bg:'#dd5a83',fg:'#fff0f5',art:'#ffd8e4'}}
+  hansel:{sh:{bg:'#b95616',fg:'#fff4e6'}},
+  jack:{sh:{bg:'#247a37',fg:'#effaf1'}},
+  pigs:{sh:{bg:'#cc4673',fg:'#fff0f5'}}
 };
 /* =========================================================
    책 만들기
@@ -391,23 +323,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const rnd=seeded(1118);
-const wpick=w=>{let s=w.reduce((a,b)=>a+b,0)*rnd();for(let i=0;i<w.length;i++){if((s-=w[i])<0)return i}return 0};
 
-const BOOKS=[];
-{
-  let si=0,lastS=-1,lastT=-1;
-  const total=SOON.length+Object.keys(REAL_AT).length;
-  for(let i=0;i<total;i++){
-    const id=REAL_AT[i];
-    const base=id?{id,real:true,...REAL[id]}:{id:'soon-'+i,real:false,title:SOON[si++],origin:'',
-      desc:'아직 쓰고 있는 이야기예요.'};
-    let sc=wpick(SHELF_WT); if(sc===lastS&&rnd()<.55) sc=wpick(SHELF_WT); lastS=sc;
-    let tc=Math.floor(rnd()*STACK_PAL.length); if(tc===lastT) tc=(tc+1)%STACK_PAL.length; lastT=tc;
-    BOOKS.push({...base,i,no:String(i+1).padStart(2,'0'),sh:TALE_PAL[id]?TALE_PAL[id].sh:SHELF_PAL[sc],st:TALE_PAL[id]?TALE_PAL[id].st:STACK_PAL[tc],
-      w:Math.round(44+rnd()*26),h:Math.round(236+rnd()*64),glyph:Math.floor(rnd()*GLYPHS.length),
-      W:Math.round(420+rnd()*140),T:Math.round(44+rnd()*22),ox:Math.round((rnd()-.5)*40),ry:+((rnd()-.5)*5).toFixed(2),art:Math.floor(rnd()*3)});
-  }
-}
+/* 숫자 뒤에 숨은 세 동화 (책장에는 꽂지 않아요. 책장에는 모두가 쓴 책만 꽂혀요) */
+const BOOKS=Object.keys(REAL).map((id,i)=>({id,real:true,...REAL[id],i,sh:TALE_PAL[id].sh,
+  w:Math.round(44+rnd()*26),h:Math.round(236+rnd()*64),glyph:Math.floor(rnd()*GLYPHS.length)}));
 const titleLen=t=>t.replace(/ /g,'').length+(t.split(' ').length-1)*.5;
 
 /* =========================================================
@@ -444,48 +363,54 @@ function resetIntro(){
 }
 
 /* =========================================================
-   화면 전환 : 1·2·3 / 책장 / 책 더미
+   화면 전환 : 1·2·3 / 모두가 쓴 책
    ========================================================= */
-const views={intro,shelf:$('#shelf'),stack:$('#stack')};
+const views={intro,shelf:$('#shelf')};
 function show(name){
   S.scene=name; document.body.dataset.scene=name;
   for(const k in views) views[k].classList.toggle('on',k===name);
   document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.scene===name));
-  $('#brandSub').textContent={intro:'PICK A NUMBER',shelf:'동화 책장',stack:'모두가 만든 책'}[name];
 }
 function go(name){
   if(S.busy||(name===S.scene&&!S.open)) return;
   if(S.open) resetReveal();
   if(S.scene==='intro') resetIntro();
   show(name);
-  if(name==='shelf') updateShelf();
-  if(name==='stack') startStack();
+  if(name==='shelf'){ updateShelf(); loadShared() }
 }
 document.querySelector('.switch').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) go(b.dataset.scene)});
 intro.querySelector('.intro-foot').addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go)});
 
 /* =========================================================
-   디자인 1 : 책장
+   모두가 쓴 책 : 방문자들이 꾸며 꽂은 책 (가장 최근 책이 맨 앞)
    ========================================================= */
 const scroller=$('#shelfScroll'), row=$('#shelfRow'), bar=$('#shelfBar');
-const PEN_S='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5l3.4-.8 8.5-8.5a1.7 1.7 0 0 0-2.4-2.4L4.5 13.3z"/></svg>';
 function spineHTML(b){
   const fs=clamp((b.h-80)/titleLen(b.title),10,15).toFixed(1);
-  const tip=b.shared?`${esc(b.author||'누군가')}의 책 · 펼쳐 볼 수 있어요`:`${canRead(b)?'펼쳐 볼 수 있어요':'준비 중'}`;
-  return `<div class="slot${b.shared?' shared':''}" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${b.shared?' (모두가 만든 책, 지은이 '+esc(b.author||'누군가')+')':canRead(b)?'':' (준비 중)'}" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
+  const tip=`${esc(b.author||'누군가')}의 책`;
+  return `<div class="slot shared" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)} (지은이 ${esc(b.author||'누군가')})" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
     <span class="tip mono">${tip}</span>
     <div class="bk" style="--bg:${b.sh.bg};--fg:${b.sh.fg}">
-      <div class="f spine"><span class="sp-no mono">${b.shared?PEN_S:''}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
+      <div class="f spine"><span class="sp-no mono"></span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
       <div class="f side"></div><div class="f lside"></div>
     </div><span class="ground"></span></div>`;
 }
-row.innerHTML=BOOKS.map(spineHTML).join('');
+const shelfList=()=>BOOKS.filter(b=>b.shared).sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
+let shelfReady=false;
+function buildShelf(){
+  const L=shelfList();
+  row.innerHTML=L.map(spineHTML).join('');
+  $('#shelfEmpty').hidden=!shelfReady||L.length>0;
+  $('#shelfHint').textContent=L.length?`${L.length}권 · 책을 눌러 꺼내 보세요.`:shelfReady?'':'책을 불러오는 중…';
+  scroller.scrollLeft=0; updateShelf();
+}
 const slotOf=i=>row.querySelector(`.slot[data-i="${i}"]`);
 
 function updateShelf(){
-  const sl=scroller.scrollLeft, left=scroller.getBoundingClientRect().left;
-  row.style.setProperty('--po',(innerWidth/2-left+sl).toFixed(1)+'px');
-  const max=scroller.scrollWidth-scroller.clientWidth, vis=scroller.clientWidth/scroller.scrollWidth;
+  const sl=scroller.scrollLeft, left=row.getBoundingClientRect().left;
+  row.style.setProperty('--po',(innerWidth/2-left).toFixed(1)+'px');
+  const max=scroller.scrollWidth-scroller.clientWidth, vis=Math.min(1,scroller.clientWidth/scroller.scrollWidth);
+  bar.parentNode.style.visibility=max>2?'':'hidden';
   bar.style.width=(vis*100)+'%'; bar.style.left=(max>0?sl/max*(1-vis)*100:0)+'%';
 }
 let shelfRaf=0;
@@ -521,70 +446,6 @@ row.addEventListener('keydown',e=>{
 row.addEventListener('focusin',e=>{const s=e.target.closest('.slot'); if(s&&!S.open) s.scrollIntoView({inline:'nearest',block:'nearest'})});
 
 /* =========================================================
-   디자인 2 : 책 더미
-   ========================================================= */
-const world=$('#stackWorld'), stackView=$('#stack'), ruler=$('#ruler');
-const st={S:0,target:0,vel:0,min:0,max:0,items:[],raf:0,active:-1};
-/* 책 더미에는 방문자들이 '내 동화책'으로 올린 책만, 가장 최근 책이 맨 위에 쌓여요 */
-const stackList=()=>BOOKS.filter(b=>b.shared).sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
-function buildStack(){
-  const sw=Math.min(.92,innerWidth*.8/560), stk=Math.max(.72,sw), D=Math.round(300*sw);
-  const LIST=stackList();
-  world.innerHTML=LIST.map(b=>{
-    const W=Math.round(b.W*sw), T=Math.round(b.T*stk), fs=clamp(T*.34,11,19).toFixed(1);
-    return `<div class="sbook" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)}${canRead(b)?'':' (준비 중)'}">
-      <div class="sbox" style="--bg:${b.st.bg};--fg:${b.st.fg};--art:${b.st.art};--W:${W}px;--T:${T}px;--D:${D}px">
-        <div class="sf top art${b.art}"><span class="s-art">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</span></div>
-        <div class="sf bottom"></div><div class="sf right"></div><div class="sf left"></div>
-        <div class="sf front"><span class="s-origin mono">${b.shared?esc(b.author||'모두가 만든 책'):b.real?b.origin:''}</span><span class="s-title" style="font-size:${fs}px">${esc(b.title)}</span><span class="s-logo">${GLYPHS[b.glyph]}</span></div>
-        <span class="s-label mono">${b.shared?'지은이 '+esc(b.author||'누군가'):(canRead(b)?'펼쳐 볼 수 있어요':'준비 중')}</span>
-      </div></div>`;
-  }).join('');
-  const gap=Math.round(44*Math.max(.7,sw)); let y=0;
-  st.items=[...world.children].map((el,k)=>{const b=LIST[k];const T=Math.round(b.T*stk);const it={el,b,T,fs:clamp(T*.34,11,19),y:y+T/2,ox:b.ox*sw};y+=T+gap;return it});
-  const half=(y-gap)/2; st.items.forEach(it=>it.y-=half);
-  st.byI=new Map(st.items.map(it=>[it.b.i,it]));
-  st.min=st.items.length?st.items[0].y:0; st.max=st.items.length?st.items[st.items.length-1].y:0;
-  const empty=$('#stackEmpty'); if(empty) empty.hidden=st.items.length>0;
-  const sm=$('#stack .stack-foot small'); if(sm) sm.hidden=!st.items.length;
-  const sh=$('#stack .stack-foot .hint'); if(sh) sh.textContent=st.items.length?`모두가 만든 책 ${st.items.length}권`:'';
-  st.target=clamp(st.target,st.min,st.max); st.S=clamp(st.S,st.min-400,st.max);
-  ruler.innerHTML=LIST.map((b,k)=>`<button type="button" data-i="${b.i}" aria-label="${k+1}번째 책으로"></button>`).join('');
-  st.active=-1;
-}
-function stackTick(){
-  if(S.scene!=='stack'){st.raf=0;return}
-  const prev=st.S;
-  st.S+=reduced?(st.target-st.S):(st.target-st.S)*.1;
-  st.vel+=((st.S-prev)-st.vel)*.12;
-  const swing=clamp(st.vel*.5,-12,12);
-  let best=0,bd=1e9;
-  for(let k=0;k<st.items.length;k++){
-    const it=st.items[k], y=it.y-st.S;
-    it.el.style.transform=`translate3d(${it.ox}px,${y.toFixed(1)}px,0) rotateX(-12deg) rotateY(${(it.b.ry+swing).toFixed(2)}deg)`;
-    const d=Math.abs(y); if(d<bd){bd=d;best=k}
-  }
-  if(best!==st.active){ if(st.active>=0) ruler.children[st.active]?.classList.remove('on'); ruler.children[best]?.classList.add('on'); st.active=best }
-  st.raf=requestAnimationFrame(stackTick);
-}
-const startStack=()=>{ if(!st.raf) st.raf=requestAnimationFrame(stackTick) };
-stackView.addEventListener('wheel',e=>{ if(S.open) return; e.preventDefault(); st.target=clamp(st.target+(e.deltaY||e.deltaX)*.8,st.min,st.max) },{passive:false});
-let sd=null;
-stackView.addEventListener('pointerdown',e=>{ if(S.open||e.button>0||e.target.closest('.ruler')) return; sd={y:e.clientY,t:st.target,moved:false} });
-addEventListener('pointermove',e=>{ if(!sd) return; const dy=e.clientY-sd.y; if(!sd.moved&&Math.abs(dy)>7) sd.moved=true; if(sd.moved) st.target=clamp(sd.t-dy*1.4,st.min,st.max) });
-addEventListener('pointerup',e=>{
-  if(!sd) return; const moved=sd.moved; sd=null; if(moved||S.scene!=='stack') return;
-  const el=e.target.closest&&e.target.closest('.sbook'); if(el) openBook(BOOKS[+el.dataset.i],'stack');
-});
-addEventListener('pointercancel',()=>{sd=null});
-world.addEventListener('keydown',e=>{
-  const el=e.target.closest('.sbook'); if(!el) return;
-  if(e.key==='Enter'||e.key===' '){e.preventDefault(); openBook(BOOKS[+el.dataset.i],'stack')}
-});
-world.addEventListener('focusin',e=>{const el=e.target.closest('.sbook'); if(el&&!S.open&&st.byI.get(+el.dataset.i)) st.target=st.byI.get(+el.dataset.i).y});
-ruler.addEventListener('click',e=>{const b=e.target.closest('button'); if(b&&st.byI.get(+b.dataset.i)) st.target=st.byI.get(+b.dataset.i).y});
-
-/* =========================================================
    책 꺼내기 → 표지 + 카드 → 펼치기
    ========================================================= */
 const rv=$('#reveal'), rvBook=$('#rvBook'), rvCover=$('#rvCover'), rvCard=$('#rvCard'), rvSpine=$('#rvSpine'), rvRead=$('#rvRead');
@@ -599,24 +460,22 @@ function layout(){
 function startTransform(mode,faceEl,H,T){
   const r=faceEl.getBoundingClientRect();
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
-  const s=mode==='stack'?r.width/H:mode==='intro'?r.height*.8/H:r.height/H;
-  const rx=mode==='stack'?-12:0, rz=mode==='stack'?-90:0;
+  const s=mode==='intro'?r.height*.8/H:r.height/H;
+  const rx=0, rz=0;
   return {s,cx,cy,rx,rz,t:`translate3d(${cx}px,${cy-H/2}px,0) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(90deg)`};
 }
 const tf=(x,y,z,s,rx,rz,ry)=>`translate3d(${x}px,${y}px,${z}px) scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(${ry}deg)`;
 
 function fill(b,mode){
-  const c=mode==='stack'?b.st:b.sh;
+  const c=b.sh;
   rvBook.style.setProperty('--bg',c.bg); rvBook.style.setProperty('--fg',c.fg);
-  rvSpine.className='rv-spine '+(mode==='stack'?'stack':'shelf');
-  rvSpine.innerHTML=mode!=='stack'
-    ?`<span class="sp-no mono">${b.shared?PEN_S:''}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`
-    :`<span class="sp-origin mono">${b.shared?esc(b.author||'모두가 만든 책'):b.real?b.origin:''}</span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
+  rvSpine.className='rv-spine shelf';
+  rvSpine.innerHTML=`<span class="sp-no mono"></span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span>`;
   $('#rvFront').innerHTML=b.shared
-    ?`<p class="cv-no mono">모두가 만든 책</p><h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
+    ?`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${ICONS[b.icon]}</div><p class="cv-by mono">지은이 ${esc(b.author||'누군가')}</p>`
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
-  $('#rvPage').innerHTML=`<p class="pg-no mono">${b.shared?'모두가 만든 책':''}</p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
-  $('#rvMeta').textContent=b.shared?`모두가 만든 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`${b.real?b.origin:'준비 중'}`;
+  $('#rvPage').innerHTML=`<p class="pg-no mono"></p><p class="pg-once">옛날 옛적에,</p><p class="pg-title">${esc(b.title)}</p><p class="pg-wait mono">이야기를 펼치는 중…</p>`;
+  $('#rvMeta').textContent=b.shared?`모두가 쓴 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
   rvRead.disabled=!canRead(b);
@@ -624,9 +483,9 @@ function fill(b,mode){
   rv.dataset.theme=mode;
 }
 
-/* 책이 어디에서 나왔는지 : 숫자 / 책장의 책등 / 더미의 책등 */
-const sourceOf=(b,mode)=>mode==='shelf'?slotOf(b.i):mode==='stack'?st.byI.get(b.i).el:intro.querySelector('.num.chosen');
-const faceOf=(src,mode)=>src.querySelector(mode==='shelf'?'.spine':mode==='stack'?'.sf.front':'.digit');
+/* 책이 어디에서 나왔는지 : 숫자 / 책장의 책등 */
+const sourceOf=(b,mode)=>mode==='shelf'?slotOf(b.i):intro.querySelector('.num.chosen');
+const faceOf=(src,mode)=>src.querySelector(mode==='shelf'?'.spine':'.digit');
 function openBook(b,mode){
   if(S.open||S.busy) return;
   S.busy=true; S.open=b; S.mode=mode;
@@ -634,10 +493,10 @@ function openBook(b,mode){
   const src=sourceOf(b,mode), face=faceOf(src,mode);
   const g=layout();
   const r=face.getBoundingClientRect();
-  const s=mode==='stack'?r.width/g.H:mode==='intro'?r.height*.8/g.H:r.height/g.H;
+  const s=mode==='intro'?r.height*.8/g.H:r.height/g.H;
   const T=mode==='intro'?40:clamp((mode==='shelf'?r.width:r.height)/s,22,90);
   const fsBase=mode==='shelf'?parseFloat(src.style.getPropertyValue('--fs'))*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')||1)
-    :mode==='stack'?st.byI.get(b.i).fs:16*s;
+    :16*s;
   rvBook.style.setProperty('--H',g.H); rvBook.style.setProperty('--C',g.C); rvBook.style.setProperty('--t',T.toFixed(1));
   rvBook.style.setProperty('--k',(1/s).toFixed(3)); rvBook.style.setProperty('--sfs',(fsBase/s).toFixed(1));
   rvBook.style.transformOrigin=`0px ${g.H/2}px ${-T/2}px`;
@@ -758,9 +617,6 @@ addEventListener('keydown',e=>{
   if(S.scene==='shelf'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest?.('.slot')){
     scroller.scrollBy({left:(e.key==='ArrowRight'?1:-1)*240,behavior:'smooth'})
   }
-  if(S.scene==='stack'&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
-    e.preventDefault(); const k=clamp(st.active+(e.key==='ArrowDown'?1:-1),0,st.items.length-1); st.target=st.items[k].y
-  }
 });
 function sizeShelf(){ document.documentElement.style.setProperty('--u',clamp((innerHeight-250)/400,.6,1).toFixed(3)) }
 let lastW=innerWidth, rT=0;
@@ -768,12 +624,12 @@ addEventListener('resize',()=>{
   clearTimeout(rT);
   rT=setTimeout(()=>{
     sizeShelf(); updateShelf();
-    if(innerWidth!==lastW){ lastW=innerWidth; if(S.open){ resetReveal(); if(S.scene==='intro') resetIntro() } buildStack() }
+    if(innerWidth!==lastW){ lastW=innerWidth; if(S.open){ resetReveal(); if(S.scene==='intro') resetIntro() } }
   },150);
 });
 
 /* =========================================================
-   모두가 만든 책 — 방문자가 올린 책을 책 더미에 쌓아요 (shelf.js)
+   모두가 쓴 책 — 방문자가 꽂은 책을 책장에 꽂아요 (shelf.js)
    ========================================================= */
 const SHARED_IDS=new Set(); let sharedAt=0, sharedBusy=false;
 const inkOf=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,bl=n&255;return (0.299*r+0.587*g+0.114*bl)/255>.62?'#2a1f14':'#fbf6ea'};
@@ -783,27 +639,22 @@ function sharedBook(d){
   const when=isNaN(t)?'':` · ${t.getMonth()+1}월 ${t.getDate()}일`;
   return {id:'shared-'+d.id,docId:d.id,shared:true,real:true,story:d.story,title:d.title,author:d.author||'',created:d.created||'',origin:base.title,icon:base.icon,
     desc:`‘${base.title}’${when}`,
-    i:BOOKS.length,no:'★',sh:{bg:d.color,fg:ink},st:{bg:d.color,fg:ink,art:ink},
-    w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length),
-    W:Math.round(420+r()*140),T:Math.round(44+r()*22),ox:Math.round((r()-.5)*40),ry:+((r()-.5)*5).toFixed(2),art:Math.floor(r()*3)};
+    i:BOOKS.length,sh:{bg:d.color,fg:ink},
+    w:Math.round(46+r()*22),h:Math.round(240+r()*56),glyph:Math.floor(r()*GLYPHS.length)};
 }
 async function loadShared(force){
-  if(!window.ModuShelf||!ModuShelf.on||sharedBusy||(!force&&Date.now()-sharedAt<15000)) return;
+  if(!window.ModuShelf||!ModuShelf.on){ if(!shelfReady){ shelfReady=true; buildShelf() } return }
+  if(sharedBusy||(!force&&Date.now()-sharedAt<15000)) return;
   sharedBusy=true;
   try{
     const list=await ModuShelf.list(60); sharedAt=Date.now();
     const fresh=list.filter(d=>!SHARED_IDS.has(d.id)).reverse();   // 오래된 것부터 앞에 끼워서, 가장 최근 책이 맨 앞에 와요
-    if(!fresh.length) return;
     for(const d of fresh){ SHARED_IDS.add(d.id); BOOKS.push(sharedBook(d)) }
-    if(!S.open){ buildStack(); st.S=st.target=st.min }
-  }catch(e){ console.warn('모두가 만든 책',e) }
-  finally{ sharedBusy=false }
+    if((fresh.length||!shelfReady)&&!S.open){ shelfReady=true; buildShelf() }
+  }catch(e){ console.warn('모두가 쓴 책',e) }
+  finally{ sharedBusy=false; if(!shelfReady&&!S.open){ shelfReady=true; buildShelf() } }
 }
-const goPrev=go;
-go=function(name){ goPrev(name); if(name==='stack') loadShared() };
-
-sizeShelf(); buildStack(); updateShelf(); show('intro'); loadShared(true);
-st.S=st.target=0;
+sizeShelf(); buildShelf(); show('intro'); loadShared(true);
 })();
 </script>
 </body>

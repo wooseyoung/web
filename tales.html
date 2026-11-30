@@ -4616,7 +4616,7 @@ document.addEventListener('pointerup',e=>{if(!d)return;const D=d;d=null;D.b.clas
 .mb-static *{animation-delay:-60s!important}
 .mb-static .mb-cta{display:none}
 
-/* --- 덮은 책: 메인(1·2·3, 책장, 책 더미)의 책과 같은 모습 — 색·제목·그림을 내가 골라요 --- */
+/* --- 덮은 책: 메인(1·2·3, 모두가 쓴 책)의 책과 같은 모습 — 색·제목·그림을 내가 골라요 --- */
 .mb-flip{--D:3.4em;--mbm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;z-index:7}
 .mb-face{position:absolute;inset:0}
 .mb-draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;touch-action:none}
@@ -4836,7 +4836,7 @@ body:has(.reader.mb-white) #toast{background:#15183a!important;color:#fff!import
 </style>
 <script id="mybook-js">
 (()=>{
-/* 표지 색: 메인 숫자 색(주황·초록·분홍) + 책장·책 더미에 쓰인 색 */
+/* 표지 색: 메인 숫자 색(주황·초록·분홍) + 책장에 쓰인 색 */
 const MB_COLORS=['#c9651c','#2a8a40','#dd5a83','#2b3ee6','#2d3666','#17171e','#e2b64c','#ead3a9','#b8c39f','#2f5d61','#b9aedb'];
 const TALE_COL={hansel:'#c9651c',jack:'#2a8a40',pigs:'#dd5a83'};
 const ICO=d=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -4877,7 +4877,7 @@ function paintStrokes(x,strokes,W,H,wRef){
   }
   x.restore();
 }
-/* 책 더미에 올릴 때: 너무 크면 점을 솎아서 줄여요 */
+/* 책장에 꽂을 때: 너무 크면 점을 솎아서 줄여요 */
 function packDrawing(M){
   const S=M.strokes;let st={};FACES.forEach(k=>{const v=((S&&S[k])||[]).filter(s=>s.p&&s.p.length>=2);if(v.length) st[k]=v});
   const extra={...(M.m&&M.m!=='story'?{m:M.m}:{}),...(M.k&&M.k.length?{k:M.k}:{}),...(M.p&&M.p.length?{p:M.p}:{})};
@@ -4912,7 +4912,7 @@ const clampN=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.roun
 function normStk(a){return (Array.isArray(a)?a:[]).filter(o=>o&&STICK_BY[o.i]&&FACES.includes(o.f)).slice(0,STK_MAX)
   .map(o=>stkTag({i:o.i,f:o.f,x:clampN(o.x,0,1000,500),y:clampN(o.y,0,1000,500),s:clampN(o.s,40,1000,300),r:clampN(o.r,-180,180,0)}))}
 function stkOf(str){try{const v=JSON.parse(str||'{}');return normStk(v&&v.k)}catch(e){return []}}
-const STAMPS=[["h-hansel","hansel","헨젤","img/stp2-h-hansel.webp",1.0],["h-gretel","hansel","그레텔","img/stp2-h-gretel.webp",1.0],["h-witch","hansel","마녀","img/stp2-h-witch.webp",1.2381],["h-bird","hansel","파랑새","img/stp2-h-bird.webp",1.2381],["h-lolli","hansel","막대사탕","img/stp2-h-lolli.webp",1.0764],["h-key","hansel","열쇠","img/stp2-h-key.webp",0.3977],["j-jack","jack","잭","img/stp2-j-jack.webp",1.0],["j-giant","jack","거인","img/stp2-j-giant.webp",1.0],["j-hen","jack","암탉","img/stp2-j-hen.webp",1.2381],["j-harp","jack","하프","img/stp2-j-harp.webp",1.2381],["j-egg","jack","황금알","img/stp2-j-egg.webp",1.2941],["j-bean","jack","콩","img/stp2-j-bean.webp",0.8727],["p-pig1","pigs","첫째","img/stp2-p-pig1.webp",1.0],["p-pig2","pigs","둘째","img/stp2-p-pig2.webp",1.0],["p-pig3","pigs","셋째","img/stp2-p-pig3.webp",1.0],["p-wolf","pigs","늑대","img/stp2-p-wolf.webp",1.2381],["p-house","pigs","벽돌집","img/stp2-p-house.webp",1.2381],["p-pot","pigs","냄비","img/stp2-p-pot.webp",0.4955],["c-good","all","참 잘했어요","img/stp2-c-good.webp",1.0],["c-end","all","끝","img/stp2-c-end.webp",1.0],["c-heart","all","하트","img/stp2-c-heart.webp",0.9045]];
+const STAMPS=[["h-hansel","hansel","헨젤","img/stp3-h-hansel.webp",1.0],["h-gretel","hansel","그레텔","img/stp3-h-gretel.webp",1.0],["h-witch","hansel","마녀","img/stp3-h-witch.webp",1.2381],["h-bird","hansel","파랑새","img/stp3-h-bird.webp",1.2381],["h-lolli","hansel","막대사탕","img/stp3-h-lolli.webp",1.0764],["h-key","hansel","열쇠","img/stp3-h-key.webp",0.3977],["j-jack","jack","잭","img/stp3-j-jack.webp",1.0],["j-giant","jack","거인","img/stp3-j-giant.webp",1.0],["j-hen","jack","암탉","img/stp3-j-hen.webp",1.2381],["j-harp","jack","하프","img/stp3-j-harp.webp",1.2381],["j-egg","jack","황금알","img/stp3-j-egg.webp",1.2941],["j-bean","jack","콩","img/stp3-j-bean.webp",0.8727],["p-pig1","pigs","첫째","img/stp3-p-pig1.webp",1.0],["p-pig2","pigs","둘째","img/stp3-p-pig2.webp",1.0],["p-pig3","pigs","셋째","img/stp3-p-pig3.webp",1.0],["p-wolf","pigs","늑대","img/stp3-p-wolf.webp",1.2381],["p-house","pigs","벽돌집","img/stp3-p-house.webp",1.2381],["p-pot","pigs","냄비","img/stp3-p-pot.webp",0.4955],["c-good","all","별","img/stp3-c-good.webp",1.0],["c-heart","all","하트","img/stp3-c-heart.webp",0.9045]];
 const STAMP_BY={};STAMPS.forEach(([i,st,l,src,ar])=>STAMP_BY[i]={st,l,src,ar});
 const INKS=[['#2f5fbf','파랑'],['#c9403a','빨강'],['#2f7d4f','초록'],['#6a4bb0','보라'],['#3a2a22','검정'],['#fbf6ea','흰색']];
 const STP_MAX=40;
@@ -5012,7 +5012,7 @@ function buildCoverUI(sp){
        <label class="mb-field"><span class="mb-lab">책 제목</span><input class="mb-title" type="text" maxlength="16" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="${esc(STORIES[id].title)}" value="${esc(M.t)}"></label>
        <label class="mb-field"><span class="mb-lab">지은이</span><input class="mb-author" type="text" maxlength="10" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="이름" value="${esc(M.a)}"></label>
        <div class="mb-tools3" role="group" aria-label="꾸미기 도구"><button class="mb-drawbtn mb-tool" type="button">${BRUSH}<span>그리기</span></button><button class="mb-stkbtn mb-tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><span>스티커</span></button><button class="mb-stpbtn mb-tool" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5v6.2c0 .8.5 1.5 1.2 1.8l2.3 1c.6.3 1 .9 1 1.6V16H5v-1.9c0-.7.4-1.3 1-1.6l2.3-1c.7-.3 1.2-1 1.2-1.8z"/><path d="M5 19.5h14"/></svg><span>도장</span></button></div>
-       <div class="mb-acts">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책 더미에 올리기</span></button>`:''}<button class="mb-save${canPost?' sub':''}" type="button">${SAVE}<span>이미지로 저장</span></button></div>
+       <div class="mb-acts">${canPost?`<button class="mb-post" type="button">${SHELFI}<span>책장에 꽂기</span></button>`:''}<button class="mb-save${canPost?' sub':''}" type="button">${SAVE}<span>이미지로 저장</span></button></div>
        <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>
      </div>
      <div class="mb-drawtools">
@@ -5047,7 +5047,7 @@ function buildCoverUI(sp){
   // 책 넘김·방향키가 꾸미기를 방해하지 않게
   ['pointerdown','touchstart','mousedown'].forEach(ev=>panel.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&e.target===tIn){e.preventDefault();aIn.focus()}else if(e.key==='Enter'&&e.target===aIn){e.preventDefault();aIn.blur()}});
-  const postState=()=>{const b=ui.postBtn;if(!b||!M.posted) return;const ch=mbSig(M)!==M.posted;b.disabled=!ch;b.classList.toggle('done',!ch);b.querySelector('span').textContent=ch?'책 더미에 올리기':'책 더미에 올렸어요'};
+  const postState=()=>{const b=ui.postBtn;if(!b||!M.posted) return;const ch=mbSig(M)!==M.posted;b.disabled=!ch;b.classList.toggle('done',!ch);b.querySelector('span').textContent=ch?'책장에 꽂기':'책장에 꽂았어요'};
   const changed=()=>{mbSave(sp);postState()};
   /* 색·제목·그림이 바뀌면 세 면을 다시 그려요 */
   const sync=()=>{
@@ -5721,22 +5721,22 @@ async function saveBook(sp,btn){
   }
   btn.disabled=false;
 }
-/* ---------- 책 더미에 올리기 (모두가 만든 책) ---------- */
+/* ---------- 책장에 꽂기 (모두가 쓴 책) ---------- */
 async function postBook(sp,btn){
   const shelf=SH(),M=sp._mb,ui=M&&M.ui;if(!shelf||!ui||btn.disabled) return;
   if(!M.t){say('먼저 책 제목을 지어 주세요');ui.tIn.classList.remove('mb-shake');void ui.tIn.offsetWidth;ui.tIn.classList.add('mb-shake');ui.tIn.focus();return}
-  if(!shelf.clean(M.t)||!shelf.clean(M.a)){say('제목이나 이름에 올릴 수 없는 말이 있어요');return}
+  if(!shelf.clean(M.t)||!shelf.clean(M.a)){say('제목이나 이름에 쓸 수 없는 말이 있어요');return}
   const color=okColor(M.c)?M.c.toLowerCase():MB_COLORS[0];
   let path=JSON.stringify(state.choice||{}); if(path.length>3000) path='{}';
   const lab=btn.querySelector('span');
-  btn.disabled=true;btn.classList.add('busy');lab.textContent='올리는 중…';
+  btn.disabled=true;btn.classList.add('busy');lab.textContent='꽂는 중…';
   try{
     await shelf.add({title:M.t,author:M.a,color,story:M.id,path,drawing:packDrawing(M)});
-    M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책 더미에 올렸어요';
-    say('책 더미에 올렸어요!');
+    M.posted=mbSig(M);btn.classList.remove('busy');btn.classList.add('done');lab.textContent='책장에 꽂았어요';
+    say('‘모두가 쓴 책’에 꽂았어요!');
   }catch(e){
-    console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책 더미에 올리기';
-    say('올리지 못했어요. 다시 눌러 주세요');
+    console.warn('shelf add',e);btn.disabled=false;btn.classList.remove('busy');lab.textContent='책장에 꽂기';
+    say('꽂지 못했어요. 다시 눌러 주세요');
   }
 }
 /* 남의 책을 읽는 동안 위에 '누구의 책'인지 보여 줘요 */
@@ -5845,7 +5845,7 @@ scan(document.body);
 @keyframes downHint{0%,100%{translate:-50% -1cqh;opacity:.5}50%{translate:-50% 1.2cqh;opacity:1}}
 </style>
 <script id="read-only">
-/* 책 더미에서 꺼낸 남의 책: 그 사람이 고른 길 그대로, 넘기면서 읽기만 해요 (고르거나 바꿀 수 없어요) */
+/* 모두가 쓴 책에서 꺼낸 남의 책: 그 사람이 고른 길 그대로, 넘기면서 읽기만 해요 (고르거나 바꿀 수 없어요) */
 (function(){
   const OPTS={path:'candy',act:'bread',clue:'bell',cross:'boat',loot:'hen',cwPath:'castle',jrPath:'treasure',pgHide:'back',pgWord:'text',pgStop:'cap',pgEnd:'lock',win:'open'};
   const isRO=()=>document.documentElement.classList.contains('read-only');
