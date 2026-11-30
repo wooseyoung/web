@@ -1,4 +1,7 @@
-<!doctype html><html><head><script id="from-main-flag">/* 예전 책장 방 화면은 쓰지 않아요: 동화 없이 열리면 새 메인으로 보내요 */document.documentElement.classList.add('from-main');if(!/[?&]story=/.test(location.search))location.replace('index.html')</script><style id="from-main-css">html.from-main #room,html.from-main #tidy{display:none!important}html.from-main,html.from-main body{background:#1d241b}</style><script id="mute-all">(function(){const B=window.AudioContext||window.webkitAudioContext;if(!B)return;class M extends B{constructor(...a){super(...a);this._mute=super.createGain();this._mute.gain.value=0;this._mute.connect(super.destination)}get destination(){return this._mute||super.destination}}window.AudioContext=M;window.webkitAudioContext=M;})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<!doctype html><html><head><script id="theme-init">/* 밝은·어두운 화면: 고른 적이 있으면 그대로, 없으면 기기 설정을 따라요 (메인과 동화가 함께 바뀌어요) */
+(function(){var K='fairy-theme',mq=matchMedia('(prefers-color-scheme: dark)');function pick(){var t=null;try{t=localStorage.getItem(K)}catch(e){}return t==='dark'||t==='light'?t:(mq.matches?'dark':'light')}
+function set(){document.documentElement.setAttribute('data-theme',pick())}set();window.__theme={K:K,pick:pick,set:set};
+try{addEventListener('storage',function(e){if(e.key===K)set()});mq.addEventListener('change',set)}catch(e){}})();</script><script id="from-main-flag">/* 예전 책장 방 화면은 쓰지 않아요: 동화 없이 열리면 새 메인으로 보내요 */document.documentElement.classList.add('from-main');if(!/[?&]story=/.test(location.search))location.replace('index.html')</script><style id="from-main-css">html.from-main #room,html.from-main #tidy{display:none!important}html.from-main,html.from-main body{background:#1d241b}</style><script id="mute-all">(function(){const B=window.AudioContext||window.webkitAudioContext;if(!B)return;class M extends B{constructor(...a){super(...a);this._mute=super.createGain();this._mute.gain.value=0;this._mute.connect(super.destination)}get destination(){return this._mute||super.destination}}window.AudioContext=M;window.webkitAudioContext=M;})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 .spread[data-story="pigs"].scene .storytext{z-index:20;background:rgba(255,251,239,.88);padding:1.4cqh 1.1cqw;box-sizing:border-box;border-radius:.7cqh;pointer-events:none}
 .pg-scene{position:absolute;inset:0;overflow:hidden;z-index:3}.pg-scene button{position:absolute;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;color:#65523e}.pg-scene button:focus-visible{outline:2px solid #a48750;outline-offset:4px}.pg-scene img{user-select:none;pointer-events:none}.pg-pig{position:absolute;display:block;isolation:isolate;max-width:none}.pg-body{width:100%!important;display:block;max-width:none!important}.pg-part{position:absolute;height:auto!important;max-width:none!important;z-index:-1;animation:pgEar 4s ease-in-out infinite}.pg-home{position:absolute;display:block}.pg-home>.pg-house{position:relative;display:block;width:100%;height:auto;max-width:none}.pg-wolf{position:absolute;width:auto;max-width:none;object-fit:contain;transform-origin:bottom}.pg-whisper{position:absolute;bottom:5%;left:42%;font-size:1.9cqh;line-height:1.6;color:#77654b;opacity:0;animation:pgWhisper 4s ease-out 1.2s forwards;pointer-events:none;background:#fff9e7a6;padding:.2cqh .6cqw;border-radius:1cqh}
 .pg-opening .pg-outgoing{animation:pgLeave 2.8s ease-in-out both;animation-delay:var(--delay,0s)}.pg-opening .pg-family-home{opacity:.95}.pg-door-space{position:absolute;border-radius:48% 48% 2% 2%;perspective:700px;z-index:2;pointer-events:none}.pg-door-space.open{background:#463a2b}.pg-door-leaf{display:block;position:absolute;inset:0;background-image:var(--leaf);background-size:var(--bs);background-position:var(--bp);border-radius:inherit;transform-origin:left;transform:rotateY(0);opacity:0;transition:transform .65s ease,opacity .2s}.pg-door-space.open .pg-door-leaf{opacity:1;transform:rotateY(-73deg)}.pg-door-hit{z-index:7;border-radius:45% 45% 0 0}.pg-door-hit:hover,.pg-close-door:hover{background:#f8e7af1c;box-shadow:0 0 1.8cqh #fff3b45c}
@@ -6134,6 +6137,55 @@ html,body{background:#fff!important}
 .reader{background:#fff!important}
 .reader::before{background:none!important;opacity:0!important}
 .travel::before{display:none!important}
+</style>
+<style id="dark-reader">
+/* 폰에서 책 밑의 건너뛰기 단추: 흰 바탕에서도 보이게 */
+.ph-skipbtn{color:#3b2a1e;border-color:rgba(59,42,30,.35)}
+.ph-skipbtn:active{background:rgba(59,42,30,.08)}
+/* ---------- 어두운 화면: 책(종이·그림)은 그대로, 바깥과 꾸미기 판만 어둡게 ---------- */
+html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] .reader{background:#11131c!important;color-scheme:dark}
+html[data-theme=dark] .mb-wash{background:#11131c}
+html[data-theme=dark] .reader .close,html[data-theme=dark] .reader.mb-white .close{background:#1b1e2c!important;border-color:rgba(255,255,255,.12)!important;color:#e9eaf6!important;box-shadow:none}
+html[data-theme=dark] .reader .close:hover{background:#262a3d!important}
+html[data-theme=dark] .reader .dots i{background:rgba(255,255,255,.2)}
+html[data-theme=dark] .reader .dots i.on{background:#d0a75a}
+html[data-theme=dark] .ph-skipbtn{color:#f3ead8;border-color:rgba(243,234,216,.45)}
+html[data-theme=dark] body:has(.reader.mb-white) #toast{background:#e9eaf6!important;color:#11131c!important;border-color:#e9eaf6!important}
+html[data-theme=dark] .mb-ground{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+html[data-theme=dark] .mb-ribbon{background:#1b1e2c;color:#e9eaf6;border-color:rgba(255,255,255,.1);box-shadow:0 .4em 1.4em rgba(0,0,0,.5)}
+html[data-theme=dark] .mb-ribbon i{color:#9a9ec2}
+html[data-theme=dark] .mb-ask{background:rgba(10,12,20,.6)}
+html[data-theme=dark] .mb-ask-card{background:#1b1e2c;color:#e9eaf6;border-color:rgba(255,255,255,.08);box-shadow:0 28px 60px -24px rgba(0,0,0,.6)}
+html[data-theme=dark] .mb-ask-d{color:#b8bbd8}
+html[data-theme=dark] .mb-ask-b button{background:#e9eaf6;border-color:#e9eaf6;color:#11131c}
+html[data-theme=dark] .mb-ask-b button.sub{background:transparent;color:#e9eaf6;border-color:rgba(255,255,255,.3)}
+/* 꾸미기 판 */
+html[data-theme=dark] .mb-panel{--ink:#e9eaf6;background:#1b1e2c;color:#e9eaf6;border-color:rgba(255,255,255,.08);box-shadow:0 28px 60px -24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.3)}
+html[data-theme=dark] .mb-kick,html[data-theme=dark] .mb-lab,html[data-theme=dark] .mb-foot{color:#9a9ec2}
+html[data-theme=dark] .mb-pd{color:#b8bbd8}
+html[data-theme=dark] .mb-tip{color:#9a9ec2}
+html[data-theme=dark] .mb-colors button,html[data-theme=dark] .mb-custom{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+html[data-theme=dark] .mb-colors [aria-pressed="true"],html[data-theme=dark] .mb-custom.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 2px #1b1e2c,0 0 0 3.5px var(--ink)}
+html[data-theme=dark] .mb-pens button[aria-pressed="true"],html[data-theme=dark] .mb-inks button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 2px #1b1e2c,0 0 0 3.5px var(--ink)}
+html[data-theme=dark] .mb-marks button,html[data-theme=dark] .mb-tool{background:transparent;border-color:rgba(255,255,255,.18);color:var(--ink)}
+html[data-theme=dark] .mb-marks button[aria-pressed="true"],html[data-theme=dark] .mb-tool:hover{background:var(--ink);border-color:var(--ink);color:#1b1e2c}
+html[data-theme=dark] .mb-field input{border-bottom-color:rgba(255,255,255,.22)}
+html[data-theme=dark] .mb-field input::placeholder{color:#6f7396}
+html[data-theme=dark] .mb-line,html[data-theme=dark] .mb-dtools button{background:transparent}
+html[data-theme=dark] .mb-dtools button{border-color:rgba(255,255,255,.22)}
+html[data-theme=dark] .mb-line:hover,html[data-theme=dark] .mb-dtools button:hover,html[data-theme=dark] .mb-dtools button[aria-pressed="true"]{background:var(--ink);color:#1b1e2c;border-color:var(--ink)}
+html[data-theme=dark] .mb-done,html[data-theme=dark] .mb-post,html[data-theme=dark] .mb-save{background:var(--ink);border-color:var(--ink);color:#1b1e2c!important}
+html[data-theme=dark] .mb-done:hover,html[data-theme=dark] .mb-post:hover,html[data-theme=dark] .mb-save:hover{background:#c9cbe6;border-color:#c9cbe6}
+html[data-theme=dark] .mb-post.done,html[data-theme=dark] .mb-post.done:hover{background:#2a2e44;border-color:#2a2e44;color:var(--ink)!important}
+html[data-theme=dark] .mb-save.sub{background:transparent;color:var(--ink)!important}
+html[data-theme=dark] .mb-save.sub:hover{background:var(--ink);color:#1b1e2c!important;border-color:var(--ink)}
+html[data-theme=dark] .mb-tabs{background:transparent;border-color:rgba(255,255,255,.14)}
+html[data-theme=dark] .mb-tabs button:hover{background:rgba(255,255,255,.08)}
+html[data-theme=dark] .mb-tabs button[aria-pressed="true"]{background:var(--ink);color:#1b1e2c}
+html[data-theme=dark] .mb-stks button{background:#252939;border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .mb-stks button:hover{border-color:var(--ink)}
+html[data-theme=dark] .mb-stps button{border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .mb-stps button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
 </style>
 <script id="prefetch-js">
 /* 다음 두 장에 나올 그림을 쉬는 틈에 미리 받아 둬요: 장을 넘길 때 그림이 늦게 뜨지 않게 */
