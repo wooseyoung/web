@@ -68,8 +68,8 @@ svg{display:block}
 .num:hover::before,.num:focus-visible::before{width:60%}
 .nums:hover .num:not(:hover) .digit{opacity:.25}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
-.intro-foot{font-size:13.5px;color:#8a8eb3;text-align:center;line-height:1.7;word-break:keep-all}
-.intro-foot button{color:var(--ink);font-weight:700;border-bottom:1px solid currentColor;padding:0 1px;transition:color .2s}
+.intro-foot{margin-top:clamp(24px,7vh,72px);font-size:13.5px;color:#8a8eb3;text-align:center;line-height:1.7;word-break:keep-all}
+.intro-foot button{color:var(--ink);font-weight:700;padding:0 1px;transition:color .2s}
 .intro-foot button:hover{color:var(--cobalt)}
 .num.gone .digit{visibility:hidden}
 .intro.picking .num{pointer-events:none}
