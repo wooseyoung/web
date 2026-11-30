@@ -136,8 +136,7 @@ svg{display:block}
 .rv-spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.1) 14%,rgba(255,255,255,0) 40%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.22))}
 .rv-spine>*{position:relative}
 .rv-spine{box-shadow:inset 0 calc(var(--k) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--k) * -2px) 0 rgba(0,0,0,.22)}
-.rv-book.flying .rv-spine{box-shadow:inset 0 calc(var(--k) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--k) * -2px) 0 rgba(0,0,0,.22),
-  0 calc(var(--k) * var(--u) * -3px) 0 calc(var(--k) * -2px) #e6ddc8,calc(var(--k) * 2px) 0 0 rgba(0,0,0,.18),calc(var(--k) * 4px) calc(var(--k) * 1px) calc(var(--k) * 7px) calc(var(--k) * -1px) rgba(0,0,0,.28)}   /* 날아가는 동안은 책장 책등과 똑같이(종이 윗면·옆 그림자) */
+.rv-book.flying .rv-spine{box-shadow:inset 0 calc(var(--k) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--k) * -2px) 0 rgba(0,0,0,.22)}   /* 날아가는 동안은 책장 책등과 똑같이 */
 .rv-spine:not(.img)::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,transparent 7%,rgba(0,0,0,.2) 7%,rgba(0,0,0,.2) 8.5%,rgba(255,255,255,.16) 8.5%,rgba(255,255,255,.16) 10%,transparent 10%,transparent 90%,rgba(0,0,0,.2) 90%,rgba(0,0,0,.2) 91.5%,rgba(255,255,255,.12) 91.5%,rgba(255,255,255,.12) 93%,transparent 93%),
     linear-gradient(180deg,rgba(255,255,255,.14),transparent 3%,transparent 97%,rgba(0,0,0,.18))}
@@ -212,15 +211,25 @@ svg{display:block}
 @media (prefers-reduced-motion:reduce){
   .digit{animation:none!important}
 }
-/* 책장이 반짝거리지 않게: 입체로 겹쳐 그려져 깜빡이던 옆면 대신, 평면 그림자로 두께를 보여 줘요 */
+/* 책장이 반짝거리지 않게: 입체로 겹쳐 그리던 옆면 대신, 평면에 원근을 계산해 그린 윗면·옆면으로 두께를 보여 줘요 */
 .shelf .side,.shelf .lside{display:none}
-/* 책등의 접히는 홈 + 위아래 모서리 + 옆 책과의 틈 그림자 */
-.shelf .spine{box-shadow:inset 0 calc(var(--u) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--u) * -2px) 0 rgba(0,0,0,.22),2px 0 0 rgba(0,0,0,.18),4px 1px 7px -1px rgba(0,0,0,.28)}
+.shelf .shelf-row,.shelf .slot,.shelf .bk{transform-style:flat}
+.shelf .slot{z-index:var(--zi,1)}
+.shelf .slot:hover,.shelf .slot:focus-visible{z-index:9999}
+/* 책등의 접히는 홈 + 위아래 모서리 */
+.shelf .spine{box-shadow:inset 0 calc(var(--u) * 2px) 0 rgba(255,255,255,.16),inset 0 calc(var(--u) * -2px) 0 rgba(0,0,0,.22)}
 .shelf .spine::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,transparent 7%,rgba(0,0,0,.2) 7%,rgba(0,0,0,.2) 8.5%,rgba(255,255,255,.16) 8.5%,rgba(255,255,255,.16) 10%,transparent 10%,transparent 90%,rgba(0,0,0,.2) 90%,rgba(0,0,0,.2) 91.5%,rgba(255,255,255,.12) 91.5%,rgba(255,255,255,.12) 93%,transparent 93%),
     linear-gradient(180deg,rgba(255,255,255,.14),transparent 3%,transparent 97%,rgba(0,0,0,.18))}
-/* 책 윗면: 종이가 살짝 보여요 */
-.shelf .bk::before{content:"";position:absolute;left:2px;right:2px;top:calc(var(--u) * -3px);height:calc(var(--u) * 3px);border-radius:2px 2px 0 0;background:repeating-linear-gradient(90deg,#f3eee2 0 1px,#d9cfb9 1px 2px);pointer-events:none}
+/* 윗면(종이 + 겉표지 테두리)과 옆면(겉표지): 눈 위치에서 본 원근대로 JS 가 모양을 정해요 */
+.shelf .fx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .45s ease}
+.shelf .slot.settling .fx{opacity:0;transition:none}
+.fx .cv{fill:var(--bg)}
+.fx .sd{fill:rgba(0,0,0,.3)}
+.fx .tp{fill:rgba(0,0,0,.12)}
+.fx .pp{fill:#f1e9d8}
+.fx .pl{stroke:rgba(120,96,60,.2);stroke-width:.7;fill:none}
+.fx .eg{stroke:rgba(0,0,0,.22);stroke-width:.8;fill:none}
 .shelf .ground{background:radial-gradient(closest-side,rgba(10,10,30,.3),rgba(10,10,30,0))}
 .view:not(.on) .digit{animation-play-state:paused}
 /* ---------- 밝은·어두운 화면 단추 ---------- */
@@ -284,9 +293,9 @@ html[data-theme=dark] .pick-msg{color:var(--cobalt)}
 </section>
 
 <!-- 디자인 1 : 책장 -->
-<section class="view shelf" id="shelf" aria-label="모두가 쓴 책">
+<section class="view shelf" id="shelf" aria-label="만든 책 읽기">
   <div class="shelf-head">
-    <h2>모두가 쓴 책</h2>
+    <h2>만든 책 읽기</h2>
     <p class="hint" id="shelfHint">책을 눌러 꺼내 보세요.</p>
   </div>
   <p class="shelf-empty" id="shelfEmpty" hidden><b>아직 꽂힌 책이 없어요</b>동화를 다 읽고 내 책을 꽂아 보세요.</p>
@@ -410,7 +419,7 @@ function choose(n){
   if(S.scene!=='intro'||S.open||S.busy||intro.classList.contains('picking')) return;
   S.num=n; S.picked=S.map[n];
   intro.querySelectorAll('.num').forEach(b=>b.classList.toggle('chosen',+b.dataset.n===n));
-  $('#pickMsg').textContent=`${n}번 책을 꺼내는 중…`;
+  $('#pickMsg').textContent='';
   const pickedBtn=intro.querySelector('.num.chosen'); if(pickedBtn) $('#pickMsg').style.color=getComputedStyle(pickedBtn).getPropertyValue('--tc');
   intro.classList.add('picking');
   setTimeout(()=>openBook(BOOKS.find(b=>b.id===S.picked),'intro'),reduced?100:750);
@@ -452,6 +461,7 @@ function spineHTML(b){
   return `<div class="slot shared" role="button" tabindex="0" data-i="${b.i}" aria-label="${esc(b.title)} (지은이 ${esc(b.author||'누군가')})" style="--w:${b.w};--h:${b.h};--d:180;--fs:${fs}">
     <span class="tip mono">${tip}</span>
     <div class="bk" style="--bg:${b.sh.bg};--fg:${b.sh.fg}">
+      <svg class="fx" aria-hidden="true"></svg>
       <div class="f spine"><span class="sp-no mono"></span><span class="sp-title">${esc(b.title)}</span><span class="sp-glyph">${GLYPHS[b.glyph]}</span></div>
       <div class="f side"></div><div class="f lside"></div>
     </div><span class="ground"></span></div>`;
@@ -467,9 +477,40 @@ function buildShelf(){
 }
 const slotOf=i=>row.querySelector(`.slot[data-i="${i}"]`);
 
+/* 책 두께: 화면 가운데 위쪽에 눈이 있다고 보고, 책마다 보이는 윗면(종이)과 옆면(겉표지)을 원근대로 그려요.
+   눈에서 가까운 책일수록 위에 그려서, 옆면이 옆 책 뒤로 자연스럽게 숨어요 */
+function shelfFaces(){
+  const slots=row.querySelectorAll('.slot'); if(!slots.length) return;
+  const ex=innerWidth/2, ey=innerHeight*.28, f=.055, n=v=>v.toFixed(1);
+  slots.forEach(s=>{
+    const svg=s.querySelector('.fx'); if(!svg) return;
+    const r=s.getBoundingClientRect(), w=r.width, h=r.height; if(!w) return;
+    const X=x=>x+(ex-x)*f-r.left, Y=y=>y+(ey-y)*f-r.top;           // 책 뒤쪽 모서리가 보이는 곳 (책 왼쪽 위 기준)
+    const bl=[X(r.left),Y(r.top)], br=[X(r.right),Y(r.top)];
+    const P=a=>a.map(p=>n(p[0])+','+n(p[1])).join(' ');
+    let out='';
+    // 옆면: 눈이 책 오른쪽에 있으면 오른쪽 면, 왼쪽에 있으면 왼쪽 면
+    if(ex>r.right+1||ex<r.left-1){
+      const right=ex>r.right, x0=right?w:0, xb=right?br[0]:bl[0];
+      const side=[[x0,0],[xb,br[1]],[xb,Y(r.bottom)],[x0,h]];
+      out+=`<polygon class="cv" points="${P(side)}"/><polygon class="sd" points="${P(side)}"/><line class="eg" x1="${n(x0)}" y1="0" x2="${n(x0)}" y2="${n(h)}"/>`;
+    }
+    // 윗면: 앞쪽 겉표지 테두리 + 종이
+    if(br[1]<-.5){
+      const L=(s0,t)=>[(1-t)*(s0*w)+t*(bl[0]+s0*(br[0]-bl[0])),t*br[1]];
+      const top=[[0,0],[w,0],br,bl], c=Math.min(.2,2.2/w);
+      const pp=[L(c,.16),L(1-c,.16),L(1-c,.95),L(c,.95)];
+      out+=`<polygon class="cv" points="${P(top)}"/><polygon class="tp" points="${P(top)}"/><polygon class="pp" points="${P(pp)}"/>`;
+      for(const k of [.3,.5,.7]){const a=L(c+(1-2*c)*k,.2),b=L(c+(1-2*c)*k,.92); out+=`<line class="pl" x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}"/>`}
+    }
+    svg.innerHTML=out;
+    s.style.setProperty('--zi',String(1000-Math.round(Math.abs(r.left+w/2-ex)/4)));
+  });
+}
 function updateShelf(){
   const sl=scroller.scrollLeft, left=row.getBoundingClientRect().left;
   row.style.setProperty('--po',(innerWidth/2-left).toFixed(1)+'px');
+  shelfFaces();
   const max=scroller.scrollWidth-scroller.clientWidth, vis=Math.min(1,scroller.clientWidth/scroller.scrollWidth);
   bar.parentNode.style.visibility=max>2?'':'hidden';
   bar.style.width=(vis*100)+'%'; bar.style.left=(max>0?sl/max*(1-vis)*100:0)+'%';
@@ -597,7 +638,7 @@ function fill(b,mode){
     :`<h3 class="cv-title">${esc(b.title)}</h3><i class="cv-rule"></i><div class="cv-icon">${b.real?ICONS[b.icon]:GLYPHS[b.glyph]}</div><p class="cv-by mono">${b.real?b.origin:'준비 중'}</p>`;
   if(st) cut($('#rvFront .cv-strip'),st.F+st.S,st.F);
   $('#rvPage').innerHTML='';
-  $('#rvMeta').textContent=b.shared?`모두가 쓴 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${S.num}번 책 · ${b.origin}`:`${b.real?b.origin:'준비 중'}`;
+  $('#rvMeta').textContent=b.shared?`만든 책 · 지은이 ${b.author||'누군가'}`:mode==='intro'?`${b.origin}`:`${b.real?b.origin:'준비 중'}`;
   $('#rvTitle').textContent=b.title;
   $('#rvDesc').textContent=b.desc;
   rvRead.disabled=!canRead(b);
@@ -666,7 +707,7 @@ function closeBook(){
   const mid=tf((st0.cx+geo.tx)/2,Math.min(st0.cy-geo.H/2,geo.ty)-40,90,(st0.s+1)/2,st0.rx/2,st0.rz/2,50);
   rv.classList.remove('on');
   const a=rvBook.animate([{transform:end},{transform:mid,offset:.5},{transform:st0.t}],{duration:reduced?1:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  a.onfinish=()=>{ src.classList.remove('gone'); rv.hidden=true; a.cancel(); S.open=null; S.src=null; S.busy=false; stageReset(); rvBook.classList.remove('flying');
+  a.onfinish=()=>{ src.classList.add('settling'); src.classList.remove('gone'); requestAnimationFrame(()=>requestAnimationFrame(()=>src.classList.remove('settling'))); rv.hidden=true; a.cancel(); S.open=null; S.src=null; S.busy=false; stageReset(); rvBook.classList.remove('flying');
     if(mode==='intro') resetIntro(); else src.focus({preventScroll:true}) };
 }
 function readBook(){

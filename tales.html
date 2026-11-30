@@ -5128,7 +5128,7 @@ function buildCoverUI(sp){
   const ground=document.createElement('div');ground.className='mb-ground';
   const panel=document.createElement('div');panel.className='mb-panel';panel.setAttribute('role','group');panel.setAttribute('aria-label','표지 꾸미기');
   panel.innerHTML=shared
-   ?`<p class="mb-kick">모두가 쓴 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${SPIN_HINT}</p>
+   ?`<p class="mb-kick">만든 책</p><h2 class="mb-ph">《${esc(M.t)}》</h2><p class="mb-pd">${M.a?'지은이 '+esc(M.a)+' · ':''}${SPIN_HINT}</p>
      <div class="mb-acts"><button class="mb-save" type="button">${SAVE}<span>이미지로 저장</span></button></div>
      <button class="mb-reopen" type="button">‹ 책 다시 펼치기</button>`
    :`<p class="mb-kick">표지 꾸미기</p><h2 class="mb-ph">내 책 표지 만들기</h2>
