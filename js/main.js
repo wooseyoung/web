@@ -295,7 +295,17 @@ function stageFrom(st0,dur,opening){
     rvStage.style.transition=`perspective-origin ${dur}ms cubic-bezier(.3,.1,.2,1)`; rvStage.style.perspectiveOrigin='50% 50%' }
   else{ rvStage.style.transition=`perspective-origin ${dur}ms cubic-bezier(.4,0,.2,1)`; rvStage.style.perspectiveOrigin=at }
 }
-function stageReset(){ rvStage.style.transition='none'; rvStage.style.perspectiveOrigin='' }
+function stageReset(){ rvStage.style.transition='none'; rvStage.style.perspectiveOrigin=''; rvStage.style.perspective='' }
+/* 책장 책과 같은 눈높이·원근: 책장은 화면 가운데 위(28%)에 눈이 있다고 보고 윗면·옆면을 그려요(shelfFaces).
+   날아가는 책도 책장 쪽 끝에서는 같은 눈 위치·같은 깊이감으로 보여서, 꽂히는 순간 모양이 바뀌지 않아요 */
+const SHELF_EYE=()=>[innerWidth/2,innerHeight*.28], SHELF_F=.055;
+function shelfStage(st0){ const [ex,ey]=SHELF_EYE(); return {o:`${ex.toFixed(1)}px ${ey.toFixed(1)}px`, p:Math.round(st0.s*geo.H*(1/SHELF_F-1))+'px'} }
+function stageShelf(st0,dur,opening){
+  const z=shelfStage(st0), ease=opening?'cubic-bezier(.3,.1,.2,1)':'cubic-bezier(.4,0,.2,1)';
+  if(opening){ rvStage.style.transition='none'; rvStage.style.perspectiveOrigin=z.o; rvStage.style.perspective=z.p; void rvStage.offsetWidth;
+    rvStage.style.transition=`perspective-origin ${dur}ms ${ease},perspective ${dur}ms ${ease}`; rvStage.style.perspectiveOrigin='50% 50%'; rvStage.style.perspective='' }
+  else{ rvStage.style.transition=`perspective-origin ${dur}ms ${ease},perspective ${dur}ms ${ease}`; rvStage.style.perspectiveOrigin=z.o; rvStage.style.perspective=z.p }
+}
 /* 꾸민 겉표지가 있는 책: 꺼내 놓은 동안만 책등에 꾸민 책등을 보여 줘요 (날아갈 때는 책장의 책등 그대로) */
 function stripSpine(on){
   const b=S.open, st=b&&b.shared&&b.cover&&b.strip; if(!st) return;
@@ -393,7 +403,7 @@ function openBook(b,mode){
   else{ const total=g.C+48+cardW; tx=innerWidth/2-total/2; ty=innerHeight/2-g.H/2+12 }
   geo={...g,T,T0:T,Ts,tx,ty,cardW,cardH};
   const st0=startTransform(mode,face,g.H,T);
-  stageFrom(st0,reduced?1:1150,true); rvBook.classList.add('flying');
+  (mode==='shelf'?stageShelf:stageFrom)(st0,reduced?1:1150,true); rvBook.classList.add('flying');
   const end=tf(tx,ty,0,1,0,0,0);
   const mid=tf((st0.cx+tx)/2,Math.min(st0.cy-g.H/2,ty)-40,90,(st0.s+1)/2,st0.rx/2,st0.rz/2,50);
   src.classList.add('gone'); S.src=src;
@@ -419,13 +429,18 @@ function closeBook(){
   stripSpine(false);
   if(geo.T!==geo.T0){ rvBook.style.transition='--t .3s ease'; rvBook.style.setProperty('--t',geo.T0.toFixed(1)); geo.T=geo.T0; rvBook.style.transformOrigin=axisOrigin() }
   const st0=startTransform(mode,faceOf(src,mode),geo.H,geo.T);
-  stageFrom(st0,reduced?1:900,false); rvBook.classList.add('flying');
+  (mode==='shelf'?stageShelf:stageFrom)(st0,reduced?1:900,false); rvBook.classList.add('flying');
   const end=tf(geo.tx,geo.ty,0,1,0,0,0);
   const mid=tf((st0.cx+geo.tx)/2,Math.min(st0.cy-geo.H/2,geo.ty)-40,90,(st0.s+1)/2,st0.rx/2,st0.rz/2,50);
   rv.classList.remove('on');
   const a=rvBook.animate([{transform:end},{transform:mid,offset:.5},{transform:st0.t}],{duration:reduced?1:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  a.onfinish=()=>{ src.classList.add('settling'); src.classList.remove('gone'); requestAnimationFrame(()=>requestAnimationFrame(()=>src.classList.remove('settling'))); rv.hidden=true; a.cancel(); S.open=null; S.src=null; S.busy=false; stageReset(); rvBook.classList.remove('flying');
-    if(mode==='intro') resetIntro(); else src.focus({preventScroll:true}) };
+  a.onfinish=()=>{
+    /* 책장 책을 먼저 그 자리에 보이고, 날아온 책은 아주 짧게 사라져요 (모양이 같아서 이어져 보여요) */
+    src.classList.remove('gone');
+    const fin=()=>{ rv.hidden=true; a.cancel(); fade&&fade.cancel(); S.open=null; S.src=null; S.busy=false; stageReset(); rvBook.classList.remove('flying');
+      if(mode==='intro') resetIntro(); else try{ src.focus({preventScroll:true,focusVisible:false}) }catch(e){ src.focus({preventScroll:true}) } };
+    const fade=(mode==='shelf'&&!reduced)?rvBook.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'}):null;
+    if(fade) fade.onfinish=fin; else fin() };
 }
 function readBook(){
   const b=S.open; if(!b||S.busy) return;
